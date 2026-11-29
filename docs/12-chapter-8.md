@@ -621,6 +621,137 @@ Cada evento lleva un identificador de sesión aleatorio, que se crea al abrir el
 
 #### **8.3.4.1. Interview Design**
 
+La validación To-Be de HipoSim tiene como propósito evaluar la interacción de usuarios reales con las funcionalidades implementadas, identificar dificultades de usabilidad y obtener evidencia para contrastar las preguntas experimentales definidas en las secciones 8.1 y 8.2.
+
+Se utilizarán pruebas de usabilidad moderadas, observación directa, cuestionarios de comprensión financiera y entrevistas breves posteriores a las tareas. El protocolo permitirá registrar tanto el desempeño observable como las percepciones de los participantes, sin considerar las opiniones favorables como evidencia suficiente del cumplimiento de una hipótesis.
+
+**Objetivo de la validación**
+
+Determinar si los compradores de primera vivienda pueden completar simulaciones hipotecarias, interpretar resultados financieros y comparar alternativas sin asistencia, así como evaluar si los asesores inmobiliarios pueden consultar y actualizar solicitudes de compradores correctamente y dentro del tiempo establecido.
+
+**Segmentos y participantes**
+
+| Segmento objetivo | Muestra piloto propuesta | Funcionalidades evaluadas | Experimentos relacionados |
+|---|---|---|---|
+| Compradores de primera vivienda | 5 participantes | Simulación, cronograma, indicadores financieros, comparación de escenarios y exploración del reporte PDF | E01, E02, E03 y E04 |
+| Asesores inmobiliarios | 2 participantes | Dashboard, bandeja de leads, ficha del comprador y actualización de solicitudes | E05 |
+
+Los participantes deberán corresponder a los segmentos objetivo de HipoSim y realizar las tareas con datos de referencia. Antes de cada sesión se registrará su código, fecha, versión del producto y condiciones de ejecución.
+
+Las entrevistas previas a Carlos Pebe y Selene Carhuayo se consideran evidencia cualitativa preliminar del Capítulo VI. No se contabilizarán automáticamente como nuevas sesiones To-Be ni como cumplimiento del criterio temporal de E05.
+
+**Condiciones generales**
+
+1. Solicitar el consentimiento informado para participar y, de manera independiente, para registrar audio, video o capturas cuando corresponda.
+2. Registrar la versión de la aplicación o el commit evaluado, dispositivo, entorno, fecha y hora de la sesión.
+3. Utilizar los mismos datos y consignas para los participantes de un mismo segmento.
+4. Evitar explicar el funcionamiento de los controles durante las tareas evaluadas. Si un participante solicita o recibe ayuda, registrar el momento y el tipo de asistencia.
+5. Cronometrar cada tarea desde la indicación del moderador hasta su finalización, abandono o interrupción.
+6. Registrar errores, dificultades, pasos incompletos y comentarios relevantes, diferenciando observación de interpretación.
+7. No solicitar datos hipotecarios reales ni compartir información personal con inmobiliarias. Se utilizarán casos y solicitudes ficticias preparados para la validación.
+8. Conservar las evidencias únicamente para el uso académico autorizado, respetando las preferencias de consentimiento de cada participante.
+
+**Diseño de tareas: compradores de primera vivienda**
+
+| Código | Actividad solicitada | Evidencia esperada | Experimento |
+|---|---|---|---|
+| C01 | Completar una simulación hipotecaria utilizando los datos de referencia entregados. | Resultado generado, tiempo empleado, errores y ayudas recibidas. | E01 |
+| C02 | Consultar el resultado financiero y el cronograma de pagos. | Registro de navegación y respuestas al cuestionario financiero. | E02 |
+| C03 | Guardar escenarios y comparar dos alternativas con distinta cuota mensual y costo total. | Selección de la menor cuota y del menor costo total, tiempo y errores. | E03 |
+| C04 | Comparar tres escenarios, incluyendo una situación con valores mínimos empatados. | Identificación correcta de los valores mínimos y empates. | E03 |
+| C05 | Explorar libremente las opciones disponibles después de completar la simulación. | Observación de uso espontáneo del reporte PDF y comentarios posteriores. | E04 |
+
+El moderador entregará un caso común con precio del inmueble, cuota inicial, plazo, tasa y, cuando corresponda, condiciones de gracia. Los valores concretos y los resultados esperados se fijarán antes de iniciar las sesiones, utilizando una versión identificada del simulador.
+
+En las tareas de comparación se prepararán escenarios que permitan comprobar si el participante distingue la menor cuota mensual del menor costo total. También se incluirá un caso de empate para evaluar el comportamiento corregido de US07.
+
+Para E04 no se solicitará directamente descargar un PDF durante la fase de observación espontánea. La frecuencia de exportación se analizará mediante los eventos definidos en 8.2, mientras que la entrevista permitirá conocer los motivos de uso o desuso.
+
+**Cuestionario de comprensión financiera — E02**
+
+Después de consultar los resultados y el cronograma de un caso común, cada comprador responderá las siguientes preguntas sin recibir explicaciones adicionales:
+
+| Código | Pregunta | Concepto evaluado |
+|---|---|---|
+| P01 | ¿Qué parte de una cuota corresponde a amortización del capital y qué efecto tiene sobre el saldo pendiente? | Amortización |
+| P02 | ¿Qué representan los intereses dentro del cronograma de pagos? | Intereses |
+| P03 | ¿Qué indica la TCEA y por qué puede ser diferente de la tasa de interés utilizada en el crédito? | TCEA |
+| P04 | ¿Cómo interpretarías el VAN que presenta la simulación? | VAN |
+| P05 | ¿Qué representa la TIR mostrada en los resultados? | TIR |
+| P06 | ¿Qué información permite identificar el costo total del financiamiento? | Costo total |
+
+Antes de realizar las sesiones se preparará una clave de respuestas basada en el caso y la versión evaluada. Cada respuesta será calificada como correcta o incorrecta mediante criterios definidos previamente.
+
+El resultado individual será un puntaje de cero a seis respuestas correctas. Para E02 se conservará el criterio establecido en la Experiment Card: al menos cuatro de los cinco compradores deberán responder correctamente cinco o más preguntas.
+
+**Diseño de tareas: asesores inmobiliarios**
+
+| Código | Actividad solicitada | Evidencia esperada | Experimento |
+|---|---|---|---|
+| A01 | Ingresar al portal y localizar una solicitud de referencia en la bandeja de leads. | Solicitud encontrada, tiempo, errores y ayudas. | E05 |
+| A02 | Abrir la ficha del comprador y consultar los datos financieros disponibles. | Identificación de la información solicitada y dificultades observadas. | E05 |
+| A03 | Actualizar el estado de la solicitud según el caso proporcionado. | Cambio correctamente registrado y tiempo total de la tarea. | E05 |
+
+Cada asesor utilizará una cuenta de prueba autorizada y una solicitud ficticia preparada previamente. Las tareas de consulta y actualización se evaluarán como un recorrido continuo.
+
+Según el criterio definido en E05, ambos asesores deberán completar correctamente el recorrido sin asistencia y en un máximo de tres minutos por participante. Las dificultades adicionales se documentarán como hallazgos de usabilidad.
+
+**Entrevista posterior a las tareas**
+
+Al finalizar la observación, se realizará una entrevista breve con preguntas abiertas.
+
+*Preguntas para compradores:*
+
+1. ¿Qué parte de la simulación te resultó más sencilla y cuál te generó dificultades?
+2. ¿Hubo algún indicador financiero que no comprendieras completamente?
+3. ¿Qué información utilizaste para decidir entre los escenarios comparados?
+4. ¿Qué utilidad tendría para ti guardar una simulación o disponer de un reporte PDF?
+5. ¿Qué cambiarías para sentirte más seguro al tomar una decisión hipotecaria con HipoSim?
+
+*Preguntas para asesores:*
+
+1. ¿Qué tan sencillo resultó encontrar y consultar una solicitud?
+2. ¿Qué información financiera consideras más útil para atender al comprador?
+3. ¿Encontraste dificultades al modificar el estado de una solicitud?
+4. ¿Qué funcionalidades mejorarían tu proceso de seguimiento comercial?
+5. ¿Utilizarías una plataforma como HipoSim en tu trabajo y por qué?
+
+**Medidas y criterios de evaluación**
+
+| Experimento | Medición | Criterio definido en 8.1 y 8.2 |
+|---|---|---|
+| E01 | Compradores que completan la simulación sin asistencia; tiempo, errores y ayudas. | Al menos 4 de 5 participantes completan correctamente la simulación sin asistencia. |
+| E02 | Número de respuestas correctas en el cuestionario financiero. | Al menos 4 de 5 participantes obtienen 5 o más respuestas correctas de 6. |
+| E03 | Compradores que identifican correctamente la menor cuota, el menor costo total y los empates. | Al menos 4 de 5 participantes identifican ambas alternativas y los empates presentados. |
+| E04 | Sesiones con exportación espontánea de PDF y motivos declarados de uso o desuso. | Exploratorio; no se establece un umbral de éxito cuantitativo. |
+| E05 | Éxito y tiempo del recorrido de consulta y actualización de leads. | Ambos asesores completan correctamente en 3 minutos o menos, sin asistencia. |
+
+El guardado espontáneo y el retorno de compradores del experimento E06 se medirán mediante los registros y eventos establecidos en 8.2; no se considerará que guardar un escenario por indicación del moderador demuestra retención.
+
+**Registro de observaciones y evidencias**
+
+Para cada participante se preparará una ficha individual con los siguientes campos:
+
+| Campo | Información por registrar |
+|---|---|
+| Identificador | Código anónimo y segmento del participante |
+| Contexto | Fecha, duración, versión, dispositivo y entorno |
+| Consentimiento | Participación y autorización de grabación, cuando corresponda |
+| Tareas | Resultado, tiempo, errores y asistencia de cada tarea |
+| Comprensión | Respuestas y puntaje de E02, si corresponde |
+| Comparación | Alternativas seleccionadas y reconocimiento de empates |
+| Percepción | Respuestas relevantes de la entrevista posterior |
+| Hallazgos | Dificultades observadas, impacto y mejora propuesta |
+| Evidencias | Enlace autorizado a grabación, capturas o registro de observación |
+| Relación experimental | Experiment Card y pregunta experimental asociada |
+
+Las fichas, evidencias y resultados de las sesiones efectivamente realizadas se incorporarán en 8.3.4.2. Interview Record.
+
+Los resultados se analizarán posteriormente en 8.4, contrastando las medidas con los criterios de éxito y registrando las limitaciones de la muestra. Si se realizan menos sesiones que las planificadas, se indicará la cantidad efectivamente evaluada y no se presentarán conclusiones generalizables.
+
+**Estado de ejecución:** protocolo de validación preparado; participantes y resultados específicos pendientes de registro en 8.3.4.2.
+
+
 #### **8.3.4.2. Interview Record**
 
 ## **8.4. Experiment Aftermath & Analysis**
