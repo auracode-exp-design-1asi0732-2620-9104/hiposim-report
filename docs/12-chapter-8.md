@@ -599,23 +599,123 @@ Cada evento lleva un identificador de sesión aleatorio, que se crea al abrir el
 
 ## **8.3. Experimentation**
 
+Esta sección documenta el avance de implementación de la plataforma To-Be al 28 de noviembre de 2026. El corte distingue cambios implementados en ramas de trabajo, cambios integrados y evidencia de distribución. Las capacidades del As-Is descritas en 8.1 se conservan como base de comparación; su existencia no se interpreta como una mejora nueva ni como un resultado experimental.
+
+El avance de esta iteración comprende el soporte de administración de parámetros, la consulta del historial de cambios y la lectura de parámetros desde Android. La validación con participantes se registra en 8.3.4 y el análisis de resultados en 8.4. La implementación técnica de estas capacidades no demuestra todavía su efecto sobre comprensión, facilidad de uso o conversión.
+
 ### **8.3.1. To-Be User Stories**
+
+Se mantienen los identificadores y las historias del Capítulo III. El alcance efectivamente implementado se detalla por separado para no presentar como terminadas historias cuyos criterios de aceptación aún no están cubiertos.
+
+| Historia | Necesidad del usuario | Alcance implementado al corte | Estado de la historia |
+|---|---|---|---|
+| US09: Actualizar tasas referenciales | Como Administrador, quiero actualizar las tasas de interés referenciales (TEA) del sistema, para que las nuevas simulaciones reflejen las condiciones actuales del mercado. | La rama de parámetros incorpora almacenamiento de la tasa inicial de 8,85 %, fecha de vigencia y consulta mediante `GET /api/parameters`. Android incorpora su lectura y envía la tasa disponible al solicitar una simulación. | Parcial. El almacenamiento y el GET están en la rama del PR backend #30; Android está integrado en `develop`. El PUT administrativo y su validación no están implementados en el alcance revisado. |
+| US10: Configurar rangos Mivivienda | Como Administrador, quiero actualizar los topes y valores del programa Mivivienda y del Bono del Buen Pagador, para mantener la exactitud legal de los subsidios estatales calculados. | La rama de parámetros incorpora tres rangos iniciales, su consulta pública y un proveedor que obtiene los rangos de BD para nuevas simulaciones. Android incorpora su lectura para la información del formulario. | Parcial. Los rangos y su consumo por la API están en el PR backend #30. No está implementada la edición por PUT. Los valores iniciales son referencias del proyecto y no acreditan conformidad normativa. |
+| US12: Historial de auditoría de parámetros | Como Administrador, quiero ver un historial completo de quién cambió cada parámetro y cuándo, para mantener la trazabilidad frente a auditorías normativas. | La API incorpora tabla de cambios, servicio de registro, consulta restringida al administrador, filtro por parámetro y respuesta con valores anterior y nuevo, responsable, fecha y documento de respaldo. | Implementación de backend integrada en `main`. La historia completa continúa pendiente de la interfaz web y del recorrido de actualización que origine los cambios. |
+
+Las historias y criterios originales se encuentran en el [Capítulo III, US09 a US12](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-report/blob/f589cdeb507e1740be8c899782775e5e5f7cf8ff/docs/07-chapter-3.md#L190-L225). US11, correspondiente a la previsualización antes de publicar, conserva su condición de pendiente y no se incluye como funcionalidad implementada.
+
+El rol de administrador y su autorización constituyen soporte técnico para estas historias. La lectura móvil de parámetros es una ampliación de su consumo, sin asignarle un identificador de historia nuevo. La documentación de parámetros explicita que la API todavía recibe la TEA en cada solicitud de simulación y que únicamente los rangos se obtienen directamente de la BD en el motor de nuevas simulaciones. [Alcance técnico y pendientes](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/620b57cf007ad3fc69ecb6c224d135acf63db993/docs/admin-parameters.md#L9-L39).
 
 ### **8.3.2. To-Be Product Backlog**
 
+El siguiente backlog presenta los incrementos con código verificable. El orden refleja sus dependencias técnicas para esta iteración; no sustituye las prioridades ni las estimaciones de Jira. Las historias parciales conservan esa condición aunque una de sus tareas técnicas ya esté terminada.
+
+| Orden | Incremento implementado | Relación | Estado verificable | Evidencia |
+|---|---|---|---|---|
+| 1 | Rol administrador en BD, semilla configurable, rol en JWT y autorización de rutas | Soporte de US09, US10 y US12 | Integrado en backend `main` | PR #24 y release #27 |
+| 2 | Tabla y servicio de historial; consulta con filtro y límite | Backend de US12 | Integrado en backend `main` | PR #25 y release #27 |
+| 3 | Documento de respaldo del cambio y validación de su longitud | Backend de US12 | Integrado en backend `main` | PR #26 y release #27 |
+| 4 | Tabla de parámetros, valores iniciales, GET público y lectura de rangos para nuevas simulaciones | Avance parcial de US09 y US10 | Implementado en rama; PR backend #30 abierto hacia `develop` | `feature/us09-us10-admin-parameters`, commit `620b57c` |
+| 5 | Lectura de tasa y rangos desde Android, con valores de referencia cuando no se obtiene una respuesta válida | Consumo móvil de parámetros | Integrado en Android `develop`; CI y distribución ejecutados | PR móvil #30 y commit de integración `190880f` |
+| 6 | Conteo de contactos móviles en EXP2 y verificación local de exportación/cálculo | Soporte de medición de ERQ-12 | Implementado en rama; PR backend #23 abierto | `feature/exp2-local-run`, commit `2fd803f` |
+
+La evidencia de integración corresponde a los PR backend [#24](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/24), [#25](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/25), [#26](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/26) y [#27](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/27), y al [PR móvil #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/pull/30). Los avances en rama corresponden a los PR backend [#30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/30) y [#23](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/23).
+
+El cierre funcional de US09 y US10 requiere los endpoints de actualización y sus validaciones. US11 requiere implementar la previsualización. US12 requiere completar la interfaz web y comprobar el registro de cambios desde la operación administrativa. Estas condiciones son pendientes de cierre, no incrementos terminados. No se asignan Story Points, estados de Jira ni resultados de aceptación que no estén respaldados por un registro verificable.
+
 ### **8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle**
+
+El ciclo de esta iteración conserva la separación entre implementación, integración, distribución y evaluación. El código y los pipelines permiten identificar la versión disponible para una validación posterior. Las decisiones sobre mantener, modificar o descartar una solución se completarán con la evidencia de 8.3.4 y 8.4.
 
 #### **8.3.3.1. To-Be Sprint Backlogs**
 
+El registro de ejecución del Sprint 4 se organiza por tareas observables. Las responsabilidades corresponden al plan del sprint; los estados reflejan el alcance encontrado en GitHub al corte.
+
+| Responsable | Trabajo del Sprint 4 con implementación | Relación | Estado al corte |
+|---|---|---|---|
+| Diego | Incorporar administrador, migración, semilla y autorización | Soporte administrativo | Backend integrado en `main` |
+| Diego | Incorporar consulta de historial y documento de respaldo | US12 | Backend integrado en `main`; recorrido completo pendiente |
+| Franco | Persistir los parámetros iniciales y obtener los rangos desde BD | US09 y US10 | Implementado en rama, PR #30 abierto |
+| Franco | Exponer la consulta pública de parámetros | US09 y US10 | Implementado en rama, PR #30 abierto |
+| Diego | Incorporar lectura móvil de tasa y rangos | Consumo de parámetros | Integrado en Android `develop`, PR móvil #30 |
+| Diego | Distribuir APK mediante Firebase App Distribution | Entrega móvil | Ejecución de distribución exitosa para `190880f` |
+| Franco | Corregir conteo de contactos móviles y verificar herramientas EXP2 en entorno local | ERQ-12 y soporte de medición | Implementado en rama, PR #23 abierto; datos sintéticos |
+
+La existencia de un PR abierto identifica trabajo disponible para revisión e integración y no determina por sí sola si recibió aprobación fuera de GitHub. Las tareas de entrevistas y el cálculo con datos reales se registran en sus secciones correspondientes. No se presenta una velocidad de equipo ni un burndown sin el registro del sprint en Jira.
+
 #### **8.3.3.2. Implemented To-Be Landing Page Evidence**
+
+El Landing Page se mantiene como componente del As-Is y como origen de los eventos definidos en 8.2.8. Los incrementos administrativos de este corte no aportan una modificación verificable del Landing que permita documentar una nueva pantalla o un nuevo recorrido To-Be.
+
+Por ello, las evidencias existentes del Capítulo V conservan su carácter de línea base. El GET público implementado en la rama de backend no acredita por sí solo que el Landing lo consuma ni que haya homologado sus valores con los parámetros de BD.
 
 #### **8.3.3.3. Implemented To-Be Frontend-Web Application Evidence**
 
+La aplicación web revisada conserva el flujo de autenticación y gestión de leads para asesores. La guarda de rutas exige el rol de asesor y cierra la sesión cuando no lo cumple. Por tanto, este corte no acredita un portal administrativo completo ni las pantallas To-Be de tasa, rangos, previsualización e historial. [Control de acceso del portal en develop](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-webApp/blob/ef2311fc38a7f06e70d2b68133620df7f5817ecf/src/router/index.ts#L72-L86).
+
+El endpoint de historial constituye una dependencia de la futura interfaz de US12. Su disponibilidad en backend no se presenta como evidencia de que la tabla web ya esté conectada. Las pantallas previas de asesores se conservan como As-Is.
+
 #### **8.3.3.4. Implemented To-Be Native-Mobile Application Evidence**
+
+El incremento móvil incorpora un servicio para consultar `GET /api/parameters` y un repositorio compartido que mantiene la tasa y los rangos disponibles. El repositorio inicia con valores de referencia y actualiza su estado cuando recibe una respuesta válida. Si la consulta falla, conserva los valores disponibles. El formulario observa ese estado, actualiza la información de tasa y bono y utiliza la tasa disponible al preparar la solicitud de simulación.
+
+| Evidencia | Alcance comprobable |
+|---|---|
+| [PR móvil #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/pull/30) | Integración del cambio en `develop` |
+| [Repositorio de parámetros](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/blob/190880f4448be04c434a8118d4f5a5e7931252ea/app/src/main/java/com/auracode/hiposim/feature/parameters/data/DefaultParametersRepository.kt#L15-L34) | Valores iniciales y actualización tras respuesta válida |
+| [Formulario de simulación](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/blob/190880f4448be04c434a8118d4f5a5e7931252ea/app/src/main/java/com/auracode/hiposim/feature/simulation/ui/SimulationFormViewModel.kt#L47-L69) | Observación de parámetros y actualización de información visible |
+| [Ejecución CI](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/actions/runs/46121066712) | ktlint, Android Lint, pruebas unitarias y compilación debug completados correctamente |
+| [Ejecución de distribución](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/actions/runs/46121066720) | Compilación del release firmado y subida a Firebase completadas correctamente |
+
+Estas ejecuciones corresponden al commit `190880f4448be04c434a8118d4f5a5e7931252ea`. La distribución acredita una compilación disponible para el grupo configurado; no demuestra instalación por los participantes ni el recorrido completo con el backend de parámetros, que permanece en rama. El uso de valores de referencia permite conservar el funcionamiento mientras esa integración se completa.
+
+Las mejoras previas de comparación y PDF forman parte de la línea base descrita en 8.1. Su presencia no se cuenta como un nuevo incremento del Sprint 4.
 
 #### **8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence**
 
+La API integrada incorpora el rol administrador, su semilla configurable y la consulta de historial. `GET /api/admin/parameters/history` está restringido al rol `admin`, documenta respuestas 401 y 403 y admite filtro por parámetro y límite de resultados. El servicio de registro incorpora valores anterior y nuevo, administrador, fecha y documento de respaldo; agrega la entrada a la unidad de trabajo y requiere que el llamador guarde el cambio.
+
+| Evidencia | Alcance comprobable |
+|---|---|
+| [Release backend #27](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/27) | Rol e historial integrados en `main` |
+| [Controlador de historial](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/src/HipoSim.Api/Admin/ParameterHistoryController.cs#L8-L54) | Autorización, consulta, filtro y límite |
+| [Registro y documento de respaldo](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/src/HipoSim.Api/Admin/ParameterChangeLog.cs#L42-L85) | Registro pendiente de guardado y validación del respaldo |
+| [Pruebas de administrador](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/tests/HipoSim.Api.Tests/AdminRoleTests.cs#L122-L206) | Casos de semilla, JWT, acceso autorizado y rechazo de otros roles |
+| [Pruebas de historial](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/tests/HipoSim.Api.Tests/ParameterHistoryTests.cs#L114-L270) | Casos de consulta, orden, filtro, permisos y respaldo |
+| [PR backend #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/30) | Parámetros iniciales, GET público y lectura de rangos implementados en rama |
+
+La configuración de Render declara `main` como rama de despliegue, `autoDeploy: true`, migración al iniciar y semilla habilitada. Esto describe el mecanismo configurado; no sustituye una comprobación autenticada de las operaciones y datos desplegados. [Configuración de Render](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/render.yaml#L12-L48).
+
+El corte no acredita un pipeline de CI del backend que ejecute restore, build y test para estos cambios. Los archivos de pruebas son evidencia de casos implementados; sus resultados de ejecución deben documentarse con la versión y el reporte correspondiente en el Capítulo VI.
+
+El [PR backend #23](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/23) complementa el soporte experimental al contar `lead_sent` junto con `contact_message_sent` y verificar exportación y cálculo con eventos de prueba locales. Es evidencia de instrumentación, no de resultados de usuarios. La definición de `completion_rate` continúa requiriendo revisión antes de interpretarse como proporción de simulaciones terminadas.
+
 #### **8.3.3.6. Team Collaboration Insights**
+
+La colaboración verificable se observa en la división entre soporte de administración e historial, implementación de parámetros, consumo móvil e instrumentación experimental. Los PR permiten seguir esos aportes sin confundir una dependencia técnica resuelta con una historia completa.
+
+| Contribución | Evidencia de colaboración | Siguiente punto de integración |
+|---|---|---|
+| Rol e historial de administración | PR backend #24, #25 y #26 integrados mediante #27 | Conectar los futuros PUT con el registro de historial y su documento de respaldo |
+| Parámetros de BD y consulta pública | PR backend #30 abierto hacia `develop` | Integrar y comprobar el contrato con Android |
+| Consumo móvil y entrega | PR móvil #30 integrado; CI y distribución de `190880f` | Verificar lectura de valores contra la API con parámetros desplegada |
+| Herramientas experimentales | PR backend #23 con corrección de contactos y prueba local | Resolver la definición de métricas y procesar datos reales |
+| Redacción del alcance To-Be | Secciones 8.3.1 a 8.3.3 con referencias a historias, código y pipelines | Revisar con los responsables y actualizar el corte al integrar cambios |
+
+La documentación de parámetros de la rama aún señala como pendiente el documento de respaldo de US12. Ese soporte ya existe en el backend integrado; los futuros endpoints deberán utilizar la firma actual de `ParameterChangeLog.Record`, que requiere `supportingDocument`. La reconciliación de este contrato es un punto de coordinación entre las tareas de parámetros e historial.
+
+La priorización y las tarjetas de experimentos mantienen su condición de planeamiento hasta contar con la ejecución y medición correspondientes. No se atribuye a las entrevistas existentes ni a los datos sintéticos una decisión experimental que no esté registrada.
 
 ### **8.3.4. To-Be Validation Interviews**
 
