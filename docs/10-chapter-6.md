@@ -14,20 +14,20 @@ La solución abarca una Landing Page desarrollada con HTML5, CSS3 y JavaScript; 
 |---|---|---|---|
 | Unit Testing | Método francés, conversión de tasas, cálculo de indicadores, validación de entradas y elegibilidad al BBP | US01, US02, US04, US05, US15, SP02 | Reglas matemáticas y de negocio correctas de manera aislada |
 | Integration Testing | Autenticación, servicio de simulación, persistencia, consentimiento, API y clientes web/móvil | TS02, TS06, TS07, TS08, US21–US25 | Intercambio de datos coherente y aplicación de permisos entre componentes |
-| Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP y gestión autorizada de leads | US01, US05, US09, US10, US11, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
+| Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP, gestión autorizada de leads y administración de parámetros | US01, US05, US09, US10, US11, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
 | System Testing | Navegación del sitio, resultados hipotecarios, acceso móvil y recorrido comprador–asesor | US14–US20, US13, US26, US21–US25 | Recorridos funcionales y seguros, con manejo comprensible de errores |
 
-Al cierre del Sprint 3 contamos con los siguientes resultados de ejecución, todos en verde:
+Contamos con los siguientes resultados de ejecución, todos en verde. Las filas de la API se midieron el 30 de noviembre de 2026 sobre `develop` (commit `f1a65a0`); las de la aplicación Android y el portal web corresponden al cierre del Sprint 3:
 
 | Producto | Suite | Pruebas | Ejecución |
 |---|---|---:|---|
 | API | `HipoSim.FinancialEngine.Tests` (motor financiero) | 121 | `dotnet test` sobre `develop` |
 | API | `HipoSim.Simulations.Tests` (simulación, gracia y reporte PDF) | 123 | `dotnet test` sobre `develop` |
-| API | `HipoSim.Api.Tests` (endpoints, autenticación, leads, escenarios, eventos y conformidad con OpenAPI) | 187 | `dotnet test` sobre `develop` |
+| API | `HipoSim.Api.Tests` (endpoints, autenticación, leads, escenarios, eventos, parámetros de administración y conformidad con OpenAPI) | 187 | `dotnet test` sobre `develop` |
 | Aplicación Android | Pruebas unitarias (`testDebugUnitTest`) | 292 | GitHub Actions en cada Pull Request, junto con `ktlint` y Android Lint |
 | Portal web | Pruebas unitarias y de componentes (`npm test`) | Suite del repositorio | GitHub Actions en cada Pull Request, junto con lint y verificación de tipos |
 
-En total, la API suma **431 pruebas** y la aplicación Android **292 pruebas unitarias**, además de sus pruebas de interfaz instrumentadas.
+En total, la API suma **431 pruebas** (eran 303 al cierre del Sprint 3) y la aplicación Android **292 pruebas unitarias** al cierre del Sprint 3, además de sus pruebas de interfaz instrumentadas.
 
 <div style="page-break-after: always;"></div>
 
@@ -237,6 +237,7 @@ Característica: Gestión segura de interesados inmobiliarios
     Entonces el sistema deniega el acceso
     Y no expone datos personales ni financieros
 ```
+
 <div style="page-break-after: always;"></div>
 
 **Administración de parámetros: US09, US10 y US11**
@@ -323,7 +324,7 @@ Las pruebas de sistema abarcan el comportamiento completo de los productos digit
 
 ## **6.2. Static Code Analysis & Verification**
 
-Complementamos las pruebas con análisis estático en cada producto. En la aplicación Android y en el portal web, el análisis se ejecuta en cada Pull Request dentro de la integración continua; en la API lo ejecutamos sobre la integración de las rama develop con las herramientas del SDK de .NET 9.
+Complementamos las pruebas con análisis estático en cada producto. En la aplicación Android y en el portal web, el análisis se ejecuta en cada Pull Request dentro de la integración continua; en la API lo ejecutamos manualmente sobre la rama `develop` con las herramientas del SDK de .NET 9.
 
 ### **6.2.1. Coding Standard & Code Conventions**
 
@@ -359,7 +360,7 @@ Decisiones sobre los hallazgos del 30 de noviembre:
 
 Entre ambas mediciones se sumaron 79 advertencias en modo Recommended; 75 de ellas son CA1707 de pruebas nuevas. En formato se sumaron 25 hallazgos de espacios en blanco y 15 sugerencias de estilo. Los 25 de espacios en blanco y 7 de las sugerencias están en el código y las pruebas de los parámetros de administración.
 
-No se encontraron vulnerabilidades en las dependencias. Entre las medidas de seguridad verificadas por las pruebas están el rechazo de solicitudes sin token (401) o de otro rol (403), el límite de solicitudes por IP en el formulario de contacto y en los eventos de uso, y el rechazo de propiedades con nombres de datos personales en `POST /api/events`. Como limitación, no ejecutamos un analizador de seguridad dedicado (por ejemplo CodeQL); queda como mejora para el Sprint 4, junto con la ejecución de estos análisis en la integración continua de la API.
+No se encontraron vulnerabilidades en las dependencias. Entre las medidas de seguridad verificadas por las pruebas están el rechazo de solicitudes sin token (401) o de otro rol (403), la restricción al administrador de los cambios y las previsualizaciones de parámetros, el límite de solicitudes por IP en el formulario de contacto y en los eventos de uso, y el rechazo de propiedades con nombres de datos personales en `POST /api/events`. Como limitaciones, no ejecutamos un analizador de seguridad dedicado (por ejemplo CodeQL) y estas revisiones todavía no se ejecutan en la integración continua: la rama `develop` medida no tiene un flujo de CI que compile o pruebe la API. Ambos puntos quedan pendientes.
 
 <div style="page-break-after: always;"></div>
 
