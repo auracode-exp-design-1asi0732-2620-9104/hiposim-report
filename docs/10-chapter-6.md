@@ -14,20 +14,20 @@ La solución abarca una Landing Page desarrollada con HTML5, CSS3 y JavaScript; 
 |---|---|---|---|
 | Unit Testing | Método francés, conversión de tasas, cálculo de indicadores, validación de entradas y elegibilidad al BBP | US01, US02, US04, US05, US15, SP02 | Reglas matemáticas y de negocio correctas de manera aislada |
 | Integration Testing | Autenticación, servicio de simulación, persistencia, consentimiento, API y clientes web/móvil | TS02, TS06, TS07, TS08, US21–US25 | Intercambio de datos coherente y aplicación de permisos entre componentes |
-| Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP y gestión autorizada de leads | US01, US05, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
+| Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP y gestión autorizada de leads | US01, US05, US09, US10, US11, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
 | System Testing | Navegación del sitio, resultados hipotecarios, acceso móvil y recorrido comprador–asesor | US14–US20, US13, US26, US21–US25 | Recorridos funcionales y seguros, con manejo comprensible de errores |
 
 Al cierre del Sprint 3 contamos con los siguientes resultados de ejecución, todos en verde:
 
 | Producto | Suite | Pruebas | Ejecución |
 |---|---|---:|---|
-| API | `HipoSim.FinancialEngine.Tests` (motor financiero) | 109 | `dotnet test` sobre `develop` |
-| API | `HipoSim.Simulations.Tests` (simulación, gracia y reporte PDF) | 118 | `dotnet test` sobre `develop` |
-| API | `HipoSim.Api.Tests` (endpoints, autenticación, leads, escenarios, eventos y conformidad con OpenAPI) | 76 | `dotnet test` sobre `develop` |
+| API | `HipoSim.FinancialEngine.Tests` (motor financiero) | 121 | `dotnet test` sobre `develop` |
+| API | `HipoSim.Simulations.Tests` (simulación, gracia y reporte PDF) | 123 | `dotnet test` sobre `develop` |
+| API | `HipoSim.Api.Tests` (endpoints, autenticación, leads, escenarios, eventos y conformidad con OpenAPI) | 187 | `dotnet test` sobre `develop` |
 | Aplicación Android | Pruebas unitarias (`testDebugUnitTest`) | 292 | GitHub Actions en cada Pull Request, junto con `ktlint` y Android Lint |
 | Portal web | Pruebas unitarias y de componentes (`npm test`) | Suite del repositorio | GitHub Actions en cada Pull Request, junto con lint y verificación de tipos |
 
-En total, la API suma **303 pruebas** y la aplicación Android **292 pruebas unitarias**, además de sus pruebas de interfaz instrumentadas.
+En total, la API suma **431 pruebas** y la aplicación Android **292 pruebas unitarias**, además de sus pruebas de interfaz instrumentadas.
 
 <div style="page-break-after: always;"></div>
 
@@ -237,6 +237,58 @@ Característica: Gestión segura de interesados inmobiliarios
     Entonces el sistema deniega el acceso
     Y no expone datos personales ni financieros
 ```
+<div style="page-break-after: always;"></div>
+
+**Administración de parámetros: US09, US10 y US11**
+
+```gherkin
+# language: es
+@US09 @US10 @US11 @parameters
+Característica: Administración de parámetros del simulador
+  Como administrador de HipoSim
+  Quiero actualizar y previsualizar la tasa de referencia y los rangos del bono
+  Para mantener vigentes los valores sin publicar un cambio por error
+
+  Escenario: Actualización de la TEA de referencia
+    Dado que el administrador ingresa una TEA válida con su documento de respaldo
+    Cuando confirma la actualización
+    Entonces el sistema guarda el nuevo valor con su fecha de vigencia
+    Y registra el cambio en el historial
+
+  @pending
+  Escenario: Uso de la TEA guardada en las nuevas simulaciones
+    Dado que el administrador actualizó la TEA de referencia
+    Cuando se solicita una nueva simulación
+    Entonces el sistema la calcula con la TEA guardada
+
+  Escenario: TEA negativa o igual a cero
+    Dado que el administrador ingresa una TEA negativa o igual a cero
+    Cuando intenta confirmar la actualización
+    Entonces el sistema rechaza el valor
+    Y mantiene la TEA vigente
+
+  Escenario: Nuevos tramos del bono
+    Dado que la normativa cambia
+    Cuando el administrador ajusta los rangos de precio y los montos del bono
+    Entonces las nuevas simulaciones evalúan la elegibilidad con los nuevos tramos
+
+  Escenario: Previsualización sin publicar el cambio
+    Dado que la TEA vigente es 8,85 %
+    Y que el administrador propone una TEA de 9 %
+    Cuando solicita una previsualización
+    Entonces el sistema muestra la cuota anterior de S/ 1908,88 y la cuota nueva de S/ 1928,22 de la simulación estándar
+    Y no publica el cambio
+
+  Escenario: Acceso restringido al administrador
+    Dado que quien llama no ha iniciado sesión o tiene el rol de comprador o de asesor
+    Cuando intenta cambiar o previsualizar un parámetro
+    Entonces el sistema deniega el acceso
+    Y no guarda ningún cambio
+```
+
+La simulación estándar de la previsualización corresponde a una vivienda de **S/ 280 000**, con cuota inicial de **S/ 42 000**, plazo de **240 meses** y Bono del Buen Pagador. Las cuotas del ejemplo no incluyen seguros.
+
+El uso de la TEA guardada en las nuevas simulaciones forma parte del criterio de aceptación de US09 y **todavía no está implementado**: `POST /api/simulations` calcula con la TEA que envía el cliente, por eso ese escenario se marca como `@pending`. Los demás escenarios de este bloque tienen pruebas automatizadas (xUnit) en la API. El archivo `tests/acceptance/features/parameters.feature` y el documento `docs/bdd-and-static-analysis.md` del repositorio de la API detallan las pruebas que corresponden a cada escenario.
 
 Para enlazar estos escenarios con la automatización, distinguimos la **especificación funcional** (archivo `.feature`), su **implementación ejecutable** (definiciones de pasos) y el **reporte de resultados**. Los escenarios aquí redactados constituyen especificaciones de aceptación; el informe actual no acredita todavía definiciones de pasos ejecutadas contra la API para cada uno de ellos. Esta distinción evita equiparar una historia redactada en Gherkin con una prueba automatizada que haya superado su ejecución.
 
@@ -271,7 +323,7 @@ Las pruebas de sistema abarcan el comportamiento completo de los productos digit
 
 ## **6.2. Static Code Analysis & Verification**
 
-Complementamos las pruebas con análisis estático en cada producto. En la aplicación Android y en el portal web, el análisis se ejecuta en cada Pull Request dentro de la integración continua; en la API lo ejecutamos sobre la integración de las ramas del Sprint 3 con las herramientas del SDK de .NET 9.
+Complementamos las pruebas con análisis estático en cada producto. En la aplicación Android y en el portal web, el análisis se ejecuta en cada Pull Request dentro de la integración continua; en la API lo ejecutamos sobre la integración de las rama develop con las herramientas del SDK de .NET 9.
 
 ### **6.2.1. Coding Standard & Code Conventions**
 
@@ -284,22 +336,28 @@ Complementamos las pruebas con análisis estático en cada producto. En la aplic
 
 ### **6.2.2. Code Quality & Code Security**
 
-Resultados del análisis estático de la API, medidos el 9 de noviembre de 2026 sobre la integración de las ramas de US03 y TS03 (documento `docs/bdd-and-static-analysis.md` del repositorio de la API):
+Resultados del análisis estático de la API, medidos el 30 de noviembre de 2026 sobre `develop` (commit `f1a65a0`) con el SDK de .NET 9.0.321 (documento `docs/bdd-and-static-analysis.md` del repositorio de la API). Como referencia incluimos la medición del 9 de noviembre, hecha sobre la integración de las ramas de US03 y TS03:
 
-| Revisión | Comando | Resultado |
-|---|---|---|
-| Compilación con analizadores por defecto | `dotnet build` | 0 advertencias y 0 errores |
-| Analizadores de .NET en modo Recommended | `dotnet build -p:AnalysisMode=Recommended` | 179 advertencias y 0 errores |
-| Formato | `dotnet format --verify-no-changes` | 651 hallazgos (621 de espacios en blanco y 30 sugerencias de estilo) |
-| Paquetes con vulnerabilidades conocidas | `dotnet list package --vulnerable --include-transitive` | Ninguno, incluido QuestPDF 2026.9.1 |
-| Paquetes en desuso | `dotnet list package --deprecated` | Solo `xunit 2.9.2`, marcado como Legacy |
+| Revisión | Comando | 9 de noviembre | 30 de noviembre |
+|---|---|---|---|
+| Compilación con analizadores por defecto | `dotnet build` | 0 advertencias y 0 errores | 0 advertencias y 0 errores |
+| Analizadores de .NET en modo Recommended | `dotnet build -p:AnalysisMode=Recommended` | 179 advertencias y 0 errores | 258 advertencias y 0 errores |
+| Formato | `dotnet format --verify-no-changes --severity info` | 651 hallazgos (621 de espacios en blanco y 30 sugerencias de estilo) | 691 hallazgos (646 de espacios en blanco y 45 sugerencias de estilo) |
+| Paquetes con vulnerabilidades conocidas | `dotnet list package --vulnerable --include-transitive` | Ninguno | Ninguno, incluido QuestPDF 2026.9.1 |
+| Paquetes en desuso | `dotnet list package --deprecated` | Solo `xunit 2.9.2`, marcado como Legacy | Solo `xunit 2.9.2`, marcado como Legacy |
+
+Decisiones sobre los hallazgos del 30 de noviembre:
 
 | Hallazgo | Cantidad | Decisión |
 |---|---:|---|
-| CA1707, guiones bajos en nombres de pruebas | 166 | Aceptado: es la convención `Metodo_Cuando_Resultado` de las pruebas. |
+| CA1707, guiones bajos en nombres de pruebas | 241 | Aceptado: las pruebas usan nombres descriptivos separados con guiones bajos. |
 | CA1305, conversión de texto sin cultura | 7 | Pendiente de riesgo bajo: se corrige con `CultureInfo.InvariantCulture` en las pruebas afectadas. |
+| CA1861, arreglos constantes pasados como argumento | 3 | Aceptado: están en migraciones generadas por Entity Framework Core. |
+| CA1848, forma de registrar mensajes | 1 | Aceptado: es una sugerencia de rendimiento en un mensaje que solo se escribe si falta un parámetro en la base de datos. |
 | CA1822, CA1859, CA1869 y CA1050 | 6 | Aceptados: sugerencias de estilo o rendimiento sin efecto funcional. |
-| Espacios en blanco en `HipoSim.Api` y sus pruebas | 621 | Se corrigen con `dotnet format whitespace`; ninguno está en el motor financiero. |
+| Espacios en blanco en `HipoSim.Api` y sus pruebas | 646 | Pendiente: se corrigen con `dotnet format whitespace`; ninguno está en el motor financiero. |
+
+Entre ambas mediciones se sumaron 79 advertencias en modo Recommended; 75 de ellas son CA1707 de pruebas nuevas. En formato se sumaron 25 hallazgos de espacios en blanco y 15 sugerencias de estilo. Los 25 de espacios en blanco y 7 de las sugerencias están en el código y las pruebas de los parámetros de administración.
 
 No se encontraron vulnerabilidades en las dependencias. Entre las medidas de seguridad verificadas por las pruebas están el rechazo de solicitudes sin token (401) o de otro rol (403), el límite de solicitudes por IP en el formulario de contacto y en los eventos de uso, y el rechazo de propiedades con nombres de datos personales en `POST /api/events`. Como limitación, no ejecutamos un analizador de seguridad dedicado (por ejemplo CodeQL); queda como mejora para el Sprint 4, junto con la ejecución de estos análisis en la integración continua de la API.
 
