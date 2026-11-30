@@ -617,6 +617,28 @@ Cada evento lleva un identificador de sesión aleatorio, que se crea al abrir el
 
 #### **8.3.3.6. Team Collaboration Insights**
 
+### **Matriz de Evaluación Ética y de Impacto**
+
+<p style="text-align: justify;">
+  Evaluamos las consecuencias de HipoSim sobre los compradores de primera vivienda, los asesores inmobiliarios y las personas indirectamente afectadas. Conforme al Anexo F del Final Project Statement y al Student Outcome 4, distinguimos los beneficios esperados de los riesgos y establecemos acciones de diseño y verificación. La magnitud indicada es una apreciación cualitativa del riesgo, no una medición experimental. Las acciones pendientes no se presentan como funcionalidades ya verificadas.
+</p>
+
+| Dimensión / Criterio a Evaluar | Identificación de Riesgos e Impactos (Positivos y Negativos) | Evaluación del Impacto (¿A quién afecta y cuál es la magnitud?) | Estrategias de Mitigación y Acciones de Diseño |
+|---|---|---|---|
+| **1. Salud Pública y Seguridad** | **Positivo:** comparar cuotas y costos puede reducir la incertidumbre financiera. **Negativo:** una TEA, TCEA, gracia o bono incorrectos pueden favorecer decisiones de sobreendeudamiento y generar estrés económico. | Compradores y sus hogares. Magnitud alta: una decisión hipotecaria compromete ingresos durante años. | Mantener el carácter referencial de los resultados; verificar el motor con pruebas de regresión, mostrar el costo total y comprobar que US11 previsualice cambios sin publicarlos. No recomendar créditos como si fueran ofertas garantizadas. |
+| **2. Inclusión y Accesibilidad** | **Positivo:** la web y Android amplían el acceso a información financiera. **Negativo:** tecnicismos, importes mal distribuidos, dispositivos limitados o interfaces incompatibles con tecnologías de asistencia pueden excluir usuarios. | Compradores con baja alfabetización financiera, discapacidad visual o acceso limitado a internet. Magnitud media-alta. | Aplicar WCAG 2.2, etiquetas accesibles, contraste, navegación por teclado y TalkBack; mantener ES/EN y explicar los indicadores en lenguaje sencillo. Verificar la presentación monetaria y los hallazgos pendientes de 6.3.3. |
+| **3. Impacto Social y Cultural** | **Positivo:** el acceso a información comparable favorece decisiones autónomas. **Negativo:** el envío de datos a inmobiliarias sin consentimiento o el uso comercial discriminatorio puede perjudicar la confianza y autonomía. | Compradores, familias y asesores. Magnitud alta si se divulga información sin autorización. | Exigir consentimiento explícito (US21), limitar los leads a la inmobiliaria autorizada y evitar decisiones automatizadas de elegibilidad comercial a partir de datos sensibles. Utilizar datos ficticios durante las pruebas. |
+| **4. Impacto Económico** | **Positivo:** reduce el esfuerzo de comparación de créditos y seguimiento de leads. **Negativo:** parámetros desactualizados o alterados pueden producir proyecciones erróneas; la pérdida de la base de datos interrumpe el servicio. | Compradores, inmobiliarias y equipo operador. Magnitud alta por el costo potencial de una decisión equivocada o de pérdida de datos. | Centralizar tasas y rangos (US09–US10), validar entradas, registrar la fuente y vigencia, previsualizar cambios (US11) y auditar versiones (US12). Ejecutar CI (DO1), controlar el despliegue (DO2) y verificar respaldos fuera de Render. |
+| **5. Impacto Ambiental (Antrópico)** | **Positivo:** los reportes PDF y las consultas digitales pueden evitar algunas impresiones y desplazamientos. **Negativo:** cómputo, almacenamiento, telemetría y monitoreo permanente consumen energía. | Medio ambiente y operadores de infraestructura. Magnitud no cuantificada; impacto potencial acumulativo. | Evitar solicitudes redundantes, limitar eventos y retención, optimizar consultas y dimensionar el monitoreo a la necesidad real. Medir consumo y uso de recursos antes de afirmar reducciones de emisiones. |
+| **6. Enfoque Global** | **Positivo:** el soporte bilingüe y el contrato REST facilitan la interoperabilidad. **Negativo:** la infraestructura cloud y la transferencia de información pueden introducir riesgos de privacidad, residencia de datos y diferencias regulatorias. | Usuarios y organizaciones que tratan datos del sistema. Magnitud alta si se incumplen obligaciones de protección de datos. | Revisar ubicación de servicios y transferencias conforme a la Ley N.° 29733; emplear HTTPS, secretos fuera del repositorio, control por roles y minimización de datos. No extrapolar los parámetros peruanos a otros mercados. |
+| **7. Revelación de Peligros y Responsabilidad** | **Riesgo:** cambios no autorizados en tasas o acceso indebido a leads, credenciales o respaldos; pérdida de datos por caducidad de la base gratuita. **Positivo:** la auditoría y el registro de incidencias favorecen la rendición de cuentas. | Compradores, inmobiliarias y equipo. Magnitud alta o crítica según exposición y alcance de la incidencia. | Validar JWT y respuestas 401/403; restringir US09–US12 al administrador; conservar historial y evidencia sin exponer secretos. Ante un incidente, contener el servicio afectado, evaluar el alcance, informar a responsables y afectados según corresponda, corregir y verificar antes de reanudar. |
+
+<p style="text-align: justify;">
+  Como juicio profesional, priorizamos la exactitud financiera, la privacidad y la continuidad por encima de la rapidez de publicación. Las correcciones de precisión y empates descritas en 6.3.3 aportan evidencia de esta prioridad; los controles administrativos, el respaldo verificable y los resultados de los experimentos requieren sus propias evidencias. La liberación debe condicionarse a la ausencia de defectos críticos en cálculos y permisos, a la trazabilidad de cambios y a pruebas satisfactorias del alcance correspondiente. Esta evaluación se fundamenta en los principios de responsabilidad profesional del código de ética ACM/IEEE-CS y no constituye una certificación de cumplimiento normativo.
+</p>
+
+<div style="page-break-after: always;"></div>
+
 ### **8.3.4. To-Be Validation Interviews**
 
 #### **8.3.4.1. Interview Design**
@@ -767,5 +789,19 @@ Los resultados se analizarán posteriormente en 8.4, contrastando las medidas co
 ## **8.6. To-Be Software Platform Pre-launch**
 
 ### **8.6.1. About-the-Product Intro Video**
+
+<p style="text-align: justify;">
+  El video introductorio de HipoSim está orientado a compradores de primera vivienda y asesores inmobiliarios. Presentará el problema de comparar alternativas hipotecarias, la simulación referencial, la interpretación de cuotas y costos, el guardado y comparación de escenarios, y el contacto con inmobiliarias previa autorización. La demostración del panel administrativo se incluirá únicamente si se encuentra integrada y verificada en la versión de liberación.
+</p>
+
+| Elemento | Registro |
+|---|---|
+| Duración objetivo | 1 a 3 minutos, según el Anexo C del enunciado |
+| Secuencia propuesta | Problema y propuesta de valor; demostración móvil; flujo del asesor; testimonios autorizados; invitación a conocer HipoSim |
+| Evidencia audiovisual | Pendiente de grabación o incorporación del archivo final y su captura |
+| Publicación | Pendiente de enlaces reales a Microsoft Stream y YouTube; incorporar en la Landing Page |
+
+La pauta es una propuesta de edición; no acredita que el video haya sido grabado ni que se hayan obtenido testimonios de ambos segmentos.
+
 
 ### **8.6.2. Summary using Gees FrameWork**
