@@ -588,42 +588,41 @@ Para esta evaluación se consideran los principios de usabilidad de Jakob Nielse
 - Descargar el reporte de una simulación.
 - Consultar y gestionar las solicitudes de compradores interesados desde la plataforma web.
 
+
 **Escala de severidad**
 
-<table>
-    <thead>
-        <tr>
-            <th colspan="5">Escala de severidad</th>
-        </tr>
-        <tr>
-            <th>1</th>
-            <th>2</th>
-            <th>3</th>
-            <th>4</th>
-            <th>5</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>No tan grave</td>
-            <td>Leve</td>
-            <td>Moderado</td>
-            <td>Grave</td>
-            <td>Muy grave</td>
-        </tr>
-    </tbody>
-</table>
+Para clasificar los problemas identificados durante la evaluación heurística se utiliza una escala de cuatro niveles. La severidad se determina considerando el impacto del problema en las tareas del usuario, su persistencia y la posibilidad de que genere errores de interpretación o impida completar una operación.
+
+| Nivel | Clasificación | Descripción |
+|---|---|---|
+| 1 | Cosmético | Problema visual que no impide completar la tarea y cuya corrección tiene baja urgencia. |
+| 2 | Menor | Dificultad de usabilidad que afecta la claridad o comodidad de la interacción, pero permite completar la tarea. |
+| 3 | Mayor | Problema que puede ocasionar errores de interpretación, afectar decisiones del usuario o dificultar considerablemente una tarea. |
+| 4 | Crítico | Problema que impide completar una tarea esencial o genera un riesgo grave para el uso correcto de la plataforma. |
+
+La clasificación corresponde a una valoración heurística preliminar. Los resultados de las sesiones de validación podrán utilizarse posteriormente para revisar las prioridades de corrección.
+
+
 
 **Tabla de resumen**
 
-La siguiente tabla presenta los problemas preliminares identificados durante las pruebas técnicas de la aplicación móvil. La severidad asignada corresponde a una valoración inicial del equipo y podrá actualizarse después de las entrevistas de validación.
+La siguiente tabla presenta los problemas identificados durante la revisión de la aplicación móvil HipoSim. La severidad se asignó considerando el impacto potencial de cada problema sobre la comprensión financiera, la consistencia visual y la ejecución de las tareas del comprador.
 
-| #Orden | Problema | Escala de severidad | Heurística evaluada | Estado |
+| #Orden | Problema | Severidad (1–4) | Heurística evaluada | Estado |
 |---|---|---|---|---|
-| #1 | Redondeo de los importes monetarios en la comparación de escenarios. | 3 | Consistencia y estándares | Corregido |
-| #2 | Resaltado de un único escenario cuando existen valores mínimos empatados. | 3 | Consistencia y estándares | Corregido |
-| #3 | Distribución de importes extensos en varias líneas al comparar tres escenarios. | 2 | Diseño estético y minimalista | Pendiente |
-| #4 | Diferencia de precisión monetaria entre la lista de escenarios y la pantalla de comparación. | 2 | Consistencia y estándares | Pendiente |
+| #1 | Redondeo de los importes monetarios en la comparación de escenarios. | 3 — Mayor | Consistencia y estándares | Corregido |
+| #2 | Resaltado de un único escenario cuando existen valores mínimos empatados. | 3 — Mayor | Consistencia y estándares | Corregido |
+| #3 | Distribución de importes extensos en varias líneas al comparar tres escenarios. | 2 — Menor | Diseño estético y minimalista | Pendiente |
+| #4 | Diferencia de precisión monetaria entre la lista de escenarios y la pantalla de comparación. | 2 — Menor | Consistencia y estándares | Pendiente |
+
+**Justificación de las severidades**
+
+- **Problema #1 — Severidad 3:** el redondeo podía ocultar diferencias pequeñas entre escenarios, afectando la interpretación de importes financieros.
+- **Problema #2 — Severidad 3:** el resaltado de una sola alternativa podía inducir al comprador a identificar incorrectamente el escenario con menor valor.
+- **Problema #3 — Severidad 2:** la distribución de importes en varias líneas dificulta la lectura, pero no se ha acreditado que impida completar la comparación.
+- **Problema #4 — Severidad 2:** la diferencia de formato entre pantallas afecta la consistencia y puede generar dudas; su impacto efectivo deberá contrastarse durante las pruebas con usuarios.
+
+Los niveles reflejan la valoración inicial del equipo y no constituyen resultados cuantitativos de las entrevistas.
 
 <div style="page-break-after: always;"></div>
 

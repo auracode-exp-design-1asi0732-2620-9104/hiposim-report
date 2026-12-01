@@ -8,7 +8,11 @@
 | Landing Page | [Sitio publicado en GitHub Pages](https://auracode-exp-design-1asi0732-2620-9104.github.io/hiposim-LandingPage/) | 5.1.4 y 5.2.2; publicación web con acceso HTTPS |
 | Aplicación web del asesor | [Repositorio hiposim-webApp](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-webApp) | 5.2.3; autenticación, bandeja, ficha y seguimiento de leads |
 | Aplicación móvil Android | [Repositorio hiposim-app-mobile](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile) | 5.2.4; registro contextual, simulación y resultados móviles |
+| Aplicación web del asesor | [URL de Vercel](https://hiposim-web.vercel.app) | 7.3.2; publicación registrada en el informe |
+| API RESTful | [Repositorio hiposim-backEnd](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd) | 5.2.6; código, motor financiero y pruebas |
+| API RESTful | [Swagger en Render](https://hiposim-api.onrender.com/swagger) / [Health](https://hiposim-api.onrender.com/health) | 7.3.2; despliegue de demostración documentado |
 
+<div style="page-break-after: always;"></div>
 
 ## **Annex B. Registro audiovisual de entrevistas de investigación**
 
@@ -104,13 +108,55 @@
 | `GET` | `/health` | Consultar el estado operativo del servicio | TS02 |
 
 
+<div style="page-break-after: always;"></div>
+
 ## **Annex F. Estado de las evidencias de calidad y despliegue**
 
 | Área | Evidencia consignada en el informe | Alcance verificable |
 |---|---|---|
-| Landing Page | Repositorio y URL pública en GitHub Pages | Publicación del sitio estático |
-| Aplicación Android | 35 pruebas unitarias y 4 pruebas de interfaz en emulador | Pruebas registradas para el producto móvil |
-| Integración continua Android | Flujo de GitHub Actions, ktlint y Android Lint | Automatización documentada para Android |
-| Aplicación web del asesor | Pantallas con datos de ejemplo y repositorio propio | Implementación de interfaz; integración real descrita como objetivo del Sprint 2 |
-| API RESTful y PostgreSQL | Componentes, diseño de endpoints y estrategia de despliegue | Contrato y arquitectura, sin reporte completo de ejecución o URL productiva en el informe |
-| Entrega y despliegue continuo | Etapas, controles y criterios de liberación del Capítulo VII | Proceso definido; no equivale a operación productiva automatizada de toda la plataforma |
+| Landing Page | Repositorio y URL pública en GitHub Pages | Publicación documentada del sitio estático |
+| Aplicación Android | 292 pruebas unitarias al cierre del Sprint 3; distribución 0.1.0 (10) | Resultados y distribución interna registrados en el Capítulo VII |
+| API RESTful | 303 pruebas al cierre del Sprint 3; Swagger y `/health` en Render | Resultados y despliegue de demostración documentados; no certificación productiva |
+| Portal web | Flujo CI y URL de Vercel registrados en 7.1 y 7.3 | Publicación descrita; validar el recorrido final con API |
+| DO1 / DO2 | CI de la API y despliegue automático condicionado a verificaciones | Pendiente de evidencia de ejecución de la versión final |
+| PostgreSQL | Base administrada por Render; incidente de caducidad en 7.4.3 | Pendiente de evidencia de conexión actual, respaldo y restauración aislada |
+| EXP2 | Instrumentación y métricas descritas en el Capítulo VIII | Pendiente de exportación y resultados finales; no se incluyen valores estimados como observados |
+
+<div style="page-break-after: always;"></div>
+
+## **Annex G. Evidencia audiovisual de validación**
+
+Los enlaces siguientes provienen del registro de validación del Capítulo VI; corresponden al entorno local y no equivalen a las entrevistas To-Be del Trabajo Final.
+
+| Segmento | Evidencia | Duración registrada |
+|---|---|---|
+| Inmobiliarias | [Entrevista de validación 1](https://drive.google.com/file/d/1lBARHJ5aXndSZkgL7pgg14L03eFD84jq/view?usp=drive_link) | 05:29 |
+| Inmobiliarias | [Entrevista de validación 2](https://drive.google.com/file/d/1cDnaxrUroIwLSk7pDJxnPiv8eSgKwPRx/view?usp=sharing) | 08:08 |
+| Compradores de primera vivienda | Pendiente de registro de las entrevistas de validación | Pendiente |
+
+<div style="page-break-after: always;"></div>
+
+## **Annex H. Videos de Exposiciones**
+
+| Entrega | Evidencia en Microsoft Stream |
+|---|---|
+| AV1 | Pendiente de recuperar enlace original |
+| TP | Pendiente de recuperar enlace original |
+| AV2 | Pendiente de recuperar enlace original |
+| TF / TB2 | Pendiente de incorporar video final |
+
+Los enlaces de exposición no se encontraron en el informe base. Se incorporarán únicamente las URLs reales de los videos publicados y autorizados para evaluación.
+
+<div style="page-break-after: always;"></div>
+
+## **Annex I. Evidencias de integración, despliegue y respaldo de la API (DO1 y DO2)**
+
+| Control | Evidencia requerida | Estado de la evidencia final |
+|---|---|---|
+| DO1 | Ejecución GitHub Actions con restore, build, test, artefacto TRX y construcción Docker; commit asociado | Pendiente de incorporar ejecución real |
+| DO2 | Configuración de Render con rama `main` y despliegue tras CI; evento y commit publicado; respuesta de `/health` | Pendiente de incorporar ejecución real |
+| Base de datos | Versión del servidor y lista de tablas; conexión verificada sin mostrar credenciales | Pendiente de ejecución autorizada |
+| Respaldo | Archivo privado generado con `pg_dump`, tamaño, fecha, SHA-256 y comprobación con `pg_restore` | Pendiente de ejecución autorizada |
+| Recuperación | Restauración en base aislada y comprobación de tablas y datos de prueba | Pendiente de prueba; no restaurar sobre la base activa |
+
+Los respaldos y las cadenas de conexión no deben incorporarse al repositorio público ni al informe. Las capturas destinadas a evaluación deben excluir contraseñas, tokens, datos personales y cadenas de conexión.
