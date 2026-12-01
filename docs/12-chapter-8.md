@@ -774,7 +774,95 @@ Los resultados se analizarán posteriormente en 8.4, contrastando las medidas co
 **Estado de ejecución:** protocolo de validación preparado; participantes y resultados específicos pendientes de registro en 8.3.4.2.
 
 
+
 #### **8.3.4.2. Interview Record**
+
+Esta sección reúne los resúmenes de **cuatro entrevistas realizadas con potenciales compradores de primera vivienda** durante la validación To-Be de HipoSim. La muestra planificada es de cinco compradores; el registro del quinto participante se incorporará una vez realizada su sesión. Las descripciones siguientes proceden de los resúmenes proporcionados por el responsable de la validación y no sustituyen las grabaciones ni los instrumentos originales.
+
+**Estado de participantes y evidencias**
+
+| Código | Participante | Edad | Antecedentes relevantes | Estado del registro |
+|---|---|---:|---|---|
+| COM-01 | César | 23 | Interesado en comprar un departamento; conocimientos financieros básicos y sin experiencia previa con simuladores hipotecarios. | Entrevista realizada; resumen disponible. |
+| COM-02 | Gustavo Honorio | 24 | Evalúa comprar su primera vivienda; no había utilizado simuladores de préstamos. | Entrevista realizada; resumen disponible. |
+| COM-03 | Alec Azcarruz | 25 | Interesado en una vivienda propia; experiencia previa con simuladores de préstamos. | Entrevista realizada; resumen disponible. |
+| COM-04 | Danfer Marrufo | 21 | Interesado en independizarse; conocimientos derivados de experiencias familiares y cálculos manuales. | Entrevista realizada; resumen disponible. |
+| COM-05 | Por registrar | — | Por registrar tras la quinta entrevista. | Pendiente. |
+
+Las fechas exactas, versiones de la aplicación, enlaces a videos, consentimientos de grabación, tiempos, solicitudes de ayuda y respuestas individuales del cuestionario se incorporarán únicamente tras contrastarlos con los registros de las sesiones. No se consideran medidos por el hecho de contar con un resumen narrativo.
+
+##### Registro COM-01 — César
+
+**Perfil y contexto.** César tiene 23 años, reside en San Juan de Lurigancho y manifestó interés en comprar un departamento en los próximos años. No había utilizado previamente un simulador hipotecario. Consideró prioritarios la cuota mensual, el costo total, la cuota inicial y los beneficios estatales.
+
+**Actividades y observaciones.** Según su resumen, realizó una simulación de una vivienda de **S/ 280 000**, con inicial de **S/ 42 000** y plazo de **20 años**, obteniendo una cuota aproximada de **S/ 1 900**. Valoró la sencillez del formulario, pero tuvo dudas sobre los requisitos del **Bono del Buen Pagador**. Al revisar el cronograma interpretó amortización, intereses y reducción del saldo pendiente, aunque mostró incertidumbre acerca de los gastos incluidos en la **TCEA**. En la comparación distinguió que ampliar el plazo puede reducir la cuota y aumentar el costo total. Consideró útil ver alternativas simultáneas y distinguir importes mínimos por color.
+
+**Hallazgos y oportunidades de mejora.** Explicar los requisitos de acceso al bono; aclarar qué componentes incorpora la TCEA; explicar la razón de los empates en los indicadores mínimos.
+
+**Vinculación experimental.** E01: se describe una simulación completada, sin evidencia suficiente del tiempo o de ausencia de ayuda. E02: observaciones parciales de comprensión financiera, sin seis respuestas calificables. E03: reconoce la diferencia entre cuota y costo total, pero falta contrastar todo el recorrido con los criterios del experimento. E04: uso espontáneo del PDF no documentado.
+
+**Evidencia de sesión:** video, fecha, versión y ficha de observación pendientes de enlazar/verificar.
+
+##### Registro COM-02 — Gustavo Honorio
+
+**Perfil y contexto.** Gustavo Honorio tiene 24 años y evalúa adquirir su primera vivienda. Declaró no tener experiencia anterior con simuladores de préstamos ni conocimientos previos sobre hipotecas. Consideró importantes la cuota mensual y los costos asociados al financiamiento.
+
+**Actividades y observaciones.** Describió la aplicación como sencilla y cómoda; destacó que visualizar anticipadamente los costos le genera mayor tranquilidad. Durante la comparación, identificó una alternativa de **S/ 150 000 a 20 años** como la de menor cuota mensual, con **S/ 943,15** según el resumen aportado. Reconoció valores mínimos empatados y valoró el resaltado mediante colores. Manifestó preferencia por la alternativa de menor pago mensual y no reportó dificultades específicas.
+
+**Hallazgos y oportunidades de mejora.** La visualización de importes favoreció la percepción de claridad y confianza. No se registró una mejora específica propuesta por este participante.
+
+**Vinculación experimental.** E01: valoración favorable de la facilidad de uso sin registro completo de tiempo/ayuda. E02: respuestas y puntaje del cuestionario no disponibles. E03: identificación de menor cuota y empates descrita, pendiente de cotejo con los demás criterios y escenarios efectivamente evaluados. E04: uso espontáneo del PDF no documentado.
+
+**Observación metodológica:** el escenario citado de S/ 150 000 es diferente del caso común de S/ 280 000 previsto inicialmente en el diseño; esta diferencia debe declararse y revisarse antes de cualquier agregación cuantitativa.
+
+**Evidencia de sesión:** video, fecha, versión y ficha de observación pendientes de enlazar/verificar.
+
+##### Registro COM-03 — Alec Azcarruz
+
+**Perfil y contexto.** Alec Azcarruz tiene 25 años, reside en San Juan de Miraflores y manifestó interés en tener una vivienda propia. Señaló experiencia previa en simuladores y consideró importantes la tasa y el plazo para estimar el costo del crédito.
+
+**Actividades y observaciones.** Realizó y comparó **tres escenarios**. Describió la simulación como clara y de pasos accesibles. Identificó una alternativa asociada a una vivienda en **San Isidro** como de menor cuota, cercana a **S/ 2 000**, frente a otra alternativa en **La Molina** de cuota aproximada de **S/ 4 000**. Mostró dificultades con amortización, intereses, TCEA y otros conceptos; aun así, reconoció que prolongar el plazo puede aumentar intereses y costo total aunque reduzca la cuota mensual.
+
+**Hallazgos y oportunidades de mejora.** Incorporar explicaciones simples para los indicadores financieros y, como información complementaria de los inmuebles, datos como los **metros cuadrados**.
+
+**Vinculación experimental.** E01: el resumen señala realización de simulaciones, pero no permite calcular éxito sin ayuda. E02: existen dificultades de interpretación, sin registro de puntuación individual de las seis preguntas. E03: se reporta selección de una menor cuota entre tres escenarios, sin documentación suficiente de la identificación de menor costo total y empates. E04: uso espontáneo del PDF no documentado.
+
+**Observación metodológica:** los escenarios vinculados a distintas ubicaciones pueden diferir del conjunto de comparación propuesto; no se asumirá equivalencia de condiciones sin revisar las evidencias.
+
+**Evidencia de sesión:** video, fecha, versión y ficha de observación pendientes de enlazar/verificar.
+
+##### Registro COM-04 — Danfer Marrufo
+
+**Perfil y contexto.** Danfer Marrufo tiene 21 años, está interesado en independizarse y señaló conocimientos sobre préstamos por experiencias familiares y cálculos propios. Consideró relevantes cuota mensual, interés, plazo y costo total.
+
+**Actividades y observaciones.** Valoró la facilidad de simulación y el detalle de los resultados. Comparó alternativas asociadas a **Surco, Miraflores y San Isidro**, y consideró útil compartir simulaciones con inmobiliarias. Según el resumen, mostró conocimiento general de amortización, intereses, TCEA, VAN y TIR. Identificó una alternativa de **25 años** como la de cuota más baja y una vivienda en **Miraflores** como la de menor costo total, prefiriendo esta última por su ahorro a largo plazo. Reconoció empates entre valores mínimos.
+
+**Hallazgos y oportunidades de mejora.** Revisar la estética y combinación de colores sin perder el detalle de la información presentada.
+
+**Vinculación experimental.** E01: la ejecución de simulación se describe favorablemente, sin tiempo ni ayuda registrados. E02: conocimientos generales observados, sin seis respuestas puntuadas. E03: identifica diferencias entre cuota, costo y empates según el resumen; queda pendiente la corroboración con los escenarios y registros originales. E04: exportación espontánea de PDF no registrada.
+
+**Evidencia de sesión:** video, fecha, versión y ficha de observación pendientes de enlazar/verificar.
+
+##### Registro COM-05 — Quinta entrevista pendiente
+
+La quinta entrevista de comprador permanece pendiente. Se incorporarán su perfil, condiciones de prueba, respuestas, observaciones, tiempos y enlaces de evidencia después de ejecutarla. No se atribuyen resultados a una sesión todavía no documentada.
+
+**Síntesis cualitativa preliminar**
+
+Los cuatro participantes valoraron favorablemente la facilidad de uso o claridad de la simulación y la comparación de alternativas. En los resúmenes también se describe utilidad del resaltado visual para encontrar importes menores y, en varios casos, detectar empates. Sin embargo, la comprensión financiera no fue uniforme: César expresó dudas sobre la TCEA; Alec presentó dificultades con amortización, intereses y otros indicadores; Danfer mostró mayor familiaridad con los conceptos.
+
+Los hallazgos sugieren cuatro líneas de mejora: (1) explicaciones accesibles de indicadores financieros, (2) información sobre requisitos del Bono del Buen Pagador, (3) mejor contexto en la comparación, incluyendo empates y características de los inmuebles, y (4) revisión de detalles visuales de la interfaz. Son **propuestas preliminares** basadas en observaciones cualitativas, no decisiones experimentales definitivas.
+
+**Limitaciones para la interpretación experimental**
+
+- **Muestra incompleta:** cuatro entrevistas documentadas de cinco previstas; no se presupone el resultado de COM-05.
+- **Datos ausentes:** los resúmenes no documentan de forma uniforme tiempos, ayudas, seis respuestas individuales de E02, ni eventos/acciones espontáneos de E04.
+- **Condiciones heterogéneas:** algunos participantes utilizaron escenarios distintos a los propuestos inicialmente. No se combinarán como pruebas estrictamente comparables sin revisar los protocolos efectivamente aplicados.
+- **Evidencia pendiente:** los enlaces a grabaciones y la información de versión y fecha deben añadirse tras verificarse; no se inventarán ni se usarán como acreditados.
+- **Estado de hipótesis:** con estos resúmenes todavía no puede declararse el cumplimiento cuantitativo de E01, E02 o E03; E04 sigue siendo exploratorio.
+
+**Estado del registro:** cuatro entrevistas reales resumidas; quinta pendiente. Los resultados cuantitativos se calcularán en 8.4 cuando existan medidas verificables y corresponda contrastarlas con los criterios originales.
+
 
 ## **8.4. Experiment Aftermath & Analysis**
 
