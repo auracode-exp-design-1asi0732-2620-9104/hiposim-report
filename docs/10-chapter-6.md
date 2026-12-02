@@ -348,87 +348,58 @@ Las respuestas obtenidas permitirán identificar oportunidades de mejora relacio
 
 ### **6.3.2. Registro de entrevistas**
 
-En esta sección se registrarán las entrevistas de validación correspondientes a los segmentos objetivo de HipoSim, con la finalidad de evaluar la usabilidad, claridad y utilidad de las funcionalidades implementadas.
+En esta sección se documentan las entrevistas de validación realizadas con los segmentos objetivo de HipoSim, para evaluar la usabilidad, claridad y utilidad de sus funcionalidades.
+
 
 #### **Segmento 1: Comprador de Primera Vivienda**
 
-<table>
-    <thead>
-        <tr>
-            <th colspan="2">Entrevista #1</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Nombre</td>
-            <td>Pendiente </td>
-        </tr>
-        <tr>
-            <td>Apellido</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Edad</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Evidencia</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Link</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Duración de la entrevista</td>
-            <td> Pendiente </td>
-        </tr>
-        <tr>
-            <td>Resumen</td>
-            <td> Pendiente</td>
-        </tr>
-    </tbody>
-</table>
+Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 2026, utilizando la aplicación móvil de HipoSim en un entorno local. Para facilitar la interacción y respetar la comodidad de los participantes, no se efectuaron grabaciones audiovisuales. Los resultados experimentales se desarrollan en el Capítulo VIII.
 
-<div style="page-break-after: always;"></div>
+##### Entrevista #1 — César Honorio
 
-<table>
-    <thead>
-        <tr>
-            <th colspan="2">Entrevista #2</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Nombre</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Apellido</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Edad</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Evidencia</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Link</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Duración de la entrevista</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Resumen</td>
-            <td>Pendiente</td>
-        </tr>
-    </tbody>
-</table>
+| Campo | Descripción |
+|---|---|
+| Nombre | César |
+| Apellido | Honorio|
+| Edad | 23 años |
+| Evidencia | Registro descriptivo de entrevista presencial |
+| Duración | 7:10 min |
+| Resumen | Evaluó una simulación de S/ 280 000 y destacó la sencillez del formulario y la comparación de cuotas. Presentó dudas sobre la TCEA y los requisitos del Bono del Buen Pagador. Se identificó la necesidad de incorporar explicaciones financieras más claras. |
+
+##### Entrevista #2 — Gustavo Honorio
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Gustavo |
+| Apellido | Honorio |
+| Edad | 24 años |
+| Evidencia | Registro descriptivo de entrevista presencial |
+| Duración | 5:39 min |
+| Resumen | Consideró la aplicación sencilla y cómoda. Comparó alternativas hipotecarias, identificó una cuota mensual de S/ 943,15 y reconoció empates entre valores mínimos. Valoró la claridad de los resultados y el resaltado mediante colores. |
+
+##### Entrevista #3 — Alec Azcarruz
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Alec |
+| Apellido | Azcarruz |
+| Edad | 25 años |
+| Evidencia | Registro descriptivo de entrevista presencial |
+| Duración | 6:41 min |
+| Resumen | Realizó tres simulaciones y consideró claro el proceso de interacción. Comparó las cuotas de distintas viviendas, pero presentó dificultades para comprender la amortización, los intereses y la TCEA. Sugirió incluir explicaciones financieras y características de los inmuebles. |
+
+##### Entrevista #4 — Dannfer Marrufo
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Dannfer |
+| Apellido | Marrufo |
+| Edad | 21 años |
+| Evidencia | Registro descriptivo de entrevista presencial |
+| Duración | 9:27 min|
+| Resumen | Destacó la facilidad de simulación y comparó alternativas según cuota mensual y costo total. Identificó que los valores mínimos podían corresponder a escenarios distintos y reconoció empates. Recomendó mejorar la presentación visual y los colores de la aplicación. |
+
+**Síntesis de resultados:** Los cuatro entrevistados valoraron favorablemente la experiencia de uso y realizaron comparaciones hipotecarias. Dos expresaron dudas financieras y dos reconocieron empates de manera explícita. Estos hallazgos se analizan en la sección 8.4.1.
 
 <div style="page-break-after: always;"></div>
 
