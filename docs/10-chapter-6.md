@@ -17,17 +17,21 @@ La solución abarca una Landing Page desarrollada con HTML5, CSS3 y JavaScript; 
 | Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP y gestión autorizada de leads | US01, US05, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
 | System Testing | Navegación del sitio, resultados hipotecarios, acceso móvil y recorrido comprador–asesor | US14–US20, US13, US26, US21–US25 | Recorridos funcionales y seguros, con manejo comprensible de errores |
 
-Al cierre del Sprint 3 contamos con los siguientes resultados de ejecución, todos en verde:
+Conforme a las verificaciones documentadas en `docs/bdd-and-static-analysis.md` del repositorio backend, el **30 de noviembre de 2026** se ejecutaron las suites de la API sobre `develop`, con el SDK de .NET 9.0.321. Los resultados fueron los siguientes:
 
-| Producto | Suite | Pruebas | Ejecución |
-|---|---|---:|---|
-| API | `HipoSim.FinancialEngine.Tests` (motor financiero) | 109 | `dotnet test` sobre `develop` |
-| API | `HipoSim.Simulations.Tests` (simulación, gracia y reporte PDF) | 118 | `dotnet test` sobre `develop` |
-| API | `HipoSim.Api.Tests` (endpoints, autenticación, leads, escenarios, eventos y conformidad con OpenAPI) | 76 | `dotnet test` sobre `develop` |
-| Aplicación Android | Pruebas unitarias (`testDebugUnitTest`) | 292 | GitHub Actions en cada Pull Request, junto con `ktlint` y Android Lint |
-| Portal web | Pruebas unitarias y de componentes (`npm test`) | Suite del repositorio | GitHub Actions en cada Pull Request, junto con lint y verificación de tipos |
+| Producto | Suite | Pruebas aprobadas | Pruebas fallidas |
+|---|---|---:|---:|
+| API | `HipoSim.FinancialEngine.Tests` | 121 | 0 |
+| API | `HipoSim.Simulations.Tests` | 123 | 0 |
+| API | `HipoSim.Api.Tests` | 187 | 0 |
+| **Total API** | | **431** | **0** |
+| Herramientas Python | `python -m unittest discover -s tools/tests` | 40 | 0 |
 
-En total, la API suma **303 pruebas** y la aplicación Android **292 pruebas unitarias**, además de sus pruebas de interfaz instrumentadas.
+Las **431 pruebas de la API** finalizaron satisfactoriamente. Adicionalmente, las 40 pruebas de las herramientas Python se ejecutaron sin fallos. Estas últimas se presentan por separado debido a que corresponden a otro entorno de ejecución.
+
+La aplicación Android registró previamente 292 pruebas unitarias, además de pruebas de interfaz instrumentadas. El portal web dispone de pruebas unitarias y de componentes. Estos resultados corresponden a las evidencias documentadas de sus respectivas suites y no se incluyen en el conteo actualizado del backend.
+
+**Fuente técnica:** `docs/bdd-and-static-analysis.md`, secciones 3 y 4, repositorio `hiposim-backEnd`.
 
 <div style="page-break-after: always;"></div>
 
@@ -238,7 +242,13 @@ Característica: Gestión segura de interesados inmobiliarios
     Y no expone datos personales ni financieros
 ```
 
-Para enlazar estos escenarios con la automatización, distinguimos la **especificación funcional** (archivo `.feature`), su **implementación ejecutable** (definiciones de pasos) y el **reporte de resultados**. Los escenarios aquí redactados constituyen especificaciones de aceptación; el informe actual no acredita todavía definiciones de pasos ejecutadas contra la API para cada uno de ellos. Esta distinción evita equiparar una historia redactada en Gherkin con una prueba automatizada que haya superado su ejecución.
+Los escenarios BDD de HipoSim se encuentran especificados en archivos `.feature` mediante Gherkin. En el backend se documentaron escenarios para simulación hipotecaria, periodo de gracia, generación de reportes PDF y administración de parámetros financieros.
+
+El archivo `parameters.feature`, actualizado el 30 de noviembre de 2026, incorpora **13 escenarios de aceptación** relacionados con US09, US10 y US11: doce etiquetados como `@implemented` y uno como `@pending`. Los comportamientos implementados cuentan con trazabilidad hacia pruebas xUnit, incluidas las clases `ParametersEndpointTests`, `ParameterUpdatesTests` y `ParameterPreviewTests`.
+
+Los archivos `.feature` no se ejecutan automáticamente mediante Reqnroll o SpecFlow. La etiqueta `@implemented` identifica escenarios cuya verificación está relacionada con pruebas xUnit documentadas, por lo que no debe interpretarse como evidencia de una ejecución automatizada de Gherkin.
+
+Esta trazabilidad permite relacionar los criterios de aceptación con las verificaciones técnicas sin confundir la especificación de comportamiento con su ejecución.
 
 Las reglas de privacidad se consideran transversales: el consentimiento tiene que ser explícito, la identidad del comprador debe estar autenticada para compartir y el asesor solamente puede acceder a los leads para los que posee autorización. Así preservamos la finalidad informativa de HipoSim y el tratamiento responsable de los datos personales descrito en la Ley N.° 29733.
 
@@ -271,7 +281,7 @@ Las pruebas de sistema abarcan el comportamiento completo de los productos digit
 
 ## **6.2. Static Code Analysis & Verification**
 
-Complementamos las pruebas con análisis estático en cada producto. En la aplicación Android y en el portal web, el análisis se ejecuta en cada Pull Request dentro de la integración continua; en la API lo ejecutamos sobre la integración de las ramas del Sprint 3 con las herramientas del SDK de .NET 9.
+Complementamos las pruebas con análisis estático en cada producto. En la aplicación Android y en el portal web, el análisis se ejecuta en cada Pull Request dentro de la integración continua; en la API se realizaron verificaciones documentadas durante los Sprints 3 y 4, utilizando herramientas del SDK de .NET 9.
 
 ### **6.2.1. Coding Standard & Code Conventions**
 
@@ -284,24 +294,38 @@ Complementamos las pruebas con análisis estático en cada producto. En la aplic
 
 ### **6.2.2. Code Quality & Code Security**
 
-Resultados del análisis estático de la API, medidos el 9 de noviembre de 2026 sobre la integración de las ramas de US03 y TS03 (documento `docs/bdd-and-static-analysis.md` del repositorio de la API):
+El análisis estático de la API fue actualizado el **30 de noviembre de 2026** sobre el commit `f1a65a0` de `develop`, utilizando el SDK de .NET 9.0.321. Los resultados se contrastaron con la medición del 9 de noviembre para identificar cambios en la calidad del código.
 
-| Revisión | Comando | Resultado |
-|---|---|---|
-| Compilación con analizadores por defecto | `dotnet build` | 0 advertencias y 0 errores |
-| Analizadores de .NET en modo Recommended | `dotnet build -p:AnalysisMode=Recommended` | 179 advertencias y 0 errores |
-| Formato | `dotnet format --verify-no-changes` | 651 hallazgos (621 de espacios en blanco y 30 sugerencias de estilo) |
-| Paquetes con vulnerabilidades conocidas | `dotnet list package --vulnerable --include-transitive` | Ninguno, incluido QuestPDF 2026.9.1 |
-| Paquetes en desuso | `dotnet list package --deprecated` | Solo `xunit 2.9.2`, marcado como Legacy |
+| Verificación | 09/11/2026 | 30/11/2026 |
+|---|---:|---:|
+| Compilación por defecto: errores | 0 | 0 |
+| Compilación por defecto: advertencias | 0 | 0 |
+| Analizadores .NET Recommended | 179 advertencias | 258 advertencias |
+| Hallazgos de `dotnet format` | 651 | 691 |
+| Paquetes con vulnerabilidades conocidas | 0 | 0 |
+| Paquetes en desuso | `xunit 2.9.2` | `xunit 2.9.2` |
 
-| Hallazgo | Cantidad | Decisión |
+La medición más reciente identificó **258 advertencias de analizadores**, principalmente relacionadas con convenciones de nomenclatura en las pruebas unitarias. Asimismo, `dotnet format` reportó **691 hallazgos**, distribuidos en 646 observaciones de espacios en blanco y 45 sugerencias de estilo y calidad.
+
+**Clasificación y tratamiento de hallazgos**
+
+| Hallazgo | Cantidad | Interpretación y decisión |
 |---|---:|---|
-| CA1707, guiones bajos en nombres de pruebas | 166 | Aceptado: es la convención `Metodo_Cuando_Resultado` de las pruebas. |
-| CA1305, conversión de texto sin cultura | 7 | Pendiente de riesgo bajo: se corrige con `CultureInfo.InvariantCulture` en las pruebas afectadas. |
-| CA1822, CA1859, CA1869 y CA1050 | 6 | Aceptados: sugerencias de estilo o rendimiento sin efecto funcional. |
-| Espacios en blanco en `HipoSim.Api` y sus pruebas | 621 | Se corrigen con `dotnet format whitespace`; ninguno está en el motor financiero. |
+| CA1707: guiones bajos en nombres de pruebas | 241 | Aceptado por corresponder a convenciones descriptivas de las pruebas. |
+| CA1305: conversiones sin cultura explícita | 7 | Riesgo bajo; se recomienda utilizar `CultureInfo.InvariantCulture`. |
+| CA1861: arreglos constantes | 3 | Aceptado en migraciones generadas por Entity Framework Core. |
+| CA1848: registro de mensajes | 1 | Sugerencia de rendimiento aceptada. |
+| Otras reglas CA | 6 | Observaciones de estilo o rendimiento sin fallos funcionales acreditados. |
+| Espacios en blanco | 646 | Corrección recomendada mediante `dotnet format whitespace`. |
+| Sugerencias de formato y estilo | 45 | Recomendaciones de calidad, sin impacto funcional demostrado. |
 
-No se encontraron vulnerabilidades en las dependencias. Entre las medidas de seguridad verificadas por las pruebas están el rechazo de solicitudes sin token (401) o de otro rol (403), el límite de solicitudes por IP en el formulario de contacto y en los eventos de uso, y el rechazo de propiedades con nombres de datos personales en `POST /api/events`. Como limitación, no ejecutamos un analizador de seguridad dedicado (por ejemplo CodeQL); queda como mejora para el Sprint 4, junto con la ejecución de estos análisis en la integración continua de la API.
+Las pruebas de seguridad funcional verifican el rechazo de solicitudes sin autenticación (HTTP 401) o sin autorización suficiente (HTTP 403). Asimismo, se documentaron controles de limitación de solicitudes y restricciones para evitar el registro de datos personales en los eventos de uso. Estas comprobaciones complementan la revisión de dependencias, aunque no sustituyen un análisis especializado de seguridad del código.
+
+La ausencia de errores de compilación y de vulnerabilidades conocidas en los paquetes revisados constituye un resultado favorable. Sin embargo, los hallazgos de formato evidencian oportunidades de mejora en la uniformidad del código.
+
+La revisión no incluyó herramientas específicas de análisis de seguridad como CodeQL o SonarCloud. Asimismo, los análisis estáticos de la API se ejecutaron manualmente y no formaban parte de su integración continua en el corte documentado.
+
+**Fuente técnica:** `docs/bdd-and-static-analysis.md`, sección 2, repositorio `hiposim-backEnd`.
 
 <div style="page-break-after: always;"></div>
 
