@@ -22,7 +22,7 @@ Actualmente, la solución está conformada por cuatro componentes:
 
 #### Hallazgos preliminares
 
-A partir de las evaluaciones heurísticas y las entrevistas de validación realizadas durante el desarrollo de HipoSim, se identificaron los siguientes hallazgos:
+A partir de las evaluaciones heurísticas, entrevistas previas y validación To-Be descritas en los capítulos VI y VIII, se identificaron los siguientes aspectos relevantes:
 
 - La precisión monetaria es importante para comparar escenarios hipotecarios.
 - El resaltado de valores mínimos debe representar correctamente los escenarios empatados.
@@ -39,11 +39,11 @@ Asimismo, se han incorporado mecanismos de registro de eventos anónimos para co
 
 Aunque las funcionalidades implementadas permiten atender las principales necesidades identificadas durante el desarrollo, todavía existen incertidumbres relacionadas con la facilidad de uso, la comprensión de los resultados financieros, la utilidad de las funcionalidades y su contribución a los objetivos de los usuarios.
 
-Por ello, se aplicará Experiment-Driven Development (XDPD) para identificar incertidumbres, formular preguntas experimentales, priorizar oportunidades de aprendizaje y diseñar experimentos que permitan obtener evidencia para orientar las siguientes decisiones de desarrollo.
+Por ello, se aplica Experiment-Driven Development (XDPD) para identificar incertidumbres, formular preguntas experimentales, priorizar oportunidades de aprendizaje y diseñar experimentos que permitan obtener evidencia para orientar las siguientes decisiones de desarrollo.
 
 ### **8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims**
 
-A partir del análisis de la situación actual de HipoSim, las entrevistas de validación, las evaluaciones heurísticas y las funcionalidades implementadas, se identificaron las siguientes premisas que servirán como punto de partida para el planeamiento experimental.
+A partir del análisis de la situación actual de HipoSim, las entrevistas de validación, las evaluaciones heurísticas y las funcionalidades implementadas, se organizaron las siguientes premisas como punto de partida para el planeamiento experimental.
 
 #### Assumptions (Supuestos)
 
@@ -124,7 +124,7 @@ Las preguntas principales se relacionan con funcionalidades implementadas y perm
 
 Las entrevistas realizadas a los asesores inmobiliarios proporcionan evidencia cualitativa preliminar para ERQ-05, ERQ-08 y ERQ-09. Sin embargo, será necesario realizar mediciones adicionales para responder completamente estas preguntas.
 
-Las preguntas formuladas serán incorporadas al Question Backlog, donde se priorizarán considerando su importancia para los segmentos objetivo, el impacto potencial sobre el producto y los criterios de priorización definidos en el Question Backlog.
+Las preguntas formuladas se incorporaron al Question Backlog y se priorizaron considerando su relevancia para los segmentos objetivo, el riesgo asociado y su impacto potencial sobre el producto.
 
 #### Clasificación de las preguntas experimentales
 
@@ -212,13 +212,13 @@ En caso de empate, se prioriza la pregunta que presenta mayor riesgo. Si el empa
 | 3 | ERQ-05 | ¿Los asesores gestionan eficientemente las solicitudes? | La gestión comercial constituye la propuesta de valor para las inmobiliarias. | 3 | 5 | 5 | 5 | 18 | Alta |
 | 4 | ERQ-02 | ¿Los compradores comprenden el cronograma y los indicadores financieros? | La comprensión financiera es fundamental para evaluar un crédito. | 2 | 5 | 5 | 4 | 18 | Alta |
 | 5 | ERQ-04 | ¿Los compradores utilizan y consideran útiles los reportes PDF? | Permite determinar la relevancia de conservar los resultados financieros. | 1 | 3 | 4 | 5 | 17 | Alta |
-| 6 | ERQ-06 | ¿Una mejor distribución visual facilita la comparación de tres escenarios? | Permite evaluar oportunidades de mejora en la legibilidad. | 3 | 3 | 4 | 4 | 14 | Media |
-| 7 | ERQ-07 | ¿La precisión monetaria uniforme reduce inconsistencias percibidas? | Busca mejorar la consistencia de la información financiera. | 4 | 3 | 4 | 4 | 13 | Media |
-| 8 | ERQ-08 | ¿La reactivación de solicitudes descartadas mejora el seguimiento comercial? | Permite evaluar una necesidad identificada durante las entrevistas. | 2 | 2 | 3 | 4 | 13 | Media |
-| 9 | ERQ-09 | ¿Una interfaz móvil facilita la gestión de solicitudes por parte de los asesores? | Permite conocer el valor de acceder a la plataforma desde dispositivos móviles. | 2 | 2 | 3 | 3 | 12 | Media |
-| 10 | ERQ-11 | ¿Los compradores guardan escenarios y vuelven a la aplicación? | Valida la hipótesis H4 de retención del Capítulo I. | 2 | 4 | 4 | 4 | 16 | Media |
-| 11 | ERQ-12 | ¿Las simulaciones completadas terminan en contacto? | Valida la hipótesis H1 de conversión del Capítulo I. | 3 | 4 | 5 | 4 | 16 | Media |
-| 12 | ERQ-10 | ¿Se usa el periodo de gracia y cómo se relaciona con el envío a inmobiliarias? | Permite decidir si la gracia merece más protagonismo en el formulario. | 2 | 3 | 3 | 3 | 13 | Media |
+| 6 | ERQ-12 | ¿Las simulaciones completadas terminan en contacto? | Valida la hipótesis H1 de conversión del Capítulo I. | 3 | 4 | 5 | 4 | 16 | Media |
+| 7 | ERQ-11 | ¿Los compradores guardan escenarios y vuelven a la aplicación? | Valida la hipótesis H4 de retención del Capítulo I. | 2 | 4 | 4 | 4 | 16 | Media |
+| 8 | ERQ-06 | ¿Una mejor distribución visual facilita la comparación de tres escenarios? | Permite evaluar oportunidades de mejora en la legibilidad. | 3 | 3 | 4 | 4 | 14 | Media |
+| 9 | ERQ-07 | ¿La precisión monetaria uniforme reduce inconsistencias percibidas? | Busca mejorar la consistencia de la información financiera. | 4 | 3 | 4 | 4 | 13 | Media |
+| 10 | ERQ-10 | ¿Se usa el periodo de gracia y cómo se relaciona con el envío a inmobiliarias? | Permite decidir si la gracia merece más protagonismo en el formulario. | 2 | 3 | 3 | 3 | 13 | Media |
+| 11 | ERQ-08 | ¿La reactivación de solicitudes descartadas mejora el seguimiento comercial? | Permite evaluar una necesidad identificada durante las entrevistas. | 2 | 2 | 3 | 4 | 13 | Media |
+| 12 | ERQ-09 | ¿Una interfaz móvil facilita la gestión de solicitudes por parte de los asesores? | Permite conocer el valor de acceder a la plataforma desde dispositivos móviles. | 2 | 2 | 3 | 3 | 12 | Media |
 
 #### Justificación de la priorización
 
@@ -232,7 +232,7 @@ La pregunta ERQ-05 presenta una confianza inicial moderada debido a las valoraci
 
 La pregunta ERQ-04 presenta una confianza inicial muy baja debido a que no se dispone de resultados suficientes sobre la frecuencia de uso de los reportes PDF. Su carácter exploratorio permite obtener información que contribuya a orientar futuras decisiones.
 
-Las preguntas complementarias conservan una prioridad media y podrán ser abordadas durante posteriores iteraciones de experimentación.
+Las preguntas complementarias mantienen prioridad media de acuerdo con su puntuación inicial y se conservan para posteriores iteraciones de experimentación.
 
 #### Estructura del Question Backlog
 
@@ -252,7 +252,7 @@ El Question Backlog de HipoSim se organiza considerando dos perspectivas complem
 | E05 | ERQ-05 | Gestión de leads inmobiliarios | 18 | Alta |
 | E06 | ERQ-11 | Guardado de escenarios y retorno | 16 | Media |
 
-La valoración presentada corresponde a una priorización inicial basada en los conocimientos disponibles durante la planificación experimental. Las puntuaciones no representan resultados obtenidos mediante mediciones con usuarios.
+La valoración de esta tabla corresponde a la priorización inicial basada en los conocimientos disponibles durante la planificación experimental. Las puntuaciones no representan resultados obtenidos mediante mediciones con usuarios.
 
 Después de ejecutar los experimentos, el Question Backlog deberá actualizarse considerando la evidencia recopilada y los nuevos aprendizajes. Esta actualización será documentada en la sección 8.4.2. Re-scored and Re-prioritized Question Backlog.
 
@@ -289,7 +289,6 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Success Criteria | Al menos cuatro de los cinco participantes completan correctamente la simulación sin asistencia. |
 | Evidence | Registro de observaciones y eventos simulation_started y simulation_completed, cuando estén disponibles. |
 
-**Estado:** Pendiente de ejecución y medición experimental.
 
 <div style="page-break-after: always;"></div>
 
@@ -318,7 +317,6 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Success Criteria | Al menos cuatro de los cinco participantes responden correctamente cinco o más de las seis preguntas. |
 | Evidence | Cuestionarios de comprensión, registro de observaciones y evento schedule_opened, cuando esté disponible. |
 
-**Estado:** Pendiente de ejecución y medición experimental.
 
 <div style="page-break-after: always;"></div>
 
@@ -347,7 +345,6 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Success Criteria | Al menos cuatro participantes identifican correctamente ambas alternativas y reconocen los empates cuando se presentan. |
 | Evidence | Registro de respuestas, capturas de la comparación, observaciones y evento scenarios_compared, cuando esté disponible. |
 
-**Estado:** Cuenta con evidencia técnica preliminar documentada en el Capítulo VI. Pendiente de medición experimental con compradores.
 
 <div style="page-break-after: always;"></div>
 
@@ -376,7 +373,6 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Success Criteria | Obtener evidencia suficiente para describir la frecuencia de exportación y los principales motivos de uso o desuso. |
 | Evidence | Eventos simulation_completed y pdf_exported, entrevistas breves y registros de observación. |
 
-**Estado:** Pendiente de ejecución y análisis de eventos.
 
 <div style="page-break-after: always;"></div>
 
@@ -405,7 +401,6 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Success Criteria | Ambos participantes completan correctamente las tareas de consulta y actualización en un máximo de tres minutos por participante. |
 | Evidence | Registro de observaciones, tiempos de ejecución, capturas y entrevistas de validación. |
 
-**Estado:** Cuenta con evidencia cualitativa preliminar obtenida durante las entrevistas realizadas a Carlos Pebe y Selene Carhuayo. Las pruebas funcionales y valoraciones favorables se encuentran documentadas en el Capítulo VI. Los tiempos de ejecución y el cumplimiento de los criterios de éxito todavía requieren medición específica.
 
 <div style="page-break-after: always;"></div>
 
@@ -434,22 +429,21 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Success Criteria | Se cumplen los dos umbrales de la hipótesis. |
 | Evidence | Eventos `simulation_completed` y `scenario_saved`, y fechas de creación de la tabla `scenarios`. |
 
-**Estado:** Pendiente de ejecución y análisis de eventos.
 
 <div style="page-break-after: always;"></div>
 
 #### Resumen de experimentos
 
-| ID | Pregunta | Segmento | Funcionalidad | Estado |
-|---|---|---|---|---|
-| E01 | ERQ-01 | Compradores | Simulación hipotecaria | Planificado |
-| E02 | ERQ-02 | Compradores | Comprensión financiera | Planificado |
-| E03 | ERQ-03 | Compradores | Comparación de escenarios | Evidencia técnica preliminar |
-| E04 | ERQ-04 | Compradores | Exportación de reportes PDF | Planificado |
-| E05 | ERQ-05 | Inmobiliarias | Gestión de leads | Evidencia cualitativa preliminar |
-| E06 | ERQ-11 | Compradores | Guardado de escenarios y retorno | Planificado |
+| ID | Pregunta | Segmento | Funcionalidad evaluada |
+|---|---|---|---|
+| E01 | ERQ-01 | Compradores | Simulación hipotecaria |
+| E02 | ERQ-02 | Compradores | Comprensión financiera |
+| E03 | ERQ-03 | Compradores | Comparación de escenarios |
+| E04 | ERQ-04 | Compradores | Exportación de reportes PDF |
+| E05 | ERQ-05 | Inmobiliarias | Gestión de leads |
+| E06 | ERQ-11 | Compradores | Guardado de escenarios y retorno |
 
-Las seis tarjetas establecen una base para la fase de Experiment Design. Las escalas propuestas corresponden a pruebas piloto exploratorias de alcance reducido y no permiten generalizar los resultados a toda la población objetivo.
+Las seis tarjetas constituyen el diseño de referencia de la evaluación. Las escalas propuestas corresponden a pruebas piloto exploratorias de alcance reducido y no permiten generalizar los resultados a toda la población objetivo.
 
 Las hipótesis, medidas, condiciones, escalas y métodos de evaluación se desarrollan en la sección 8.2. Las preguntas ERQ-10 y ERQ-12 se miden con los mismos eventos de uso como indicadores de seguimiento (sección 8.2.7), sin una tarjeta propia en esta iteración.
 
@@ -488,7 +482,7 @@ Estas sesiones no sustituyen las mediciones experimentales planificadas, debido 
 
 La demostración de la aplicación móvil tampoco constituye una prueba de usabilidad realizada con compradores de primera vivienda, dado que los participantes pertenecen al segmento inmobiliario.
 
-Las grabaciones, capturas y resúmenes completos se encuentran documentados en la sección 6.3.2. Registro de entrevistas del Capítulo VI. Las fechas de las sesiones están pendientes de confirmación y no se cuenta con evidencia de pruebas del Landing Page en estas sesiones.
+Los resúmenes y las referencias documentales de las entrevistas del segmento inmobiliario se encuentran en la sección 6.3.2 del Capítulo VI. Son sesiones distintas de las entrevistas presenciales a compradores realizadas los días 29 y 30 de noviembre de 2026; no se les atribuyen esas fechas.
 
 <div style="page-break-after: always;"></div>
 
@@ -547,11 +541,11 @@ Los indicadores basados en eventos se calculan con `tools/compute_kpis.py` sobre
 | Experimento | Escala | Decisión si se cumple | Decisión si no se cumple |
 |---|---|---|---|
 | E01 | 5 compradores en prueba piloto, más las sesiones registradas por eventos | Mantener el flujo de simulación sin registro. | Rediseñar el paso del formulario con más abandono o más solicitudes de ayuda y volver a medir. |
-| E02 | 5 compradores | Mantener la presentación actual de indicadores. | Incorporar explicaciones breves de TCEA, VAN y TIR (idea ID-01). |
+| E02 | 5 compradores | Conservar la estructura evaluada y considerar mejoras en las explicaciones contextuales según los hallazgos cualitativos. | Incorporar explicaciones breves de TCEA, VAN y TIR (idea ID-01). |
 | E03 | 5 compradores | Mantener la comparación y el resaltado de valores mínimos. | Aplicar las ideas ID-02 e ID-03 y repetir la prueba. |
-| E04 | Sesiones móviles con simulación completada durante dos semanas | Describir la frecuencia y los motivos; si es alta, mejorar el diseño del reporte. | Reducir su protagonismo en Resultados. |
+| E04 | Sesiones móviles con simulación completada durante dos semanas | Describir frecuencia y motivos si hay datos suficientes. | Si faltan registros o la escala es insuficiente, declarar resultado indeterminado y no inferir desinterés. |
 | E05 | 2 asesores | Mantener el flujo de la bandeja y la ficha del lead. | Simplificar la actualización de estado y revisar las ideas ID-04 e ID-05. |
-| E06 | Mínimo de 15 sesiones móviles con simulación completada | Agregar recordatorios para volver a los escenarios guardados (Sprint 4). | Reforzar la invitación a guardar desde Resultados y volver a medir. |
+| E06 | Mínimo de 15 sesiones móviles con simulación completada y dos semanas de observación | Considerar mecanismos de continuidad después de comprobar ambos umbrales y su factibilidad. | Revisar las barreras de guardado y retorno y repetir la medición con datos elegibles. |
 
 Con cinco participantes por prueba piloto los resultados son exploratorios: permiten detectar problemas de uso, pero no generalizar a toda la población objetivo. Si los experimentos por eventos no alcanzan su escala mínima, se reportan como exploratorios y se complementan con las entrevistas de validación.
 
@@ -601,21 +595,89 @@ Cada evento lleva un identificador de sesión aleatorio, que se crea al abrir el
 
 ### **8.3.1. To-Be User Stories**
 
+La iteración To-Be priorizó el control de parámetros financieros y su trazabilidad. Se mantienen los identificadores de las historias del Capítulo III y se diferencia expresamente el trabajo integrado, el desarrollado en ramas y la funcionalidad aún no acreditada. Los estados técnicos siguientes corresponden al corte de evidencias del Sprint 4 revisado para este informe; no se presupone que un PR abierto equivalga a una integración.
+
+| Historia | Necesidad del usuario | Evidencia técnica documentada | Alcance verificable |
+|---|---|---|---|
+| US09 — Actualizar tasas referenciales | Mantener la TEA de referencia vigente y controlada. | Persistencia y consulta mediante `GET /api/parameters` en el desarrollo de parámetros; lectura móvil incorporada. | La consulta y el consumo son avances parciales; la edición administrativa, sus validaciones y la publicación efectiva requieren verificación del flujo completo. |
+| US10 — Configurar rangos Mivivienda | Gestionar rangos y condiciones del Bono del Buen Pagador. | Persistencia y consulta de rangos en el desarrollo de parámetros, con lectura desde Android. | El consumo de rangos no demuestra que un administrador pueda modificarlos ni que los valores referenciales estén jurídicamente actualizados. |
+| US11 — Previsualizar cambios | Comprobar el efecto de una modificación antes de publicarla. | Requerimiento documentado en el Capítulo III. | No se dispone aquí de evidencia de aceptación end-to-end de la previsualización. |
+| US12 — Historial de cambios | Registrar quién cambió un parámetro, su valor anterior, su valor nuevo y su respaldo. | Servicio y consulta de historial integrados en backend, con autorización por rol. | La API no equivale por sí sola a la interfaz administrativa ni a un cambio de parámetro completado y auditado de principio a fin. |
+
+Las funcionalidades de simulación, comparación y seguimiento de leads que ya existían se utilizan como línea base para la experimentación; no se contabilizan nuevamente como historias To-Be recién completadas.
+
 ### **8.3.2. To-Be Product Backlog**
+
+El Product Backlog To-Be se presenta por incrementos contrastables. No se atribuyen Story Points ni estados de aceptación inexistentes; las tareas restantes se distinguen de los cambios técnicos disponibles.
+
+| Orden | Incremento | Relación | Estado documentado al corte | Referencia |
+|---|---|---|---|---|
+| 1 | Rol administrador, semilla y autorización de rutas | Soporte US09–US12 | Integrado en backend | [Backend PR #24](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/24) |
+| 2 | Historial y registro de modificaciones con documento de respaldo | US12 | Backend integrado; falta verificar interfaz y recorrido completo | [Backend PR #27](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/27) |
+| 3 | Persistencia y consulta pública de tasas y rangos | US09 y US10 | Desarrollo registrado en rama de parámetros; integración final no acreditada en este corte | [Backend PR #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/30) |
+| 4 | Consumo Android de parámetros y valores de referencia ante fallo de consulta | Soporte de US09 y US10 | Integrado en `develop` móvil con CI y distribución registrada | [Móvil PR #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/pull/30) |
+| 5 | Instrumentación de eventos y herramientas EXP2 | ERQ-10–ERQ-12 | Evidencia técnica y pruebas locales; resultados reales no acreditados | [Backend PR #23](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/23) |
+| 6 | Edición y previsualización administrativa de parámetros; interfaz de historial | US09–US12 | No se presenta como completada sin evidencia de aceptación integral | Referencia: historias del Capítulo III |
+
+La condición “integrado” se aplica solo al componente y al repositorio respaldados por la referencia correspondiente. Las prioridades de las historias no sustituyen la priorización de preguntas de 8.1.4 y 8.4.2.
 
 ### **8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle**
 
+El ciclo de trabajo articuló historia de usuario, implementación por componente, revisión mediante PR, pruebas técnicas y validación cualitativa. Para mantener la trazabilidad se separan cuatro niveles: código desarrollado, cambios integrados, artefactos distribuidos y comportamiento efectivamente evaluado por usuarios. Una compilación satisfactoria demuestra una condición técnica, pero no verifica el cumplimiento de una hipótesis de usabilidad.
+
 #### **8.3.3.1. To-Be Sprint Backlogs**
+
+El Sprint 4 concentró tareas de administración de parámetros, historial, consumo móvil e instrumentación experimental. La siguiente síntesis refleja las responsabilidades registradas en la evidencia de trabajo, sin crear una velocidad o un burndown no respaldados por el tablero del equipo.
+
+| Línea de trabajo | Responsable documentado | Entregable técnico | Evidencia del avance |
+|---|---|---|---|
+| Autorización de administrador e historial | Diego | Roles, consulta de historial y respaldo | PR backend #24–#27 |
+| Parámetros financieros y GET | Franco | Persistencia y consulta | PR backend #30 |
+| Lectura Android de parámetros | Diego | Repositorio de valores, consumo desde el formulario | PR móvil #30 |
+| Eventos y herramientas de análisis | Franco | Exportación/cálculo local y conteo de contactos | PR backend #23 |
+| Documentación de experimentación y validación | Joaquín | Diseño, cuatro entrevistas, análisis y repriorización | Secciones 8.1–8.5 y registros de cambios del informe |
+
+No se declara un sprint aceptado en su totalidad mientras permanezcan sin acreditar historias completas o la verificación de sus dependencias.
 
 #### **8.3.3.2. Implemented To-Be Landing Page Evidence**
 
+El Landing Page presenta la propuesta de valor y dispone del recorrido básico de simulación descrito en los capítulos anteriores. Durante este corte no se identificó una modificación específica del Landing que demostrara un nuevo recorrido To-Be de parámetros. Por tanto, su presentación en este capítulo es contexto de integración y origen previsto de eventos, no evidencia de una pantalla nueva ni de homologación automática con la API.
+
+La instrumentación prevista incluye `page_viewed`, `simulation_started`, `simulation_completed` y `contact_message_sent` (8.2.8). La existencia del plan de tracking no equivale a demostrar que se recopilaron eventos reales en un periodo experimental completo.
+
 #### **8.3.3.3. Implemented To-Be Frontend-Web Application Evidence**
+
+El portal de asesores permite gestionar leads y consultar información financiera de los compradores, según las validaciones descritas en el Capítulo VI. La consulta protegida de historial en la API es una dependencia técnica del portal administrativo, no evidencia suficiente de que existan pantallas web de edición de tasas, previsualización e historial conectadas y verificadas. La evaluación E05 se refiere al recorrido de asesores y sus resultados se delimitan en 8.4.1.
 
 #### **8.3.3.4. Implemented To-Be Native-Mobile Application Evidence**
 
+La aplicación móvil incorporó un repositorio compartido que consulta `GET /api/parameters`, conserva valores de referencia y actualiza los valores disponibles al obtener una respuesta válida. El formulario utiliza esos datos para mostrar la tasa y los rangos de bono y preparar la simulación. La funcionalidad de simulación y comparación, incluida la precisión monetaria y el tratamiento de empates, constituye la base técnica de los experimentos E01–E04.
+
+| Evidencia | Alcance |
+|---|---|
+| [Integración móvil #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/pull/30) | Cambios de consulta de parámetros |
+| [CI Android](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/actions/runs/46121066712) | Compilación y comprobaciones automáticas registradas |
+| [Distribución Firebase](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/actions/runs/46121066720) | Publicación del artefacto móvil para el grupo configurado |
+
+Las verificaciones anteriores respaldan la integración técnica de esa versión, no la instalación por todos los entrevistados ni el cumplimiento experimental de una hipótesis. Tampoco demuestran que el PDF exportado contenga un informe financiero completo; ese contenido requiere revisión específica.
+
 #### **8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence**
 
+El backend cuenta con soporte de rol administrador, autorización y consulta de historial de parámetros. El desarrollo de parámetros incluye persistencia de TEA y rangos, valores iniciales y una ruta GET pública. Es necesario distinguir el código de la rama de parámetros del recorrido plenamente integrado y desplegado.
+
+| Evidencia | Alcance |
+|---|---|
+| [Backend PR #27](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/27) | Integración de administración e historial |
+| [Backend PR #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/30) | Persistencia y consulta de parámetros |
+| [Backend PR #23](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/23) | Instrumentación y herramientas EXP2 |
+
+La configuración de despliegue y la presencia de pruebas automatizadas son evidencias distintas de una verificación ejecutada contra el entorno de producción. Los cálculos provenientes de datos sintéticos o de demostración no se emplean en las tasas experimentales del análisis 8.4.1.
+
 #### **8.3.3.6. Team Collaboration Insights**
+
+La división de trabajo entre Diego, Franco y Joaquín permitió abordar dependencias técnicas y documentales en paralelo. Los PR de backend y móvil trazan el trabajo de desarrollo; los registros de entrevistas y el Question Backlog trazan las decisiones de diseño experimental. La coordinación pendiente se centra en comprobar la interacción Android–API, la finalización del flujo administrativo y los datos reales de instrumentación.
+
+El aprendizaje colaborativo central fue **diferenciar la implementación de una funcionalidad de su validación con usuarios**: la primera se documenta con commits, revisiones y pruebas técnicas; la segunda exige tareas, observaciones, datos y criterios de éxito verificables. Esa distinción se aplica a la interpretación de los resultados en 8.4.
 
 ### **Matriz de Evaluación Ética y de Impacto**
 
@@ -645,7 +707,7 @@ Cada evento lleva un identificador de sesión aleatorio, que se crea al abrir el
 
 La validación To-Be de HipoSim tiene como propósito evaluar la interacción de usuarios reales con las funcionalidades implementadas, identificar dificultades de usabilidad y obtener evidencia para contrastar las preguntas experimentales definidas en las secciones 8.1 y 8.2.
 
-Se utilizarán pruebas de usabilidad moderadas, observación directa, cuestionarios de comprensión financiera y entrevistas breves posteriores a las tareas. El protocolo permitirá registrar tanto el desempeño observable como las percepciones de los participantes, sin considerar las opiniones favorables como evidencia suficiente del cumplimiento de una hipótesis.
+El diseño experimental combinó tareas de usabilidad, observación de la interacción y preguntas de comprensión financiera. La validación cualitativa efectivamente documentada consistió en entrevistas presenciales y exploración guiada de la aplicación móvil en un entorno local. Esta modalidad favoreció la interacción directa de los compradores con la interfaz y permitió recoger sus explicaciones y comentarios durante el recorrido. Las observaciones cualitativas se distinguen de las mediciones estandarizadas previstas en las Experiment Cards.
 
 **Objetivo de la validación**
 
@@ -658,14 +720,14 @@ Determinar si los compradores de primera vivienda pueden completar simulaciones 
 | Compradores de primera vivienda | 5 participantes | Simulación, cronograma, indicadores financieros, comparación de escenarios y exploración del reporte PDF | E01, E02, E03 y E04 |
 | Asesores inmobiliarios | 2 participantes | Dashboard, bandeja de leads, ficha del comprador y actualización de solicitudes | E05 |
 
-Los participantes deberán corresponder a los segmentos objetivo de HipoSim y realizar las tareas con datos de referencia. Antes de cada sesión se registrará su código, fecha, versión del producto y condiciones de ejecución.
+La validación con compradores documentada en esta entrega reunió a cuatro participantes: César y Gustavo Honorio el domingo 29 de noviembre de 2026, y Alec Azcarruz y Danfer Marrufo el lunes 30 de noviembre de 2026. Las sesiones se desarrollaron presencialmente, utilizando la aplicación móvil disponible en un entorno local para facilitar la exploración directa y la conversación con cada entrevistado. La muestra de cinco compradores y las mediciones estandarizadas descritas a continuación corresponden al diseño de los experimentos, y no deben confundirse con el alcance de las entrevistas efectuadas.
 
 Las entrevistas previas a Carlos Pebe y Selene Carhuayo se consideran evidencia cualitativa preliminar del Capítulo VI. No se contabilizarán automáticamente como nuevas sesiones To-Be ni como cumplimiento del criterio temporal de E05.
 
 **Condiciones generales**
 
-1. Solicitar el consentimiento informado para participar y, de manera independiente, para registrar audio, video o capturas cuando corresponda.
-2. Registrar la versión de la aplicación o el commit evaluado, dispositivo, entorno, fecha y hora de la sesión.
+1. Explicar el propósito académico de la actividad, solicitar la participación voluntaria y respetar la preferencia de los entrevistados de no realizar grabaciones audiovisuales.
+2. Identificar el entorno de interacción y la fecha de la sesión; en las entrevistas documentadas se utilizó una ejecución local de la aplicación móvil.
 3. Utilizar los mismos datos y consignas para los participantes de un mismo segmento.
 4. Evitar explicar el funcionamiento de los controles durante las tareas evaluadas. Si un participante solicita o recibe ayuda, registrar el momento y el tipo de asistencia.
 5. Cronometrar cada tarea desde la indicación del moderador hasta su finalización, abandono o interrupción.
@@ -758,38 +820,34 @@ Para cada participante se preparará una ficha individual con los siguientes cam
 |---|---|
 | Identificador | Código anónimo y segmento del participante |
 | Contexto | Fecha, duración, versión, dispositivo y entorno |
-| Consentimiento | Participación y autorización de grabación, cuando corresponda |
+| Consentimiento | Participación voluntaria y alcance del registro de observaciones |
 | Tareas | Resultado, tiempo, errores y asistencia de cada tarea |
 | Comprensión | Respuestas y puntaje de E02, si corresponde |
 | Comparación | Alternativas seleccionadas y reconocimiento de empates |
 | Percepción | Respuestas relevantes de la entrevista posterior |
 | Hallazgos | Dificultades observadas, impacto y mejora propuesta |
-| Evidencias | Enlace autorizado a grabación, capturas o registro de observación |
+| Evidencias | Resumen de entrevista y notas de observación disponibles |
 | Relación experimental | Experiment Card y pregunta experimental asociada |
 
 Las fichas, evidencias y resultados de las sesiones efectivamente realizadas se incorporarán en 8.3.4.2. Interview Record.
 
-Los resultados se analizarán posteriormente en 8.4, contrastando las medidas con los criterios de éxito y registrando las limitaciones de la muestra. Si se realizan menos sesiones que las planificadas, se indicará la cantidad efectivamente evaluada y no se presentarán conclusiones generalizables.
-
-**Estado de ejecución:** protocolo de validación preparado; participantes y resultados específicos pendientes de registro en 8.3.4.2.
-
+El análisis correspondiente se presenta en 8.4, contrastando las medidas disponibles con los criterios de éxito y registrando las limitaciones de la muestra. Si se realizan menos sesiones que las planificadas, se indicará la cantidad efectivamente evaluada y no se presentarán conclusiones generalizables.
 
 
 #### **8.3.4.2. Interview Record**
 
-Esta sección reúne los resúmenes de **cuatro entrevistas realizadas con potenciales compradores de primera vivienda** durante la validación To-Be de HipoSim. La muestra planificada es de cinco compradores; el registro del quinto participante se incorporará una vez realizada su sesión. Las descripciones siguientes proceden de los resúmenes proporcionados por el responsable de la validación y no sustituyen las grabaciones ni los instrumentos originales.
+Esta sección documenta **cuatro entrevistas presenciales a compradores de primera vivienda realizadas los días 29 y 30 de noviembre de 2026**. Las sesiones se efectuaron con la aplicación móvil de HipoSim ejecutándose localmente, para ofrecer una interacción directa y cómoda con sus funcionalidades. Por preferencia y comodidad de los participantes, **no se realizaron grabaciones de video**; la evidencia cualitativa está constituida por los registros narrativos de cada entrevista y las observaciones descritas en este apartado.
 
-**Estado de participantes y evidencias**
+**Participantes y contexto de las sesiones**
 
-| Código | Participante | Edad | Antecedentes relevantes | Estado del registro |
-|---|---|---:|---|---|
-| COM-01 | César | 23 | Interesado en comprar un departamento; conocimientos financieros básicos y sin experiencia previa con simuladores hipotecarios. | Entrevista realizada; resumen disponible. |
-| COM-02 | Gustavo Honorio | 24 | Evalúa comprar su primera vivienda; no había utilizado simuladores de préstamos. | Entrevista realizada; resumen disponible. |
-| COM-03 | Alec Azcarruz | 25 | Interesado en una vivienda propia; experiencia previa con simuladores de préstamos. | Entrevista realizada; resumen disponible. |
-| COM-04 | Danfer Marrufo | 21 | Interesado en independizarse; conocimientos derivados de experiencias familiares y cálculos manuales. | Entrevista realizada; resumen disponible. |
-| COM-05 | Por registrar | — | Por registrar tras la quinta entrevista. | Pendiente. |
+| Código | Participante | Edad | Fecha | Modalidad y entorno | Perfil relevante |
+|---|---|---:|---|---|---|
+| COM-01 | César | 23 | 29/11/2026 | Presencial; aplicación móvil local | Primer comprador, conocimientos financieros básicos |
+| COM-02 | Gustavo Honorio | 24 | 29/11/2026 | Presencial; aplicación móvil local | Primer comprador, sin experiencia previa con simuladores |
+| COM-03 | Alec Azcarruz | 25 | 30/11/2026 | Presencial; aplicación móvil local | Experiencia previa con simuladores de préstamos |
+| COM-04 | Danfer Marrufo | 21 | 30/11/2026 | Presencial; aplicación móvil local | Conocimientos financieros provenientes de experiencias familiares |
 
-Las fechas exactas, versiones de la aplicación, enlaces a videos, consentimientos de grabación, tiempos, solicitudes de ayuda y respuestas individuales del cuestionario se incorporarán únicamente tras contrastarlos con los registros de las sesiones. No se consideran medidos por el hecho de contar con un resumen narrativo.
+Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, interpretación de resultados y comparación hipotecaria. Al haberse utilizado escenarios de exploración diferentes, los comentarios no constituyen puntuaciones de una prueba controlada común. La distinción entre hallazgos cualitativos y criterios experimentales se desarrolla en 8.4.1.
 
 ##### Registro COM-01 — César
 
@@ -799,9 +857,7 @@ Las fechas exactas, versiones de la aplicación, enlaces a videos, consentimient
 
 **Hallazgos y oportunidades de mejora.** Explicar los requisitos de acceso al bono; aclarar qué componentes incorpora la TCEA; explicar la razón de los empates en los indicadores mínimos.
 
-**Vinculación experimental.** E01: se describe una simulación completada, sin evidencia suficiente del tiempo o de ausencia de ayuda. E02: observaciones parciales de comprensión financiera, sin seis respuestas calificables. E03: reconoce la diferencia entre cuota y costo total, pero falta contrastar todo el recorrido con los criterios del experimento. E04: uso espontáneo del PDF no documentado.
 
-**Evidencia de sesión:** video, fecha, versión y ficha de observación pendientes de enlazar/verificar.
 
 ##### Registro COM-02 — Gustavo Honorio
 
@@ -811,11 +867,8 @@ Las fechas exactas, versiones de la aplicación, enlaces a videos, consentimient
 
 **Hallazgos y oportunidades de mejora.** La visualización de importes favoreció la percepción de claridad y confianza. No se registró una mejora específica propuesta por este participante.
 
-**Vinculación experimental.** E01: valoración favorable de la facilidad de uso sin registro completo de tiempo/ayuda. E02: respuestas y puntaje del cuestionario no disponibles. E03: identificación de menor cuota y empates descrita, pendiente de cotejo con los demás criterios y escenarios efectivamente evaluados. E04: uso espontáneo del PDF no documentado.
 
-**Observación metodológica:** el escenario citado de S/ 150 000 es diferente del caso común de S/ 280 000 previsto inicialmente en el diseño; esta diferencia debe declararse y revisarse antes de cualquier agregación cuantitativa.
 
-**Evidencia de sesión:** video, fecha, versión y ficha de observación pendientes de enlazar/verificar.
 
 ##### Registro COM-03 — Alec Azcarruz
 
@@ -825,11 +878,8 @@ Las fechas exactas, versiones de la aplicación, enlaces a videos, consentimient
 
 **Hallazgos y oportunidades de mejora.** Incorporar explicaciones simples para los indicadores financieros y, como información complementaria de los inmuebles, datos como los **metros cuadrados**.
 
-**Vinculación experimental.** E01: el resumen señala realización de simulaciones, pero no permite calcular éxito sin ayuda. E02: existen dificultades de interpretación, sin registro de puntuación individual de las seis preguntas. E03: se reporta selección de una menor cuota entre tres escenarios, sin documentación suficiente de la identificación de menor costo total y empates. E04: uso espontáneo del PDF no documentado.
 
-**Observación metodológica:** los escenarios vinculados a distintas ubicaciones pueden diferir del conjunto de comparación propuesto; no se asumirá equivalencia de condiciones sin revisar las evidencias.
 
-**Evidencia de sesión:** video, fecha, versión y ficha de observación pendientes de enlazar/verificar.
 
 ##### Registro COM-04 — Danfer Marrufo
 
@@ -839,152 +889,83 @@ Las fechas exactas, versiones de la aplicación, enlaces a videos, consentimient
 
 **Hallazgos y oportunidades de mejora.** Revisar la estética y combinación de colores sin perder el detalle de la información presentada.
 
-**Vinculación experimental.** E01: la ejecución de simulación se describe favorablemente, sin tiempo ni ayuda registrados. E02: conocimientos generales observados, sin seis respuestas puntuadas. E03: identifica diferencias entre cuota, costo y empates según el resumen; queda pendiente la corroboración con los escenarios y registros originales. E04: exportación espontánea de PDF no registrada.
 
-**Evidencia de sesión:** video, fecha, versión y ficha de observación pendientes de enlazar/verificar.
 
-##### Registro COM-05 — Quinta entrevista pendiente
+##### Síntesis de los registros presenciales
 
-La quinta entrevista de comprador permanece pendiente. Se incorporarán su perfil, condiciones de prueba, respuestas, observaciones, tiempos y enlaces de evidencia después de ejecutarla. No se atribuyen resultados a una sesión todavía no documentada.
+Los cuatro compradores destacaron aspectos favorables de la navegación, la consulta de resultados y la comparación de alternativas. Se observaron diferencias en la comprensión de conceptos financieros: César manifestó dudas sobre la TCEA y los requisitos del Bono del Buen Pagador, Alec solicitó mayor claridad en varios indicadores, mientras que Danfer expresó mayor familiaridad con ellos. Las recomendaciones surgidas de la interacción se relacionan con la explicación de indicadores, el contexto de los beneficios estatales, la legibilidad de la comparación y la información complementaria de los inmuebles.
 
-**Síntesis cualitativa preliminar**
-
-Los cuatro participantes valoraron favorablemente la facilidad de uso o claridad de la simulación y la comparación de alternativas. En los resúmenes también se describe utilidad del resaltado visual para encontrar importes menores y, en varios casos, detectar empates. Sin embargo, la comprensión financiera no fue uniforme: César expresó dudas sobre la TCEA; Alec presentó dificultades con amortización, intereses y otros indicadores; Danfer mostró mayor familiaridad con los conceptos.
-
-Los hallazgos sugieren cuatro líneas de mejora: (1) explicaciones accesibles de indicadores financieros, (2) información sobre requisitos del Bono del Buen Pagador, (3) mejor contexto en la comparación, incluyendo empates y características de los inmuebles, y (4) revisión de detalles visuales de la interfaz. Son **propuestas preliminares** basadas en observaciones cualitativas, no decisiones experimentales definitivas.
-
-**Limitaciones para la interpretación experimental**
-
-- **Muestra incompleta:** cuatro entrevistas documentadas de cinco previstas; no se presupone el resultado de COM-05.
-- **Datos ausentes:** los resúmenes no documentan de forma uniforme tiempos, ayudas, seis respuestas individuales de E02, ni eventos/acciones espontáneos de E04.
-- **Condiciones heterogéneas:** algunos participantes utilizaron escenarios distintos a los propuestos inicialmente. No se combinarán como pruebas estrictamente comparables sin revisar los protocolos efectivamente aplicados.
-- **Evidencia pendiente:** los enlaces a grabaciones y la información de versión y fecha deben añadirse tras verificarse; no se inventarán ni se usarán como acreditados.
-- **Estado de hipótesis:** con estos resúmenes todavía no puede declararse el cumplimiento cuantitativo de E01, E02 o E03; E04 sigue siendo exploratorio.
-
-**Estado del registro:** cuatro entrevistas reales resumidas; quinta pendiente. Los resultados cuantitativos se calcularán en 8.4 cuando existan medidas verificables y corresponda contrastarlas con los criterios originales.
-
+Las entrevistas se documentaron mediante registros descriptivos de las interacciones presenciales, sin soporte audiovisual. El análisis transversal, la correspondencia con E01–E06 y los límites de inferencia se presentan en 8.4 para evitar reiterar aquí la misma evaluación.
 
 ## **8.4. Experiment Aftermath & Analysis**
 
 ### **8.4.1. Analysis and Interpretation of Results**
 
-#### Alcance del análisis
+#### Alcance y método de análisis
 
-El análisis de la validación To-Be de HipoSim se desarrolla a partir de cuatro entrevistas documentadas con compradores de primera vivienda y de las entrevistas cualitativas existentes con dos profesionales del segmento inmobiliario. Su finalidad es interpretar los hallazgos obtenidos, contrastarlos con las preguntas experimentales definidas en la sección 8.1 y establecer oportunidades de mejora fundamentadas en evidencia.
+La validación To-Be con compradores comprendió cuatro entrevistas presenciales con interacción directa con la aplicación móvil de HipoSim ejecutada localmente: César y Gustavo Honorio el **29 de noviembre de 2026**, y Alec Azcarruz y Danfer Marrufo el **30 de noviembre de 2026**. La modalidad se eligió para facilitar la exploración de la aplicación y respetar la comodidad de los participantes. Por esa razón, no se realizaron grabaciones audiovisuales; la evidencia utilizada en este análisis consiste en los resúmenes narrativos documentados en 8.3.4.2.
 
-Se distingue entre observaciones cualitativas, resultados de tareas y métricas cuantitativas. La documentación de una entrevista no implica automáticamente el cumplimiento de las condiciones establecidas en las Experiment Cards.
+Se aplicó un **análisis descriptivo por codificación de menciones explícitas** en las cuatro fichas: (a) valoración favorable de uso o claridad, (b) exploración o comparación de escenarios, (c) dudas expresas sobre conceptos financieros, (d) reconocimiento explícito de empates, (e) propuesta de incorporar características de inmuebles y (f) sugerencia de revisar la presentación visual. Para cada indicador se contabilizó como una mención por participante, aun cuando su ficha incluyera varios comentarios sobre el tema. El denominador fue **n = 4 entrevistas**, por lo que el porcentaje descriptivo se calculó como `menciones documentadas / 4 × 100`.
 
-#### Caracterización de los participantes
+**Estos porcentajes expresan la frecuencia de hallazgos documentados, no porcentajes de éxito en las tareas estandarizadas de E01–E03.** La ausencia de una mención no equivale a una respuesta incorrecta ni demuestra que el usuario no haya realizado determinada acción. Los resultados no son generalizables a la población de compradores de primera vivienda.
 
-| Código | Participante | Edad | Segmento | Antecedentes |
-|---|---|---:|---|---|
-| COM-01 | César | 23 | Compradores | Sin experiencia previa en simuladores hipotecarios |
-| COM-02 | Gustavo Honorio | 24 | Compradores | Sin experiencia previa en simuladores de préstamos |
-| COM-03 | Alec Azcarruz | 25 | Compradores | Con experiencia previa en simuladores |
-| COM-04 | Danfer Marrufo | 21 | Compradores | Con conocimientos financieros por experiencias familiares |
+#### Resultados descriptivos de las entrevistas
 
-La muestra de compradores está conformada por cuatro participantes de los cinco previstos. Los participantes pertenecen a un grupo de edad comprendido entre 21 y 25 años. Su selección y tamaño no permiten generalizar estadísticamente los resultados a toda la población de compradores de primera vivienda.
+| Indicador codificado a partir de los resúmenes | Frecuencia | Porcentaje descriptivo | Interpretación |
+|---|---:|---:|---|
+| Valoración favorable de la facilidad de uso o claridad de la simulación | 4 de 4 | **100 %** | Los cuatro entrevistados describieron favorablemente la interacción o la presentación de resultados. |
+| Comparación o interpretación comparativa de alternativas hipotecarias | 4 de 4 | **100 %** | La comparación formó parte de la exploración descrita en las cuatro fichas. |
+| Dudas explícitas sobre conceptos o condiciones financieras | 2 de 4 | **50 %** | César y Alec reportaron dificultades específicas de interpretación. |
+| Reconocimiento expreso de valores mínimos empatados | 2 de 4 | **50 %** | Los registros de Gustavo y Danfer mencionan identificación de empates. |
+| Propuesta de incluir características adicionales del inmueble | 1 de 4 | **25 %** | Alec sugirió incorporar información como el área en metros cuadrados. |
+| Recomendación expresa de revisar colores o presentación visual | 1 de 4 | **25 %** | Danfer planteó una mejora estética de la interfaz. |
 
-Para el segmento inmobiliario se dispone de entrevistas previas con Carlos Pebe y Selene Carhuayo, documentadas en el Capítulo VI. Estas constituyen evidencia cualitativa complementaria y no deben confundirse con pruebas cronometradas del experimento E05.
+*Fuente: elaboración propia a partir de los cuatro registros de 8.3.4.2. Los porcentajes se calculan sobre menciones documentadas; no representan indicadores de comportamiento instrumentado ni inferencias estadísticas.*
 
-#### Evaluación de la facilidad de uso
+#### Interpretación de la experiencia de simulación (E01)
 
-Los resúmenes de las cuatro entrevistas presentan valoraciones favorables sobre la facilidad de simulación o la claridad de los resultados.
+Los cuatro compradores describieron positivamente al menos un aspecto del uso de HipoSim. César destacó la sencillez del formulario; Gustavo consideró cómoda y clara la experiencia; Alec valoró los pasos accesibles de la simulación; y Danfer destacó la facilidad para consultar resultados financieros. La frecuencia descriptiva de **4/4 (100 %)** muestra consistencia de la percepción favorable dentro de este grupo, pese a sus distintos antecedentes.
 
-César destacó la sencillez del formulario de simulación. Gustavo describió la herramienta como cómoda y comprensible. Alec consideró que la simulación tenía pasos claros y accesibles. Danfer valoró la facilidad para realizar simulaciones y consultar los resultados financieros.
+El hallazgo respalda cualitativamente la facilidad de uso **percibida**, pero no demuestra el criterio de E01 de completar una simulación sin asistencia: las fichas no fueron elaboradas como registros estandarizados de ayudas, errores y tiempos. En términos de producto, la evidencia aconseja **conservar el flujo principal** mientras se mejora la comprensión de los datos mostrados.
 
-Estas observaciones sugieren una percepción favorable de la interacción con HipoSim. Sin embargo, no se dispone de registros uniformes sobre solicitudes de ayuda, errores, tiempos y cumplimiento del procedimiento experimental.
+#### Interpretación de la comprensión financiera (E02)
 
-En consecuencia, las observaciones permiten identificar una tendencia cualitativa positiva, pero no permiten demostrar que al menos cuatro de cinco participantes completaron la simulación sin asistencia, como exige E01.
+La experiencia de navegación favorable coexistió con dudas conceptuales en **2/4 entrevistas (50 %)**. César expresó incertidumbre sobre los gastos comprendidos en la **TCEA** y los requisitos del **Bono del Buen Pagador**. Alec mostró dificultades relacionadas con la amortización, los intereses, la TCEA y otros indicadores. Danfer manifestó mayor familiaridad con conceptos como VAN y TIR; Gustavo destacó la claridad de los importes sin que su registro contenga un cuestionario financiero puntuado.
 
-#### Evaluación de la comprensión financiera
+El resultado evidencia una **brecha entre facilidad de uso y comprensión financiera**. La recomendación prioritaria es incorporar ayudas breves y contextualizadas sobre TCEA, amortización, intereses, VAN, TIR, costo total y condiciones de elegibilidad de beneficios. El **50 %** refleja dificultades expresas en las entrevistas, no el porcentaje de respuestas incorrectas del cuestionario E02. No es posible aplicar el umbral de cuatro participantes con al menos cinco respuestas correctas de seis a partir de estos resúmenes.
 
-La interpretación de los conceptos financieros presentó diferencias relevantes entre participantes.
+#### Interpretación de la comparación de escenarios (E03)
 
-César manifestó dudas sobre los componentes incluidos en la TCEA y las condiciones de acceso al Bono del Buen Pagador. Alec presentó dificultades para comprender amortización, intereses, TCEA y otros indicadores. Danfer mostró mayor familiaridad con los conceptos financieros y su aplicación a la comparación de alternativas.
+Las cuatro fichas contienen comparaciones o interpretaciones comparativas. César explicó el efecto del plazo sobre cuota y costo total; Gustavo identificó una cuota menor y valores mínimos empatados; Alec comparó tres alternativas y distinguió diferencias entre pagos mensuales; y Danfer identificó que la alternativa de cuota más baja podía diferir de la de menor costo total, además de reconocer empates.
 
-Estas diferencias indican que la presentación accesible de resultados no garantiza necesariamente su comprensión conceptual.
+En **2/4 registros (50 %)** se menciona explícitamente el reconocimiento de empates: Gustavo y Danfer. Esta frecuencia no permite afirmar que los demás participantes fallaran, puesto que las comparaciones se realizaron con escenarios distintos y no existe una clave común de respuestas. Los hallazgos sustentan la utilidad **percibida** de la comparación y la importancia de explicar visualmente que la cuota mensual más baja no siempre implica el menor costo total.
 
-La principal oportunidad de mejora consiste en incorporar ayudas contextuales que expliquen la amortización, los intereses, la TCEA, el VAN, la TIR y el costo total mediante lenguaje sencillo y ejemplos relacionados con una simulación.
+#### Lectura complementaria del segmento inmobiliario (E05)
 
-El experimento E02 establece seis preguntas de comprensión financiera y exige que al menos cuatro de cinco participantes respondan correctamente cinco o más. Como no se cuenta con respuestas individuales verificadas y puntuadas, su cumplimiento permanece sin determinar.
+Las entrevistas documentadas en el Capítulo VI con Carlos Pebe y Selene Carhuayo aportan una perspectiva complementaria sobre navegación, consulta de leads y utilidad comercial de la información financiera. Asimismo, identificaron interés en reactivar solicitudes descartadas y acceder a funciones de seguimiento desde dispositivos móviles. Estas observaciones sustentan la pertinencia de ERQ-05, ERQ-08 y ERQ-09, pero no son una prueba cronometrada del recorrido de E05 ni permiten atribuirle una tasa de éxito.
 
-#### Evaluación de la comparación de escenarios
+#### Indicadores que requieren eventos de uso (E04, E06 y seguimiento)
 
-La comparación de alternativas hipotecarias fue una de las funcionalidades valoradas durante las entrevistas.
+El análisis de entrevistas no proporciona una secuencia verificable de `simulation_completed` y `pdf_exported` para calcular el uso espontáneo de PDF (**E04**), ni registros de `scenario_saved` y fechas de retorno para estimar las dos proporciones de **E06**. Del mismo modo, las preguntas ERQ-10 y ERQ-12 dependen de eventos y denominadores de sesiones definidos en 8.2. La ausencia de estos cálculos en las fichas presenciales no equivale a que los usuarios hayan dejado de exportar, guardar o contactar; indica que esas conductas no fueron cuantificadas mediante este instrumento.
 
-César identificó la relación entre el plazo de financiamiento, la cuota mensual y el costo total. Gustavo reconoció una alternativa con menor cuota mensual y detectó empates entre valores mínimos. Alec comparó tres escenarios e identificó diferencias relevantes entre los importes mensuales. Danfer distinguió una alternativa de menor cuota frente a otra de menor costo total y reconoció empates en los indicadores.
+#### Matriz consolidada de interpretación experimental
 
-Estos hallazgos indican que los participantes utilizaron la información comparativa para interpretar distintas opciones de financiamiento.
-
-No obstante, las entrevistas describen escenarios heterogéneos, por lo que no puede asumirse que todos los participantes resolvieron el mismo conjunto de tareas ni que identificaron correctamente todos los indicadores exigidos por E03.
-
-La validación cuantitativa permanece pendiente de contrastar las respuestas con escenarios de referencia y una clave de resultados verificable.
-
-#### Evaluación de la exportación de reportes PDF
-
-El experimento E04 busca determinar la frecuencia y los motivos de exportación espontánea de reportes PDF después de completar simulaciones.
-
-Los resúmenes disponibles no permiten identificar cuántas sesiones incluyeron una exportación espontánea ni verificar los eventos `simulation_completed` y `pdf_exported` correspondientes.
-
-Por tanto, no se presenta un porcentaje de exportación. La funcionalidad requiere un análisis posterior de eventos y una interpretación de los motivos de uso o desuso.
-
-#### Evaluación del segmento inmobiliario
-
-Las entrevistas anteriores con Carlos Pebe y Selene Carhuayo proporcionan evidencia cualitativa favorable sobre la navegación, consulta de leads y utilidad de la información financiera para el seguimiento comercial.
-
-También se identificaron oportunidades relacionadas con la reactivación de solicitudes descartadas y el acceso desde dispositivos móviles.
-
-Sin embargo, el experimento E05 exige que ambos asesores completen correctamente una tarea de consulta y actualización de leads sin asistencia y dentro de un máximo de tres minutos por participante.
-
-Las entrevistas previas no aportan una medición uniforme que permita establecer el cumplimiento de este criterio.
-
-#### Evaluación del guardado de escenarios y retorno
-
-El experimento E06 evalúa el uso espontáneo del guardado y el retorno de compradores en días distintos.
-
-La hipótesis establece dos condiciones: que al menos el 25 % de las sesiones móviles con simulaciones completadas guarde un escenario y que al menos el 20 % de los compradores con escenarios los guarde en dos o más días distintos.
-
-La evaluación requiere un periodo de observación de dos semanas y un mínimo de quince sesiones móviles con simulaciones completadas, excluyendo las sesiones de demostración y las pruebas del equipo.
-
-No se dispone en este análisis de un conjunto verificado de eventos y registros longitudinales que permita contrastar ambos umbrales. Por tanto, E06 permanece sin resultado concluyente.
-
-#### Matriz de interpretación experimental
-
-| Experimento | Criterio original | Evidencia disponible | Estado |
+| Experimento | Evidencia efectivamente observada | Conclusión que permite la evidencia | Alcance respecto del criterio original |
 |---|---|---|---|
-| E01 — Simulación | Al menos 4 de 5 completan sin asistencia | Cuatro entrevistas con percepción favorable; registros de asistencia incompletos | No determinado |
-| E02 — Comprensión financiera | Al menos 4 de 5 obtienen 5/6 respuestas correctas | Diferencias de comprensión identificadas; respuestas sin puntuación verificable | No determinado |
-| E03 — Comparación | Al menos 4 de 5 identifican ambas alternativas y empates | Observaciones de comparación; escenarios heterogéneos | No determinado |
-| E04 — Exportación PDF | Caracterizar frecuencia y motivos de uso | Eventos de exportación no verificados | Pendiente de medición |
-| E05 — Gestión de leads | Ambos asesores completan la tarea sin ayuda en ≤3 minutos | Entrevistas cualitativas previas sin tiempos comparables | No determinado |
-| E06 — Guardado y retorno | Umbrales de 25 % y 20 % | Sin registros longitudinales verificados | Pendiente de medición |
+| **E01 — Simulación** | 4/4 valoraciones favorables de uso o claridad | Experiencia percibida favorable entre los entrevistados | No equivale a 4/5 finalizaciones sin asistencia |
+| **E02 — Comprensión** | 2/4 registros con dudas financieras explícitas | Existe una necesidad concreta de explicaciones accesibles | No equivale a una calificación de seis preguntas por persona |
+| **E03 — Comparación** | 4/4 fichas con comparación; 2/4 con empates expresos | La comparación es utilizada y el resaltado de mínimos requiere claridad | No equivale a 4/5 respuestas correctas bajo un caso común |
+| **E04 — PDF** | Sin secuencia instrumentada de exportación espontánea en las fichas | Las entrevistas no permiten estimar frecuencia de exportación | Indicador exploratorio no cuantificado |
+| **E05 — Leads** | Valoraciones cualitativas de dos profesionales | Utilidad percibida de la gestión y oportunidades de mejora | Sin registro uniforme de tareas en ≤3 minutos |
+| **E06 — Guardado y retorno** | Sin seguimiento longitudinal de usuarios en las fichas | Las entrevistas no permiten evaluar retención | Umbrales de 25 % y 20 % no contrastados |
 
-Los estados anteriores describen la suficiencia de evidencia, no el éxito o fracaso de las funcionalidades. No se aceptan ni rechazan hipótesis exclusivamente a partir de impresiones favorables de los participantes.
+La interpretación distingue las **frecuencias descriptivas de hallazgos** de los **criterios de aceptación experimentales**. No se acepta ni rechaza una hipótesis cuantitativa únicamente por una opinión favorable o por una mención narrativa.
 
-#### Oportunidades de mejora identificadas
+#### Implicaciones para el producto y conclusión
 
-| Hallazgo | Mejora propuesta | Preguntas relacionadas |
-|---|---|---|
-| Dudas sobre conceptos financieros | Incorporar explicaciones breves y contextualizadas | ERQ-02 |
-| Incertidumbre sobre el Bono del Buen Pagador | Explicar condiciones y requisitos de elegibilidad | ERQ-02 |
-| Necesidad de interpretar correctamente importes y empates | Reforzar la explicación visual de comparaciones | ERQ-03, ERQ-06 |
-| Interés en atributos adicionales de las viviendas | Evaluar información complementaria, como área en metros cuadrados | ERQ-03 |
-| Observaciones sobre la presentación visual | Evaluar mejoras de colores y legibilidad | ERQ-06 |
-| Interés en recuperar solicitudes descartadas | Evaluar un flujo de reactivación de leads | ERQ-08 |
-| Interés inmobiliario en acceso móvil | Evaluar adaptación del portal de asesores | ERQ-09 |
+El análisis sustenta tres líneas de mejora: **(1)** incorporar explicaciones financieras y requisitos del Bono del Buen Pagador; **(2)** reforzar la lectura de cuotas, costos y mínimos empatados sin alterar la sencillez percibida del flujo; y **(3)** evaluar solicitudes puntuales sobre información de inmuebles, accesibilidad visual y seguimiento comercial según su relevancia para cada segmento.
 
-Las mejoras identificadas constituyen propuestas de evolución del producto. Su implementación deberá priorizarse considerando el riesgo, impacto, esfuerzo y evidencia disponible.
-
-#### Limitaciones y conclusión
-
-Los resultados se encuentran limitados por una muestra de compradores incompleta, la utilización de escenarios diferentes, la ausencia de registros uniformes de desempeño y la falta de métricas verificadas para ciertos experimentos.
-
-La validación cualitativa sugiere que HipoSim facilita la exploración y comparación de alternativas hipotecarias para los participantes entrevistados. No obstante, revela diferencias en la comprensión de los conceptos financieros y necesidades adicionales de contextualización.
-
-Se recomienda completar la quinta entrevista, revisar las grabaciones y los instrumentos de evaluación, y contrastar las métricas de uso con los registros originales antes de establecer conclusiones cuantitativas.
-
-Estos aprendizajes permiten revisar provisionalmente las prioridades del Question Backlog, proceso desarrollado en la siguiente sección.
+En conclusión, los compradores entrevistados reconocieron valor en la simulación y la comparación, pero la comprensión financiera fue desigual. El aporte de estas sesiones es identificar **qué funciona favorablemente a nivel perceptivo y dónde aparecen dificultades concretas**, sin confundir ese aprendizaje con la demostración de los umbrales de éxito de las seis Experiment Cards. Este resultado fundamenta la repriorización del Question Backlog presentada en 8.4.2.
 
 ### **8.4.2. Re-scored and Re-prioritized Question Backlog**
 
@@ -1004,11 +985,11 @@ Las valoraciones actualizadas son juicios de priorización basados en los hallaz
 
 #### Cambios en el conocimiento disponible
 
-Las entrevistas aportan evidencia cualitativa adicional sobre la experiencia de simulación y el uso de la comparación hipotecaria. Por ello se propone elevar provisionalmente la confianza de ERQ-01 y ERQ-03 de 2 a 3.
+Las entrevistas presenciales aportan evidencia cualitativa sobre la experiencia de simulación y el uso de la comparación hipotecaria. Por ello se propone elevar provisionalmente la confianza de ERQ-01 y ERQ-03 de 2 a 3.
 
 Este ajuste expresa una mayor familiaridad con el comportamiento observado, pero no constituye confirmación de sus hipótesis.
 
-Las demás preguntas mantienen sus valoraciones iniciales debido a que no se dispone de evidencia nueva suficiente para justificar un cambio de puntuación. En particular, las dificultades de comprensión identificadas en ERQ-02 justifican conservar su elevada prioridad.
+Las demás preguntas conservan su puntuación inicial. En particular, las dificultades financieras explícitas en **2/4 entrevistas (50 %)** aconsejan no incrementar la confianza de ERQ-02: la mejora de comprensión sigue siendo prioritaria. Los indicadores de frecuencia de uso y retención no se reemplazan con menciones de entrevista.
 
 #### Question Backlog repriorizado
 
@@ -1033,14 +1014,14 @@ Las demás preguntas mantienen sus valoraciones iniciales debido a que no se dis
 
 | Pregunta | Puntuación inicial | Puntuación revisada | Variación | Justificación |
 |---|---:|---:|---:|---|
-| ERQ-01 | 19 | 18 | -1 | Observaciones favorables de facilidad de simulación |
-| ERQ-03 | 19 | 18 | -1 | Evidencia cualitativa adicional de comparación |
-| ERQ-02 | 18 | 18 | 0 | Persisten dificultades de comprensión financiera |
+| ERQ-01 | 19 | 18 | -1 | Valoraciones favorables de uso en 4/4 entrevistas; no mide autonomía |
+| ERQ-03 | 19 | 18 | -1 | Comparación descrita en 4/4 entrevistas; no mide exactitud controlada |
+| ERQ-02 | 18 | 18 | 0 | Dudas financieras expresas en 2/4 entrevistas |
 | ERQ-05 | 18 | 18 | 0 | Sin mediciones adicionales de tiempos y asistencia |
 | ERQ-04 | 17 | 17 | 0 | Sin datos verificados de exportación espontánea |
-| ERQ-06 a ERQ-12 | Sin cambios | Sin cambios | 0 | No existe evidencia adicional suficiente para recalificar |
+| ERQ-06, ERQ-07, ERQ-08, ERQ-09, ERQ-10, ERQ-11 y ERQ-12 | Sin modificación respecto de 8.1.4 | Sin modificación | 0 | No se recalifican sin evidencias específicas |
 
-La disminución de un punto en ERQ-01 y ERQ-03 representa una actualización del nivel de confianza para fines de planificación, no una reducción de su impacto o riesgo.
+La disminución de un punto en ERQ-01 y ERQ-03 refleja únicamente una propuesta analítica de aumento de confianza. No es un acuerdo acreditado del equipo ni implica validación de hipótesis. El riesgo y el impacto permanecen invariantes.
 
 #### Interpretación de prioridades
 
@@ -1058,7 +1039,7 @@ Las preguntas de mejora visual y seguimiento comercial se mantienen en el backlo
 
 | Acción | Preguntas vinculadas | Evidencia necesaria |
 |---|---|---|
-| Completar y verificar las sesiones de compradores | ERQ-01, ERQ-02, ERQ-03 | Tareas, tiempos, ayudas y respuestas individuales |
+| Aplicar tareas estandarizadas a compradores en una nueva medición | ERQ-01, ERQ-02, ERQ-03 | Tareas, tiempos, ayudas y respuestas individuales |
 | Evaluar explicaciones de indicadores financieros | ERQ-02 | Cuestionario de comprensión repetible |
 | Analizar el uso espontáneo de PDF | ERQ-04 | Eventos de simulación y exportación por sesión |
 | Medir la gestión de leads con asesores | ERQ-05 | Ejecución de tareas, errores y tiempos |
@@ -1067,15 +1048,52 @@ Las preguntas de mejora visual y seguimiento comercial se mantienen en el backlo
 
 #### Conclusión de la repriorización
 
-La actualización del Question Backlog mantiene como prioridad la validación de las funcionalidades principales y la reducción de incertidumbres relacionadas con las decisiones financieras de los compradores.
+La revisión del Question Backlog mantiene la atención en las funcionalidades principales y en las incertidumbres relacionadas con las decisiones financieras de los compradores.
 
 Los resultados cualitativos permiten orientar las siguientes investigaciones, pero no reemplazan los criterios de éxito de las Experiment Cards.
 
-La repriorización deberá revisarse nuevamente cuando se disponga de la quinta entrevista, las mediciones experimentales faltantes y los eventos de uso verificados.
+La repriorización expresa el conocimiento alcanzado durante esta entrega y podrá revisarse en una nueva iteración cuando existan mediciones comparables y registros de uso verificables.
 
 ## **8.5. Continuous Learning**
 
 ### **8.5.1. Shareback Session Artifacts: Learning Workflow**
+
+El Shareback sintetiza los aprendizajes de 8.4 y los transforma en insumos para decidir nuevas mejoras. Este apartado sistematiza los artefactos transferibles del ciclo XDPD, sin reproducir las fichas individuales de 8.3.4.2 ni atribuir acuerdos no documentados a una reunión.
+
+#### Artefactos de transferencia de conocimiento
+
+| Artefacto | Hallazgo comunicado | Trazabilidad |
+|---|---|---|
+| Registro de cuatro entrevistas presenciales de compradores | 4/4 valoraciones favorables de uso, 2/4 registros con dudas financieras y comparación descrita en 4/4 fichas | 8.3.4.2, COM-01–COM-04 |
+| Registros del segmento inmobiliario | Utilidad percibida de la gestión de leads y demandas de movilidad/reactivación | 6.3.2 y 8.1.5, E05 |
+| Matriz de interpretación experimental | Indicadores descriptivos codificados diferenciados de los umbrales experimentales; E04 y E06 sin eventos contrastados | 8.4.1 |
+| Backlog de preguntas revisado | ERQ-01 y ERQ-03 revaloradas a C=3 a partir de las observaciones; ERQ-02 se mantiene C=2 | 8.4.2 |
+| Diseño de seguimiento por eventos | Métricas y exclusiones necesarias para E04, E06 y ERQ-12 | 8.2.3 y 8.2.8 |
+
+#### Registro de aprendizajes y acciones susceptibles de decisión
+
+| Aprendizaje | Evidencia concreta | Acción para deliberación | Verificación requerida |
+|---|---|---|---|
+| La facilidad de uso fue valorada favorablemente en 4/4 fichas | COM-01–COM-04 | Conservar el flujo base mientras se ensaya la ayuda contextual | E01 con tareas uniformes y registro de asistencia |
+| Se registraron dudas financieras explícitas en 2/4 fichas | COM-01 y COM-03 | Evaluar microexplicaciones sobre TCEA, intereses y amortización | E02 con seis respuestas y puntuación por participante |
+| Las cuatro fichas describen comparación y dos identifican empates | COM-01–COM-04 | Clarificar mínimos y empates; probar escenarios comparables | E03 con caso común y clave de resultados |
+| Se valora el contexto inmobiliario y los beneficios | COM-01, COM-03 y entrevistas de asesores | Evaluar información de BBP, área de inmuebles y reactivación de leads | Pruebas de utilidad y viabilidad con ambos segmentos |
+| La medición conductual no está acreditada | Matriz E04/E06 y plan EXP2 | Validar la calidad del tracking antes de priorizar cambios por frecuencia de uso | Eventos reales, periodo, exclusiones y denominadores |
+
+Las acciones de esta matriz son **recomendaciones surgidas del análisis**, no acuerdos ejecutados ni historias aceptadas. Su conversión a Product Backlog requiere una decisión registrada por el equipo.
+
+#### Learning Workflow y situación de la sesión
+
+El flujo de aprendizaje considerado es: **evidencia → interpretación → socialización → decisión registrada → implementación → nueva medición**. Para que la actividad sea auditable, el artefacto de Shareback debe permitir identificar fecha, participantes, hallazgos presentados, decisiones, responsables y enlace de evidencia. Los insumos de aprendizaje están documentados en las secciones indicadas; no se confunden con acuerdos formales de equipo que no estén respaldados por un acta.
+
+| Elemento de ejecución | Situación verificable en el informe |
+|---|---|
+| Fecha de referencia del plan | 2 de diciembre de 2026 |
+| Material preparado | Entrevistas presenciales 8.3.4.2; interpretación 8.4.1; backlog 8.4.2 |
+| Participantes, acuerdos, responsables y acta | No acreditados por los registros aportados |
+| Soporte documental | Síntesis de aprendizajes y trazabilidad a entrevistas, tarjetas y backlog |
+
+El aprendizaje transferible de esta iteración es la coexistencia de una percepción favorable de uso (4/4) con dificultades financieras explícitas (2/4): la claridad de la interfaz no asegura comprensión conceptual ni demuestra retención. Por ello, las siguientes decisiones deben apoyarse en mediciones acordes con cada Experiment Card, evitando presentar percepciones como porcentajes de éxito.
 
 ## **8.6. To-Be Software Platform Pre-launch**
 
@@ -1095,4 +1113,18 @@ La repriorización deberá revisarse nuevamente cuando se disponga de la quinta 
 La pauta es una propuesta de edición; no acredita que el video haya sido grabado ni que se hayan obtenido testimonios de ambos segmentos.
 
 
-### **8.6.2. Summary using Gees FrameWork**
+### **8.6.2. Summary using Gees Framework**
+
+El presente resumen consolida el recorrido de HipoSim desde la necesidad identificada hasta el aprendizaje experimental, relacionando el problema, la propuesta de valor, los incrementos de software, la evidencia y las decisiones que corresponden a una siguiente iteración. La síntesis presenta de manera trazable las dimensiones de problema, solución, evidencia, aprendizaje y evolución, sin introducir componentes metodológicos no definidos en los materiales del curso consultados.
+
+| Elemento de síntesis | Aplicación a HipoSim | Evidencia o limitación |
+|---|---|---|
+| **Necesidad** | Compradores requieren comparar obligaciones hipotecarias con mayor claridad; asesores necesitan seguimiento ordenado de solicitudes. | Situación As-Is, 8.1.1; entrevistas del Capítulo VI. |
+| **Propuesta de valor** | Simulación referencial, cronograma, comparación de escenarios y comunicación consentida con inmobiliarias. | Arquitectura funcional descrita en 8.1 y capítulos previos. |
+| **Incrementos To-Be** | Soporte de administración e historial, consulta de parámetros y consumo Android, con integración parcial según componente. | 8.3.1–8.3.3; PR de backend y móvil referidos allí. |
+| **Hipótesis de producto** | Finalizar simulaciones, comprender indicadores, elegir correctamente entre opciones, gestionar leads y volver a escenarios guardados. | Seis Experiment Cards, 8.1.5 y diseño 8.2. |
+| **Evidencia observada** | Cuatro compradores aportan valoraciones favorables de uso (4/4), dos reportan dudas financieras (2/4) y las cuatro fichas describen comparación; dos entrevistas inmobiliarias completan la lectura cualitativa. | 8.3.4.2, 6.3.2 y 8.4.1. |
+| **Resultado experimental** | Los porcentajes de menciones de 8.4.1 describen hallazgos; los criterios de E01–E03 y E05–E06 no se sustituyen por esas frecuencias, ni se estima E04 sin eventos. | Matriz de resultados 8.4.1. |
+| **Aprendizaje y decisión pendiente** | Evaluar ayudas financieras, claridad de comparación y mediciones de uso antes de priorizar nuevas implementaciones. | Repriorización de preguntas 8.4.2 y Shareback 8.5.1. |
+
+**Síntesis final.** HipoSim cuenta con una solución tecnológica que permite explorar distintas alternativas de financiamiento y organizar el seguimiento comercial. Las entrevistas respaldan cualitativamente la utilidad percibida de las funciones centrales y revelan una necesidad específica de mejorar la comprensión financiera. Al mismo tiempo, la revisión experimental demuestra que la evidencia observacional disponible no basta para decidir que las hipótesis alcanzaron sus umbrales. El aporte del ciclo XDPD es mantener conectados producto, incertidumbre y aprendizaje: conservar las capacidades verificadas, documentar las limitaciones y diseñar nuevas comprobaciones antes de transformar recomendaciones en compromisos de desarrollo.
