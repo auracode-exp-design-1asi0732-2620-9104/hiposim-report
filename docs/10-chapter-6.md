@@ -27,6 +27,8 @@ Conforme a las verificaciones documentadas en `docs/bdd-and-static-analysis.md` 
 | **Total API** | | **431** | **0** |
 | Herramientas Python | `python -m unittest discover -s tools/tests` | 40 | 0 |
 
+**Verificación complementaria de los clientes.** La aplicación Android dispone de un pipeline de integración continua que ejecuta `ktlintCheck`, `lintDebug`, `testDebugUnitTest` y `assembleDebug`. Se verificó una ejecución satisfactoria asociada a la integración del consumo de parámetros financieros del PR móvil #30. Por su parte, el frontend web cuenta con un workflow que ejecuta ESLint, comprobación de tipos TypeScript, pruebas unitarias y de componentes con Vitest y compilación de producción. La existencia de estos workflows acredita los controles configurados; sus resultados deben asociarse a ejecuciones específicas antes de afirmar su aprobación.
+
 Las **431 pruebas de la API** finalizaron satisfactoriamente. Adicionalmente, las 40 pruebas de las herramientas Python se ejecutaron sin fallos. Estas últimas se presentan por separado debido a que corresponden a otro entorno de ejecución.
 
 La aplicación Android registró previamente 292 pruebas unitarias, además de pruebas de interfaz instrumentadas. El portal web dispone de pruebas unitarias y de componentes. Estos resultados corresponden a las evidencias documentadas de sus respectivas suites y no se incluyen en el conteo actualizado del backend.
