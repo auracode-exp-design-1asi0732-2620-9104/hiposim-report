@@ -693,6 +693,7 @@ Los niveles reflejan la valoración inicial del equipo y no constituyen resultad
     <img src="../assets/10-chapter-6/heuristic-evaluation/Heuristica2.png" width="350">
 </div>
 
+
 <div style="page-break-after: always;"></div>
 
 ## **6.4. Auditoría de Experiencias de Usuario**
@@ -709,7 +710,7 @@ En esta sección se registra la auditoría cruzada de experiencias de usuario en
 | Nombre del producto | QualiTrack |
 | NRC | 9104 |
 | Integrantes | Calvo Yalan, Renato Guillermo; Becerra Ttito, Felix Orlando; Quiroz Caceres, Adrian; Huapaya Galindo, Dyron; Ruiz Madrid, Billy Jake |
-| Productos auditados | Landing Page y Frontend Web Application (pantallas públicas) |
+| Productos auditados | Landing Page y Frontend Web Application (pantallas públicas y con sesión iniciada como Quality manager) |
 | URL de los productos | Landing Page: https://experimentos-1asi0732-2620-9104.github.io/Qualitrack-LandingPage/ <br> Web Application: https://qualitrack-iotech.web.app |
 
 #### **6.4.1.2. Cronograma de auditoría realizada**
@@ -717,7 +718,8 @@ En esta sección se registra la auditoría cruzada de experiencias de usuario en
 | Actividad | Fecha | Hora | Modalidad | Responsable de AuraCode |
 |---|---|---|---|---|
 | Definición de alcance y tareas a evaluar | 2026-12-02 | 10:59 | Sin reunión: alcance definido a partir de las URL del informe del Avance 2 de IoTech | Bautista Rivera, Jose Diego |
-| Sesión de evaluación | 2026-12-02 | 10:59 a 11:10 | Remota, sobre los productos publicados | Bautista Rivera, Jose Diego |
+| Sesión de evaluación: Landing Page y pantallas públicas | 2026-12-02 | 11:04 a 11:11 | Remota, sobre los productos publicados | Bautista Rivera, Jose Diego |
+| Sesión de evaluación: aplicación web con sesión iniciada | 2026-12-02 | 11:34 a 11:39 | Remota, con la cuenta de prueba de rol Quality manager facilitada por Huapaya Galindo, Dyron | Bautista Rivera, Jose Diego |
 | Consolidación y envío del informe | 2026-12-02 | Según la hora del correo | Correo electrónico a IoTech | Bautista Rivera, Jose Diego |
 
 #### **6.4.1.3. Contenido de auditoría realizada**
@@ -743,12 +745,17 @@ En esta sección se registra la auditoría cruzada de experiencias de usuario en
 5. Cambiar el idioma (ES/EN) en el Landing Page y en la aplicación web.
 6. Iniciar sesión (validación de campos vacíos) y abrir la recuperación de contraseña.
 7. Crear una cuenta de QA Manager / Supervisor (validación de campos vacíos).
+8. Revisar el estado del laboratorio en el dashboard, en inglés y en español.
+9. Revisar las alertas activas, abrir el detalle de una alerta y consultar los perfiles ambientales que definen sus límites.
+10. Consultar los lotes de producción y el detalle de un lote.
+11. Consultar el inventario de materias primas y el personal del laboratorio.
+12. Revisar las notificaciones, el generador de reportes y el registro de auditoría.
 
 No están incluidas en esta versión de la evaluación las siguientes tareas:
 
-1. Funciones que requieren una sesión iniciada: dashboard, lotes de producción, equipos, monitoreo ambiental, alertas, reportes, auditoría y personal, porque no se contó con una cuenta de prueba.
+1. Acciones que modifican datos del laboratorio: atender o resolver alertas, liberar o rechazar lotes, registrar equipos, materiales o personal, cambiar umbrales y generar reportes.
 2. La aplicación móvil, que IoTech distribuye por Firebase App Distribution solo a su grupo de testers.
-3. El envío real de formularios: no se creó ninguna cuenta ni se solicitó ningún código de recuperación.
+3. El envío real de formularios públicos: no se creó ninguna cuenta ni se solicitó ningún código de recuperación.
 
 **Tabla resumen**
 
@@ -764,6 +771,15 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 | 8 | El ahorro anual anunciado (15 %) no coincide con los precios mostrados. | 1 | Usability: Consistencia y estándares |
 | 9 | El teléfono de contacto parece un número de ejemplo y no se puede marcar desde el enlace. | 1 | Information Architecture: Is it findable? |
 | 10 | El pie de página muestra "ClosedSource" como titular, no IoTech ni QualiTrack. | 1 | Usability: Consistencia y estándares |
+| 11 | El registro de auditoría no muestra ningún registro, aunque hay acciones registradas en las alertas. | 3 | Usability: Visibilidad del estado del sistema |
+| 12 | Las variables de las alertas aparecen como códigos internos sin traducir (HUMIDITY, AIR_QUALITY). | 2 | Usability: Relación entre el sistema y el mundo real |
+| 13 | Las alertas muestran solo el límite crítico, así que una desviación de advertencia parece estar dentro del límite. | 2 | Usability: Visibilidad del estado del sistema |
+| 14 | Hay alertas activas duplicadas para el mismo equipo, variable y valor. | 2 | Usability: Consistencia y estándares |
+| 15 | Un mismo equipo aparece en ambientes distintos según la alerta o la pantalla. | 2 | Usability: Consistencia y estándares |
+| 16 | En pantallas angostas, el panel de notificaciones se sale por la izquierda y corta el texto. | 2 | Inclusive Design: Proporciona experiencias comparables |
+| 17 | El panel de notificaciones repite el mismo mensaje varias veces. | 1 | Usability: Diseño estético y minimalista |
+| 18 | El gráfico de telemetría usa coma decimal mientras el resto de la interfaz usa punto. | 1 | Usability: Consistencia y estándares |
+| 19 | En lotes, el orden "Newest first" convive con un selector "Order: Ascending" deshabilitado. | 1 | Usability: Consistencia y estándares |
 
 <div style="page-break-after: always;"></div>
 
@@ -871,9 +887,109 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 - **Problema:** el aviso indica "Copyright © 2026 ClosedSource", un nombre que no aparece en el resto del producto, donde la startup es IoTech y el producto QualiTrack.
 - **Recomendación:** usar el nombre de la startup en el aviso de derechos.
 
+<div style="page-break-after: always;"></div>
+
+**Problema #11: El registro de auditoría no muestra ningún registro, aunque hay acciones registradas en las alertas.**
+
+- **Severidad:** 3.
+- **Heurística violada:** Usability: Visibilidad del estado del sistema.
+- **Problema:** en Reports & KPIs, la pestaña "Audit log" muestra "No audit records found for the selected criteria." sin ningún filtro aplicado, y el resultado no cambia al pulsar "Search..." con los filtros vacíos. Sin embargo, el laboratorio sí tiene acciones registradas: por ejemplo, la alerta #7 indica que Andrea Salazar Vega la tomó el 1 de octubre de 2026, y su detalle lista acciones automáticas ejecutadas. El mensaje sugiere un problema de filtros cuando no hay ninguno, y la trazabilidad que promete el Landing Page no se puede consultar.
+- **Recomendación:** mostrar por defecto los registros más recientes, y, si la lista está vacía, explicar si se debe a que no hay datos o a un error al cargarlos.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/11-web-registro-auditoria-vacio.jpg" width="380">
+</div>
+
+**Problema #12: Las variables de las alertas aparecen como códigos internos sin traducir (HUMIDITY, AIR_QUALITY).**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Relación entre el sistema y el mundo real.
+- **Problema:** en el bloque "Alertas por atender" del dashboard, las variables se muestran como "HUMIDITY", "LUMINOSITY" y "AIR_QUALITY", con mayúsculas y guion bajo, incluso con la interfaz en español. En la página de alertas la misma variable sí aparece como "Humidity" o "Air quality", por lo que el dashboard es inconsistente con el resto del producto.
+- **Recomendación:** traducir las variables con el mismo diccionario que usa la página de alertas.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/08-web-alertas-codigos-sin-traducir.jpg" width="420">
+</div>
+
+**Problema #13: Las alertas muestran solo el límite crítico, así que una desviación de advertencia parece estar dentro del límite.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Visibilidad del estado del sistema.
+- **Problema:** la alerta #7 (Temperature · Contenedor PT-B1) muestra "limit 30 °C" y, a la vez, "Last deviation 25.1 °C". En el perfil ambiental del contenedor el rango normal es de 15 a 25 °C y el crítico llega a 30 °C, así que 25.1 °C es una desviación de advertencia; pero como la tarjeta solo muestra el límite crítico, el usuario ve una "desviación" por debajo del límite y no entiende por qué lo es. Ocurre lo mismo en otras alertas, como "Last deviation 601 ppm" con "limit 900 ppm".
+- **Recomendación:** mostrar el rango normal y el crítico, e indicar el nivel (advertencia o crítico) de cada desviación.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/09-web-detalle-alerta-limite.jpg" width="420">
+</div>
+
+<div style="page-break-after: always;"></div>
+
+**Problema #14: Hay alertas activas duplicadas para el mismo equipo, variable y valor.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** la lista de alertas activas tiene dos tarjetas "Temperature · Contenedor MP-A1" (alertas #13 y #14), ambas con 27 °C, límite de 25 °C y abiertas "yesterday", y dos tarjetas "Humidity · Refrigerador CF-01" (#16 y #17), ambas con 82 %RH y abiertas hace 21 horas. Cada una tiene su propio botón "Register attention", por lo que dos personas podrían atender el mismo problema por separado.
+- **Recomendación:** agrupar las desviaciones de un mismo equipo y variable en una sola alerta abierta.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/10-web-alertas-duplicadas.jpg" width="420">
+</div>
+
+**Problema #15: Un mismo equipo aparece en ambientes distintos según la alerta o la pantalla.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** "Contenedor PT-B1" figura en "ALM-PT-01 · Almacén de producto terminado" en la alerta de temperatura #7, pero en "ALM-MP-01 · Almacén de materias primas" en su alerta de humedad y en la pantalla de perfiles ambientales. Lo mismo ocurre con "Refrigerador CF-01", que aparece en "CAD-FRIO-01 · Cámara de cadena de frío" y en "ALM-MP-01". Si el equipo cambió de ambiente, la interfaz no lo indica, y el usuario no sabe dónde está físicamente.
+- **Recomendación:** mostrar la ubicación vigente del equipo y, si fue trasladado, indicar en la alerta el ambiente en que se encontraba cuando se abrió.
+
+**Problema #16: En pantallas angostas, el panel de notificaciones se sale por la izquierda y corta el texto.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Inclusive Design: Proporciona experiencias comparables.
+- **Problema:** con un ancho de ventana de 603 px, el panel que se abre desde la campana mide 380 px y empieza 95 px fuera de la pantalla, así que el título "Notifications" y el inicio de cada mensaje quedan cortados.
+- **Recomendación:** limitar el ancho del panel al de la ventana o mostrarlo a pantalla completa en dispositivos angostos.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/12-web-notificaciones-cortadas.jpg" width="380">
+</div>
+
+<div style="page-break-after: always;"></div>
+
+**Problema #17: El panel de notificaciones repite el mismo mensaje varias veces.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Diseño estético y minimalista.
+- **Problema:** de las 15 notificaciones visibles en el panel, solo 11 son distintas; por ejemplo, "The alert of Temperature in Cámara de cadena de frío deviated again (critical): 21.5 °C." aparece cuatro veces entre las 19 y las 21 horas previas. La repetición oculta las notificaciones nuevas y favorece que se ignoren.
+- **Recomendación:** agrupar las desviaciones repetidas de una misma alerta en una sola notificación con un contador.
+
+**Problema #18: El gráfico de telemetría usa coma decimal mientras el resto de la interfaz usa punto.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** en el dashboard, el eje del gráfico muestra "26,80" y "26,70", mientras que la lectura y el resumen del mismo bloque muestran "26.7 °C" y "Máx 26.8 °C", en inglés y en español. Además, la escala del eje va de 26.70 a 26.80 °C, por lo que una variación de 0.1 °C se ve como una caída brusca.
+- **Recomendación:** usar el mismo formato numérico del idioma elegido en todo el bloque y fijar una escala mínima para que variaciones pequeñas no parezcan abruptas.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/13-web-grafico-decimales.jpg" width="420">
+</div>
+
+**Problema #19: En lotes, el orden "Newest first" convive con un selector "Order: Ascending" deshabilitado.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** en Production Batches, el criterio "Sort by: Newest first" ya define el orden, pero junto a él aparece "Order: Ascending" deshabilitado, lo que sugiere un orden contrario al que se muestra.
+- **Recomendación:** ocultar el selector de orden cuando el criterio ya lo incluye, o dejar un solo control.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/14-web-lotes-orden.jpg" width="380">
+</div>
+
 **Aspectos positivos observados**
 
 - La aplicación web valida los campos vacíos de inicio de sesión y registro con mensajes claros junto a cada campo.
 - El cambio de idioma funciona en el Landing Page y en la aplicación web, incluido el atributo `lang` del documento y el título de la pestaña.
 - Los botones para mostrar la contraseña tienen nombre accesible ("Mostrar contraseña") y los campos tienen etiqueta y `autocomplete`.
 - Las pantallas públicas de la aplicación web se adaptan a 375 px sin desplazamiento horizontal.
+- Las tarjetas de alertas muestran el valor, el límite, la variación y el responsable de un vistazo, con color según la severidad.
+- El detalle de una alerta guía el siguiente paso con acciones correctivas sugeridas y exige notas de al menos 10 caracteres para resolverla.
+- El inventario rotula cada cantidad (stock utilizable, balance físico y stock mínimo) y el generador de reportes describe el contenido de cada tipo de reporte antes de generarlo.
