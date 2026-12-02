@@ -868,7 +868,210 @@ Los hallazgos sugieren cuatro líneas de mejora: (1) explicaciones accesibles de
 
 ### **8.4.1. Analysis and Interpretation of Results**
 
+#### Alcance del análisis
+
+El análisis de la validación To-Be de HipoSim se desarrolla a partir de cuatro entrevistas documentadas con compradores de primera vivienda y de las entrevistas cualitativas existentes con dos profesionales del segmento inmobiliario. Su finalidad es interpretar los hallazgos obtenidos, contrastarlos con las preguntas experimentales definidas en la sección 8.1 y establecer oportunidades de mejora fundamentadas en evidencia.
+
+Se distingue entre observaciones cualitativas, resultados de tareas y métricas cuantitativas. La documentación de una entrevista no implica automáticamente el cumplimiento de las condiciones establecidas en las Experiment Cards.
+
+#### Caracterización de los participantes
+
+| Código | Participante | Edad | Segmento | Antecedentes |
+|---|---|---:|---|---|
+| COM-01 | César | 23 | Compradores | Sin experiencia previa en simuladores hipotecarios |
+| COM-02 | Gustavo Honorio | 24 | Compradores | Sin experiencia previa en simuladores de préstamos |
+| COM-03 | Alec Azcarruz | 25 | Compradores | Con experiencia previa en simuladores |
+| COM-04 | Danfer Marrufo | 21 | Compradores | Con conocimientos financieros por experiencias familiares |
+
+La muestra de compradores está conformada por cuatro participantes de los cinco previstos. Los participantes pertenecen a un grupo de edad comprendido entre 21 y 25 años. Su selección y tamaño no permiten generalizar estadísticamente los resultados a toda la población de compradores de primera vivienda.
+
+Para el segmento inmobiliario se dispone de entrevistas previas con Carlos Pebe y Selene Carhuayo, documentadas en el Capítulo VI. Estas constituyen evidencia cualitativa complementaria y no deben confundirse con pruebas cronometradas del experimento E05.
+
+#### Evaluación de la facilidad de uso
+
+Los resúmenes de las cuatro entrevistas presentan valoraciones favorables sobre la facilidad de simulación o la claridad de los resultados.
+
+César destacó la sencillez del formulario de simulación. Gustavo describió la herramienta como cómoda y comprensible. Alec consideró que la simulación tenía pasos claros y accesibles. Danfer valoró la facilidad para realizar simulaciones y consultar los resultados financieros.
+
+Estas observaciones sugieren una percepción favorable de la interacción con HipoSim. Sin embargo, no se dispone de registros uniformes sobre solicitudes de ayuda, errores, tiempos y cumplimiento del procedimiento experimental.
+
+En consecuencia, las observaciones permiten identificar una tendencia cualitativa positiva, pero no permiten demostrar que al menos cuatro de cinco participantes completaron la simulación sin asistencia, como exige E01.
+
+#### Evaluación de la comprensión financiera
+
+La interpretación de los conceptos financieros presentó diferencias relevantes entre participantes.
+
+César manifestó dudas sobre los componentes incluidos en la TCEA y las condiciones de acceso al Bono del Buen Pagador. Alec presentó dificultades para comprender amortización, intereses, TCEA y otros indicadores. Danfer mostró mayor familiaridad con los conceptos financieros y su aplicación a la comparación de alternativas.
+
+Estas diferencias indican que la presentación accesible de resultados no garantiza necesariamente su comprensión conceptual.
+
+La principal oportunidad de mejora consiste en incorporar ayudas contextuales que expliquen la amortización, los intereses, la TCEA, el VAN, la TIR y el costo total mediante lenguaje sencillo y ejemplos relacionados con una simulación.
+
+El experimento E02 establece seis preguntas de comprensión financiera y exige que al menos cuatro de cinco participantes respondan correctamente cinco o más. Como no se cuenta con respuestas individuales verificadas y puntuadas, su cumplimiento permanece sin determinar.
+
+#### Evaluación de la comparación de escenarios
+
+La comparación de alternativas hipotecarias fue una de las funcionalidades valoradas durante las entrevistas.
+
+César identificó la relación entre el plazo de financiamiento, la cuota mensual y el costo total. Gustavo reconoció una alternativa con menor cuota mensual y detectó empates entre valores mínimos. Alec comparó tres escenarios e identificó diferencias relevantes entre los importes mensuales. Danfer distinguió una alternativa de menor cuota frente a otra de menor costo total y reconoció empates en los indicadores.
+
+Estos hallazgos indican que los participantes utilizaron la información comparativa para interpretar distintas opciones de financiamiento.
+
+No obstante, las entrevistas describen escenarios heterogéneos, por lo que no puede asumirse que todos los participantes resolvieron el mismo conjunto de tareas ni que identificaron correctamente todos los indicadores exigidos por E03.
+
+La validación cuantitativa permanece pendiente de contrastar las respuestas con escenarios de referencia y una clave de resultados verificable.
+
+#### Evaluación de la exportación de reportes PDF
+
+El experimento E04 busca determinar la frecuencia y los motivos de exportación espontánea de reportes PDF después de completar simulaciones.
+
+Los resúmenes disponibles no permiten identificar cuántas sesiones incluyeron una exportación espontánea ni verificar los eventos `simulation_completed` y `pdf_exported` correspondientes.
+
+Por tanto, no se presenta un porcentaje de exportación. La funcionalidad requiere un análisis posterior de eventos y una interpretación de los motivos de uso o desuso.
+
+#### Evaluación del segmento inmobiliario
+
+Las entrevistas anteriores con Carlos Pebe y Selene Carhuayo proporcionan evidencia cualitativa favorable sobre la navegación, consulta de leads y utilidad de la información financiera para el seguimiento comercial.
+
+También se identificaron oportunidades relacionadas con la reactivación de solicitudes descartadas y el acceso desde dispositivos móviles.
+
+Sin embargo, el experimento E05 exige que ambos asesores completen correctamente una tarea de consulta y actualización de leads sin asistencia y dentro de un máximo de tres minutos por participante.
+
+Las entrevistas previas no aportan una medición uniforme que permita establecer el cumplimiento de este criterio.
+
+#### Evaluación del guardado de escenarios y retorno
+
+El experimento E06 evalúa el uso espontáneo del guardado y el retorno de compradores en días distintos.
+
+La hipótesis establece dos condiciones: que al menos el 25 % de las sesiones móviles con simulaciones completadas guarde un escenario y que al menos el 20 % de los compradores con escenarios los guarde en dos o más días distintos.
+
+La evaluación requiere un periodo de observación de dos semanas y un mínimo de quince sesiones móviles con simulaciones completadas, excluyendo las sesiones de demostración y las pruebas del equipo.
+
+No se dispone en este análisis de un conjunto verificado de eventos y registros longitudinales que permita contrastar ambos umbrales. Por tanto, E06 permanece sin resultado concluyente.
+
+#### Matriz de interpretación experimental
+
+| Experimento | Criterio original | Evidencia disponible | Estado |
+|---|---|---|---|
+| E01 — Simulación | Al menos 4 de 5 completan sin asistencia | Cuatro entrevistas con percepción favorable; registros de asistencia incompletos | No determinado |
+| E02 — Comprensión financiera | Al menos 4 de 5 obtienen 5/6 respuestas correctas | Diferencias de comprensión identificadas; respuestas sin puntuación verificable | No determinado |
+| E03 — Comparación | Al menos 4 de 5 identifican ambas alternativas y empates | Observaciones de comparación; escenarios heterogéneos | No determinado |
+| E04 — Exportación PDF | Caracterizar frecuencia y motivos de uso | Eventos de exportación no verificados | Pendiente de medición |
+| E05 — Gestión de leads | Ambos asesores completan la tarea sin ayuda en ≤3 minutos | Entrevistas cualitativas previas sin tiempos comparables | No determinado |
+| E06 — Guardado y retorno | Umbrales de 25 % y 20 % | Sin registros longitudinales verificados | Pendiente de medición |
+
+Los estados anteriores describen la suficiencia de evidencia, no el éxito o fracaso de las funcionalidades. No se aceptan ni rechazan hipótesis exclusivamente a partir de impresiones favorables de los participantes.
+
+#### Oportunidades de mejora identificadas
+
+| Hallazgo | Mejora propuesta | Preguntas relacionadas |
+|---|---|---|
+| Dudas sobre conceptos financieros | Incorporar explicaciones breves y contextualizadas | ERQ-02 |
+| Incertidumbre sobre el Bono del Buen Pagador | Explicar condiciones y requisitos de elegibilidad | ERQ-02 |
+| Necesidad de interpretar correctamente importes y empates | Reforzar la explicación visual de comparaciones | ERQ-03, ERQ-06 |
+| Interés en atributos adicionales de las viviendas | Evaluar información complementaria, como área en metros cuadrados | ERQ-03 |
+| Observaciones sobre la presentación visual | Evaluar mejoras de colores y legibilidad | ERQ-06 |
+| Interés en recuperar solicitudes descartadas | Evaluar un flujo de reactivación de leads | ERQ-08 |
+| Interés inmobiliario en acceso móvil | Evaluar adaptación del portal de asesores | ERQ-09 |
+
+Las mejoras identificadas constituyen propuestas de evolución del producto. Su implementación deberá priorizarse considerando el riesgo, impacto, esfuerzo y evidencia disponible.
+
+#### Limitaciones y conclusión
+
+Los resultados se encuentran limitados por una muestra de compradores incompleta, la utilización de escenarios diferentes, la ausencia de registros uniformes de desempeño y la falta de métricas verificadas para ciertos experimentos.
+
+La validación cualitativa sugiere que HipoSim facilita la exploración y comparación de alternativas hipotecarias para los participantes entrevistados. No obstante, revela diferencias en la comprensión de los conceptos financieros y necesidades adicionales de contextualización.
+
+Se recomienda completar la quinta entrevista, revisar las grabaciones y los instrumentos de evaluación, y contrastar las métricas de uso con los registros originales antes de establecer conclusiones cuantitativas.
+
+Estos aprendizajes permiten revisar provisionalmente las prioridades del Question Backlog, proceso desarrollado en la siguiente sección.
+
 ### **8.4.2. Re-scored and Re-prioritized Question Backlog**
+
+#### Objetivo de la repriorización
+
+Después de revisar las observaciones de las entrevistas To-Be, se actualiza provisionalmente el Question Backlog de HipoSim con el propósito de orientar las siguientes actividades de aprendizaje experimental.
+
+Se mantiene el modelo de priorización definido en 8.1.4:
+
+**Total Score = (6 - C) + R + IM + IN**
+
+Donde C representa Confidence, R representa Risk, IM representa Impact e IN representa Interest. Cada dimensión se valora de 1 a 5.
+
+Una menor confianza aumenta la necesidad de investigar una pregunta. En caso de empate se consideran, sucesivamente, riesgo, impacto, interés y dependencias.
+
+Las valoraciones actualizadas son juicios de priorización basados en los hallazgos disponibles. No deben interpretarse como métricas experimentales ni resultados estadísticos.
+
+#### Cambios en el conocimiento disponible
+
+Las entrevistas aportan evidencia cualitativa adicional sobre la experiencia de simulación y el uso de la comparación hipotecaria. Por ello se propone elevar provisionalmente la confianza de ERQ-01 y ERQ-03 de 2 a 3.
+
+Este ajuste expresa una mayor familiaridad con el comportamiento observado, pero no constituye confirmación de sus hipótesis.
+
+Las demás preguntas mantienen sus valoraciones iniciales debido a que no se dispone de evidencia nueva suficiente para justificar un cambio de puntuación. En particular, las dificultades de comprensión identificadas en ERQ-02 justifican conservar su elevada prioridad.
+
+#### Question Backlog repriorizado
+
+| Orden | ID | Pregunta resumida | C | R | IM | IN | Total | Prioridad |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | ERQ-01 | Finalización de simulación sin asistencia | 3 | 5 | 5 | 5 | 18 | Alta |
+| 2 | ERQ-03 | Identificación de alternativas de menor costo | 3 | 5 | 5 | 5 | 18 | Alta |
+| 3 | ERQ-05 | Eficiencia en gestión inmobiliaria | 3 | 5 | 5 | 5 | 18 | Alta |
+| 4 | ERQ-02 | Comprensión de indicadores financieros | 2 | 5 | 5 | 4 | 18 | Alta |
+| 5 | ERQ-04 | Uso y utilidad de los reportes PDF | 1 | 3 | 4 | 5 | 17 | Alta |
+| 6 | ERQ-12 | Conversión de simulaciones a contacto | 3 | 4 | 5 | 4 | 16 | Media |
+| 7 | ERQ-11 | Guardado de escenarios y retorno | 2 | 4 | 4 | 4 | 16 | Media |
+| 8 | ERQ-06 | Legibilidad al comparar tres escenarios | 3 | 3 | 4 | 4 | 14 | Media |
+| 9 | ERQ-07 | Consistencia de precisión monetaria | 4 | 3 | 4 | 4 | 13 | Media |
+| 10 | ERQ-10 | Uso del periodo de gracia | 2 | 3 | 3 | 3 | 13 | Media |
+| 11 | ERQ-08 | Reactivación de solicitudes descartadas | 2 | 2 | 3 | 4 | 13 | Media |
+| 12 | ERQ-09 | Acceso móvil para asesores | 2 | 2 | 3 | 3 | 12 | Media |
+
+**Nota metodológica:** ERQ-01 y ERQ-03 reciben un ajuste provisional de confianza. Los puntajes restantes mantienen sus valores originales. El orden de preguntas empatadas se establece conforme a los criterios descritos en 8.1.4 y sus dependencias funcionales.
+
+#### Comparación entre puntuaciones iniciales y revisadas
+
+| Pregunta | Puntuación inicial | Puntuación revisada | Variación | Justificación |
+|---|---:|---:|---:|---|
+| ERQ-01 | 19 | 18 | -1 | Observaciones favorables de facilidad de simulación |
+| ERQ-03 | 19 | 18 | -1 | Evidencia cualitativa adicional de comparación |
+| ERQ-02 | 18 | 18 | 0 | Persisten dificultades de comprensión financiera |
+| ERQ-05 | 18 | 18 | 0 | Sin mediciones adicionales de tiempos y asistencia |
+| ERQ-04 | 17 | 17 | 0 | Sin datos verificados de exportación espontánea |
+| ERQ-06 a ERQ-12 | Sin cambios | Sin cambios | 0 | No existe evidencia adicional suficiente para recalificar |
+
+La disminución de un punto en ERQ-01 y ERQ-03 representa una actualización del nivel de confianza para fines de planificación, no una reducción de su impacto o riesgo.
+
+#### Interpretación de prioridades
+
+Las preguntas de mayor prioridad siguen concentradas en las funcionalidades esenciales de HipoSim: simulación hipotecaria, comparación de escenarios, comprensión financiera y gestión de leads.
+
+ERQ-02 conserva especial relevancia porque las entrevistas muestran dificultades concretas para interpretar la TCEA y otros indicadores. Se recomienda diseñar y evaluar explicaciones contextuales antes de considerar que la información presentada es plenamente comprensible.
+
+ERQ-04 mantiene una necesidad elevada de aprendizaje por la ausencia de datos sobre la utilización espontánea del reporte PDF.
+
+Las preguntas ERQ-11 y ERQ-12 permanecen con prioridad media y requieren registros reales de comportamiento para contrastar las hipótesis de retención y conversión.
+
+Las preguntas de mejora visual y seguimiento comercial se mantienen en el backlog, aunque su evaluación puede organizarse después de completar las mediciones relacionadas con las funciones principales.
+
+#### Próximas acciones de experimentación
+
+| Acción | Preguntas vinculadas | Evidencia necesaria |
+|---|---|---|
+| Completar y verificar las sesiones de compradores | ERQ-01, ERQ-02, ERQ-03 | Tareas, tiempos, ayudas y respuestas individuales |
+| Evaluar explicaciones de indicadores financieros | ERQ-02 | Cuestionario de comprensión repetible |
+| Analizar el uso espontáneo de PDF | ERQ-04 | Eventos de simulación y exportación por sesión |
+| Medir la gestión de leads con asesores | ERQ-05 | Ejecución de tareas, errores y tiempos |
+| Verificar guardado y retorno | ERQ-11 | Eventos y registros longitudinales excluyendo pruebas |
+| Verificar conversiones a contacto | ERQ-12 | Eventos reales y denominadores consistentes |
+
+#### Conclusión de la repriorización
+
+La actualización del Question Backlog mantiene como prioridad la validación de las funcionalidades principales y la reducción de incertidumbres relacionadas con las decisiones financieras de los compradores.
+
+Los resultados cualitativos permiten orientar las siguientes investigaciones, pero no reemplazan los criterios de éxito de las Experiment Cards.
+
+La repriorización deberá revisarse nuevamente cuando se disponga de la quinta entrevista, las mediciones experimentales faltantes y los eventos de uso verificados.
 
 ## **8.5. Continuous Learning**
 
