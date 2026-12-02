@@ -720,7 +720,7 @@ Determinar si los compradores de primera vivienda pueden completar simulaciones 
 | Compradores de primera vivienda | 5 participantes | Simulación, cronograma, indicadores financieros, comparación de escenarios y exploración del reporte PDF | E01, E02, E03 y E04 |
 | Asesores inmobiliarios | 2 participantes | Dashboard, bandeja de leads, ficha del comprador y actualización de solicitudes | E05 |
 
-La validación con compradores documentada en esta entrega reunió a cuatro participantes: César y Gustavo Honorio el domingo 29 de noviembre de 2026, y Alec Azcarruz y Danfer Marrufo el lunes 30 de noviembre de 2026. Las sesiones se desarrollaron presencialmente, utilizando la aplicación móvil disponible en un entorno local para facilitar la exploración directa y la conversación con cada entrevistado. La muestra de cinco compradores y las mediciones estandarizadas descritas a continuación corresponden al diseño de los experimentos, y no deben confundirse con el alcance de las entrevistas efectuadas.
+La validación con compradores documentada en esta entrega reunió a cuatro participantes: César Honorio y Gustavo Honorio el domingo 29 de noviembre de 2026, y Alec Azcarruz y Dannfer Marrufo el lunes 30 de noviembre de 2026. Las sesiones se desarrollaron presencialmente, utilizando la aplicación móvil disponible en un entorno local para facilitar la exploración directa y la conversación con cada entrevistado. La muestra de cinco compradores y las mediciones estandarizadas descritas a continuación corresponden al diseño de los experimentos, y no deben confundirse con el alcance de las entrevistas efectuadas.
 
 Las entrevistas previas a Carlos Pebe y Selene Carhuayo se consideran evidencia cualitativa preliminar del Capítulo VI. No se contabilizarán automáticamente como nuevas sesiones To-Be ni como cumplimiento del criterio temporal de E05.
 
@@ -842,14 +842,14 @@ Esta sección documenta **cuatro entrevistas presenciales a compradores de prime
 
 | Código | Participante | Edad | Fecha | Modalidad y entorno | Perfil relevante |
 |---|---|---:|---|---|---|
-| COM-01 | César | 23 | 29/11/2026 | Presencial; aplicación móvil local | Primer comprador, conocimientos financieros básicos |
+| COM-01 | César Honorio| 23 | 29/11/2026 | Presencial; aplicación móvil local | Primer comprador, conocimientos financieros básicos |
 | COM-02 | Gustavo Honorio | 24 | 29/11/2026 | Presencial; aplicación móvil local | Primer comprador, sin experiencia previa con simuladores |
 | COM-03 | Alec Azcarruz | 25 | 30/11/2026 | Presencial; aplicación móvil local | Experiencia previa con simuladores de préstamos |
-| COM-04 | Danfer Marrufo | 21 | 30/11/2026 | Presencial; aplicación móvil local | Conocimientos financieros provenientes de experiencias familiares |
+| COM-04 | Dannfer Marrufo | 21 | 30/11/2026 | Presencial; aplicación móvil local | Conocimientos financieros provenientes de experiencias familiares |
 
 Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, interpretación de resultados y comparación hipotecaria. Al haberse utilizado escenarios de exploración diferentes, los comentarios no constituyen puntuaciones de una prueba controlada común. La distinción entre hallazgos cualitativos y criterios experimentales se desarrolla en 8.4.1.
 
-##### Registro COM-01 — César
+##### Registro COM-01 — César Honorio
 
 **Perfil y contexto.** César tiene 23 años, reside en San Juan de Lurigancho y manifestó interés en comprar un departamento en los próximos años. No había utilizado previamente un simulador hipotecario. Consideró prioritarios la cuota mensual, el costo total, la cuota inicial y los beneficios estatales.
 
@@ -881,9 +881,9 @@ Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, 
 
 
 
-##### Registro COM-04 — Danfer Marrufo
+##### Registro COM-04 — Dannfer Marrufo
 
-**Perfil y contexto.** Danfer Marrufo tiene 21 años, está interesado en independizarse y señaló conocimientos sobre préstamos por experiencias familiares y cálculos propios. Consideró relevantes cuota mensual, interés, plazo y costo total.
+**Perfil y contexto.** Dannfer Marrufo tiene 21 años, está interesado en independizarse y señaló conocimientos sobre préstamos por experiencias familiares y cálculos propios. Consideró relevantes cuota mensual, interés, plazo y costo total.
 
 **Actividades y observaciones.** Valoró la facilidad de simulación y el detalle de los resultados. Comparó alternativas asociadas a **Surco, Miraflores y San Isidro**, y consideró útil compartir simulaciones con inmobiliarias. Según el resumen, mostró conocimiento general de amortización, intereses, TCEA, VAN y TIR. Identificó una alternativa de **25 años** como la de cuota más baja y una vivienda en **Miraflores** como la de menor costo total, prefiriendo esta última por su ahorro a largo plazo. Reconoció empates entre valores mínimos.
 
@@ -893,7 +893,7 @@ Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, 
 
 ##### Síntesis de los registros presenciales
 
-Los cuatro compradores destacaron aspectos favorables de la navegación, la consulta de resultados y la comparación de alternativas. Se observaron diferencias en la comprensión de conceptos financieros: César manifestó dudas sobre la TCEA y los requisitos del Bono del Buen Pagador, Alec solicitó mayor claridad en varios indicadores, mientras que Danfer expresó mayor familiaridad con ellos. Las recomendaciones surgidas de la interacción se relacionan con la explicación de indicadores, el contexto de los beneficios estatales, la legibilidad de la comparación y la información complementaria de los inmuebles.
+Los cuatro compradores destacaron aspectos favorables de la navegación, la consulta de resultados y la comparación de alternativas. Se observaron diferencias en la comprensión de conceptos financieros: César manifestó dudas sobre la TCEA y los requisitos del Bono del Buen Pagador, Alec solicitó mayor claridad en varios indicadores, mientras que Dannfer expresó mayor familiaridad con ellos. Las recomendaciones surgidas de la interacción se relacionan con la explicación de indicadores, el contexto de los beneficios estatales, la legibilidad de la comparación y la información complementaria de los inmuebles.
 
 Las entrevistas se documentaron mediante registros descriptivos de las interacciones presenciales, sin soporte audiovisual. El análisis transversal, la correspondencia con E01–E06 y los límites de inferencia se presentan en 8.4 para evitar reiterar aquí la misma evaluación.
 
@@ -903,7 +903,7 @@ Las entrevistas se documentaron mediante registros descriptivos de las interacci
 
 #### Alcance y método de análisis
 
-La validación To-Be con compradores comprendió cuatro entrevistas presenciales con interacción directa con la aplicación móvil de HipoSim ejecutada localmente: César y Gustavo Honorio el **29 de noviembre de 2026**, y Alec Azcarruz y Danfer Marrufo el **30 de noviembre de 2026**. La modalidad se eligió para facilitar la exploración de la aplicación y respetar la comodidad de los participantes. Por esa razón, no se realizaron grabaciones audiovisuales; la evidencia utilizada en este análisis consiste en los resúmenes narrativos documentados en 8.3.4.2.
+La validación To-Be con compradores comprendió cuatro entrevistas presenciales con interacción directa con la aplicación móvil de HipoSim ejecutada localmente: César Honorio y Gustavo Honorio el **29 de noviembre de 2026**, y Alec Azcarruz y Dannfer Marrufo el **30 de noviembre de 2026**. La modalidad se eligió para facilitar la exploración de la aplicación y respetar la comodidad de los participantes. Por esa razón, no se realizaron grabaciones audiovisuales; la evidencia utilizada en este análisis consiste en los resúmenes narrativos documentados en 8.3.4.2.
 
 Se aplicó un **análisis descriptivo por codificación de menciones explícitas** en las cuatro fichas: (a) valoración favorable de uso o claridad, (b) exploración o comparación de escenarios, (c) dudas expresas sobre conceptos financieros, (d) reconocimiento explícito de empates, (e) propuesta de incorporar características de inmuebles y (f) sugerencia de revisar la presentación visual. Para cada indicador se contabilizó como una mención por participante, aun cuando su ficha incluyera varios comentarios sobre el tema. El denominador fue **n = 4 entrevistas**, por lo que el porcentaje descriptivo se calculó como `menciones documentadas / 4 × 100`.
 
@@ -916,29 +916,29 @@ Se aplicó un **análisis descriptivo por codificación de menciones explícitas
 | Valoración favorable de la facilidad de uso o claridad de la simulación | 4 de 4 | **100 %** | Los cuatro entrevistados describieron favorablemente la interacción o la presentación de resultados. |
 | Comparación o interpretación comparativa de alternativas hipotecarias | 4 de 4 | **100 %** | La comparación formó parte de la exploración descrita en las cuatro fichas. |
 | Dudas explícitas sobre conceptos o condiciones financieras | 2 de 4 | **50 %** | César y Alec reportaron dificultades específicas de interpretación. |
-| Reconocimiento expreso de valores mínimos empatados | 2 de 4 | **50 %** | Los registros de Gustavo y Danfer mencionan identificación de empates. |
+| Reconocimiento expreso de valores mínimos empatados | 2 de 4 | **50 %** | Los registros de Gustavo y Dannfer mencionan identificación de empates. |
 | Propuesta de incluir características adicionales del inmueble | 1 de 4 | **25 %** | Alec sugirió incorporar información como el área en metros cuadrados. |
-| Recomendación expresa de revisar colores o presentación visual | 1 de 4 | **25 %** | Danfer planteó una mejora estética de la interfaz. |
+| Recomendación expresa de revisar colores o presentación visual | 1 de 4 | **25 %** | Dannfer planteó una mejora estética de la interfaz. |
 
 *Fuente: elaboración propia a partir de los cuatro registros de 8.3.4.2. Los porcentajes se calculan sobre menciones documentadas; no representan indicadores de comportamiento instrumentado ni inferencias estadísticas.*
 
 #### Interpretación de la experiencia de simulación (E01)
 
-Los cuatro compradores describieron positivamente al menos un aspecto del uso de HipoSim. César destacó la sencillez del formulario; Gustavo consideró cómoda y clara la experiencia; Alec valoró los pasos accesibles de la simulación; y Danfer destacó la facilidad para consultar resultados financieros. La frecuencia descriptiva de **4/4 (100 %)** muestra consistencia de la percepción favorable dentro de este grupo, pese a sus distintos antecedentes.
+Los cuatro compradores describieron positivamente al menos un aspecto del uso de HipoSim. César destacó la sencillez del formulario; Gustavo consideró cómoda y clara la experiencia; Alec valoró los pasos accesibles de la simulación; y Dannfer destacó la facilidad para consultar resultados financieros. La frecuencia descriptiva de **4/4 (100 %)** muestra consistencia de la percepción favorable dentro de este grupo, pese a sus distintos antecedentes.
 
 El hallazgo respalda cualitativamente la facilidad de uso **percibida**, pero no demuestra el criterio de E01 de completar una simulación sin asistencia: las fichas no fueron elaboradas como registros estandarizados de ayudas, errores y tiempos. En términos de producto, la evidencia aconseja **conservar el flujo principal** mientras se mejora la comprensión de los datos mostrados.
 
 #### Interpretación de la comprensión financiera (E02)
 
-La experiencia de navegación favorable coexistió con dudas conceptuales en **2/4 entrevistas (50 %)**. César expresó incertidumbre sobre los gastos comprendidos en la **TCEA** y los requisitos del **Bono del Buen Pagador**. Alec mostró dificultades relacionadas con la amortización, los intereses, la TCEA y otros indicadores. Danfer manifestó mayor familiaridad con conceptos como VAN y TIR; Gustavo destacó la claridad de los importes sin que su registro contenga un cuestionario financiero puntuado.
+La experiencia de navegación favorable coexistió con dudas conceptuales en **2/4 entrevistas (50 %)**. César expresó incertidumbre sobre los gastos comprendidos en la **TCEA** y los requisitos del **Bono del Buen Pagador**. Alec mostró dificultades relacionadas con la amortización, los intereses, la TCEA y otros indicadores. Dannfer manifestó mayor familiaridad con conceptos como VAN y TIR; Gustavo destacó la claridad de los importes sin que su registro contenga un cuestionario financiero puntuado.
 
 El resultado evidencia una **brecha entre facilidad de uso y comprensión financiera**. La recomendación prioritaria es incorporar ayudas breves y contextualizadas sobre TCEA, amortización, intereses, VAN, TIR, costo total y condiciones de elegibilidad de beneficios. El **50 %** refleja dificultades expresas en las entrevistas, no el porcentaje de respuestas incorrectas del cuestionario E02. No es posible aplicar el umbral de cuatro participantes con al menos cinco respuestas correctas de seis a partir de estos resúmenes.
 
 #### Interpretación de la comparación de escenarios (E03)
 
-Las cuatro fichas contienen comparaciones o interpretaciones comparativas. César explicó el efecto del plazo sobre cuota y costo total; Gustavo identificó una cuota menor y valores mínimos empatados; Alec comparó tres alternativas y distinguió diferencias entre pagos mensuales; y Danfer identificó que la alternativa de cuota más baja podía diferir de la de menor costo total, además de reconocer empates.
+Las cuatro fichas contienen comparaciones o interpretaciones comparativas. César explicó el efecto del plazo sobre cuota y costo total; Gustavo identificó una cuota menor y valores mínimos empatados; Alec comparó tres alternativas y distinguió diferencias entre pagos mensuales; y Dannfer identificó que la alternativa de cuota más baja podía diferir de la de menor costo total, además de reconocer empates.
 
-En **2/4 registros (50 %)** se menciona explícitamente el reconocimiento de empates: Gustavo y Danfer. Esta frecuencia no permite afirmar que los demás participantes fallaran, puesto que las comparaciones se realizaron con escenarios distintos y no existe una clave común de respuestas. Los hallazgos sustentan la utilidad **percibida** de la comparación y la importancia de explicar visualmente que la cuota mensual más baja no siempre implica el menor costo total.
+En **2/4 registros (50 %)** se menciona explícitamente el reconocimiento de empates: Gustavo y Dannfer. Esta frecuencia no permite afirmar que los demás participantes fallaran, puesto que las comparaciones se realizaron con escenarios distintos y no existe una clave común de respuestas. Los hallazgos sustentan la utilidad **percibida** de la comparación y la importancia de explicar visualmente que la cuota mensual más baja no siempre implica el menor costo total.
 
 #### Lectura complementaria del segmento inmobiliario (E05)
 
