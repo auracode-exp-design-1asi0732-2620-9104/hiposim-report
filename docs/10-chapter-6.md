@@ -692,3 +692,188 @@ Los niveles reflejan la valoración inicial del equipo y no constituyen resultad
 <div align="center">
     <img src="../assets/10-chapter-6/heuristic-evaluation/Heuristica2.png" width="350">
 </div>
+
+<div style="page-break-after: always;"></div>
+
+## **6.4. Auditoría de Experiencias de Usuario**
+
+En esta sección se registra la auditoría cruzada de experiencias de usuario entre equipos del curso. AuraCode audita el producto de otro equipo (auditoría realizada) con el formato de evaluación de User Experience según heurísticas del Anexo D del enunciado, que cubre usabilidad, diseño inclusivo y arquitectura de información, y la escala de severidad de 1 a 4.
+
+### **6.4.1. Auditoría realizada**
+
+#### **6.4.1.1. Información del grupo auditado**
+
+| Campo | Detalle |
+|---|---|
+| Nombre del equipo (startup) | IoTech |
+| Nombre del producto | QualiTrack |
+| NRC | 9104 |
+| Integrantes | Calvo Yalan, Renato Guillermo; Becerra Ttito, Felix Orlando; Quiroz Caceres, Adrian; Huapaya Galindo, Dyron; Ruiz Madrid, Billy Jake |
+| Productos auditados | Landing Page y Frontend Web Application (pantallas públicas) |
+| URL de los productos | Landing Page: https://experimentos-1asi0732-2620-9104.github.io/Qualitrack-LandingPage/ <br> Web Application: https://qualitrack-iotech.web.app |
+
+#### **6.4.1.2. Cronograma de auditoría realizada**
+
+| Actividad | Fecha | Hora | Modalidad | Responsable de AuraCode |
+|---|---|---|---|---|
+| Definición de alcance y tareas a evaluar | 2026-12-02 | 10:59 | Sin reunión: alcance definido a partir de las URL del informe del Avance 2 de IoTech | Bautista Rivera, Jose Diego |
+| Sesión de evaluación | 2026-12-02 | 10:59 a 11:10 | Remota, sobre los productos publicados | Bautista Rivera, Jose Diego |
+| Consolidación y envío del informe | 2026-12-02 | Según la hora del correo | Correo electrónico a IoTech | Bautista Rivera, Jose Diego |
+
+#### **6.4.1.3. Contenido de auditoría realizada**
+
+**UX Heuristics & Principles Evaluation** (Usability, Inclusive Design e Information Architecture)
+
+| Campo | Detalle |
+|---|---|
+| Carrera | Ingeniería de Software |
+| Curso | Diseño de Experimentos de Ingeniería de Software |
+| NRC | 9104 |
+| Profesor | Noriega Melendez, Julio Manuel |
+| Auditor | AuraCode (Bautista Rivera, Jose Diego) |
+| Cliente(s) | IoTech: Huapaya Galindo, Dyron |
+| Site o app a evaluar | QualiTrack: Landing Page y Frontend Web Application |
+
+**Tareas a evaluar.** El alcance de esta evaluación incluye la revisión de la usabilidad de las siguientes tareas:
+
+1. Conocer la propuesta de valor y las características en el Landing Page, en escritorio y en celular.
+2. Navegar entre secciones del Landing Page desde el menú, en escritorio y en celular.
+3. Comparar los planes mensual y anual.
+4. Pasar del Landing Page a la aplicación web con los botones "Comenzar", "Empieza ahora" y "Obtener Plan".
+5. Cambiar el idioma (ES/EN) en el Landing Page y en la aplicación web.
+6. Iniciar sesión (validación de campos vacíos) y abrir la recuperación de contraseña.
+7. Crear una cuenta de QA Manager / Supervisor (validación de campos vacíos).
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Funciones que requieren una sesión iniciada: dashboard, lotes de producción, equipos, monitoreo ambiental, alertas, reportes, auditoría y personal, porque no se contó con una cuenta de prueba.
+2. La aplicación móvil, que IoTech distribuye por Firebase App Distribution solo a su grupo de testers.
+3. El envío real de formularios: no se creó ninguna cuenta ni se solicitó ningún código de recuperación.
+
+**Tabla resumen**
+
+| # | Problema | Severidad | Heurística o principio violado |
+|---|---|---|---|
+| 1 | En el celular, el menú hamburguesa del Landing Page no se abre. | 3 | Usability: Libertad y control del usuario |
+| 2 | El botón del menú en celular no se puede usar con teclado ni tiene nombre accesible. | 3 | Inclusive Design: Proporciona experiencias comparables |
+| 3 | Los botones del Landing Page llevan a una versión antigua de la aplicación web. | 3 | Usability: Consistencia y estándares |
+| 4 | El enlace "Cómo Funciona" del pie de página no lleva a ningún contenido. | 2 | Information Architecture: Is it usable? |
+| 5 | Los textos alternativos de las imágenes describen escenas distintas y están en inglés. | 2 | Inclusive Design: Proporciona experiencias comparables |
+| 6 | Jerarquía de encabezados irregular (tres `h1`) y sin región `main`. | 2 | Inclusive Design: Prioriza el contenido |
+| 7 | El registro no muestra los requisitos de la contraseña ni pide aceptar Términos y Privacidad. | 2 | Usability: Prevención de errores |
+| 8 | El ahorro anual anunciado (15 %) no coincide con los precios mostrados. | 1 | Usability: Consistencia y estándares |
+| 9 | El teléfono de contacto parece un número de ejemplo y no se puede marcar desde el enlace. | 1 | Information Architecture: Is it findable? |
+| 10 | El pie de página muestra "ClosedSource" como titular, no IoTech ni QualiTrack. | 1 | Usability: Consistencia y estándares |
+
+<div style="page-break-after: always;"></div>
+
+**Descripción de problemas**
+
+**Problema #1: En el celular, el menú hamburguesa del Landing Page no se abre.**
+
+- **Severidad:** 3.
+- **Heurística violada:** Usability: Libertad y control del usuario.
+- **Problema:** con un ancho de 375 px, al tocar el ícono de menú no aparece ninguna opción (Inicio, Características, Beneficios, Nosotros, Planes) y el usuario solo puede desplazarse. El script agrega la clase `active` al elemento `nav.navbar`, pero la hoja de estilos solo muestra el menú cuando la tiene el contenedor `.menu-wrapper`, que sigue oculto.
+- **Recomendación:** aplicar la clase `active` a `.menu-wrapper`, o ajustar el selector del CSS, y comprobarlo en un celular real.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/02-landing-movil-menu-no-abre.jpg" width="260">
+</div>
+
+**Problema #2: El botón del menú en celular no se puede usar con teclado ni tiene nombre accesible.**
+
+- **Severidad:** 3.
+- **Heurística violada:** Inclusive Design: Proporciona experiencias comparables.
+- **Problema:** el ícono de menú es un `div` sin `role`, sin `tabindex` y sin `aria-label`. No recibe el foco del teclado y un lector de pantalla no lo anuncia, así que la navegación en celular queda fuera de alcance para quien no usa el tacto.
+- **Recomendación:** usar un `button` con `aria-label` y `aria-expanded`, y actualizar este último al abrir y cerrar el menú.
+
+**Problema #3: Los botones del Landing Page llevan a una versión antigua de la aplicación web.**
+
+- **Severidad:** 3.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** "Comenzar", "Empieza ahora", "Obtener Plan Estándar" y "Obtener Plan Enterprise" apuntan a https://qualitrack-experimentos-2620.web.app/, publicada por última vez el 19 de septiembre de 2026. El informe de IoTech indica que la aplicación vigente es https://qualitrack-iotech.web.app, publicada el 1 de diciembre de 2026. La versión antigua todavía ofrece crear una cuenta de "Lab Operator", opción que la vigente ya no tiene, por lo que el visitante entra a un producto distinto del que se describe.
+- **Recomendación:** apuntar todos los botones a la URL vigente y retirar o redirigir el despliegue antiguo.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/04-web-antigua-enlazada-desde-landing.jpg" width="520">
+</div>
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/03-web-actual-inicio.jpg" width="520">
+</div>
+
+<div style="page-break-after: always;"></div>
+
+**Problema #4: El enlace "Cómo Funciona" del pie de página no lleva a ningún contenido.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Information Architecture: Is it usable?
+- **Problema:** el enlace tiene `href="#"`; al pulsarlo, la página vuelve al inicio en lugar de mostrar una explicación del funcionamiento.
+- **Recomendación:** crear la sección correspondiente o quitar el enlace.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/06-landing-pie.jpg" width="520">
+</div>
+
+**Problema #5: Los textos alternativos de las imágenes describen escenas distintas y están en inglés.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Inclusive Design: Proporciona experiencias comparables.
+- **Problema:** la imagen principal muestra a dos farmacéuticas revisando inventario con una tabla de apuntes, pero su texto alternativo dice "A pharmaceutical scientist in a white lab coat monitors industrial equipment...". En la sección de beneficios, la imagen de una sola farmacéutica de brazos cruzados se describe como "A quality assurance team in a pharmaceutical facility monitors production parameters on multiple screens...". Además, los textos alternativos están en inglés aunque la página esté en español.
+- **Recomendación:** describir lo que realmente muestra cada imagen y traducir el texto alternativo junto con el resto del contenido.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/01-landing-inicio.jpg" width="520">
+</div>
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/07-landing-beneficios-alt.jpg" width="520">
+</div>
+
+<div style="page-break-after: always;"></div>
+
+**Problema #6: Jerarquía de encabezados irregular (tres `h1`) y sin región `main`.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Inclusive Design: Prioriza el contenido.
+- **Problema:** la página tiene tres `h1` ("El Futuro de la Gestión de Calidad Farmacéutica", "Lo que ofrecemos" y "Nuestro Equipo") y salta niveles de encabezado. Tampoco tiene un elemento `main`, solo `header`, `nav` y `footer`, de modo que quien navega con lector de pantalla no obtiene un esquema claro del contenido.
+- **Recomendación:** dejar un único `h1`, ordenar los niveles sin saltos y envolver el contenido principal en `main`.
+
+**Problema #7: El registro no muestra los requisitos de la contraseña ni pide aceptar Términos y Privacidad.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Prevención de errores.
+- **Problema:** el formulario "Crear Cuenta" solo indica que los campos son obligatorios después de enviarlo vacío y no informa de antemano qué reglas debe cumplir la contraseña. Tampoco incluye un enlace ni una casilla para aceptar los Términos de Servicio y la Política de Privacidad, aunque el Landing Page sí los publica.
+- **Recomendación:** mostrar las reglas de la contraseña bajo el campo desde el inicio y agregar la aceptación de Términos y Privacidad antes de crear la cuenta.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/05-web-registro-validacion.jpg" width="520">
+</div>
+
+**Problema #8: El ahorro anual anunciado (15 %) no coincide con los precios mostrados.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** con la opción "Anual", el Plan Estándar cuesta $1,990 frente a 12 × $199 = $2,388, y el Plan Enterprise $5,990 frente a 12 × $599 = $7,188. En ambos casos el ahorro es de 16.7 %, pero la página indica "Ahorra 15% anualmente".
+- **Recomendación:** corregir el porcentaje o los precios para que coincidan.
+
+**Problema #9: El teléfono de contacto parece un número de ejemplo y no se puede marcar desde el enlace.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Information Architecture: Is it findable?
+- **Problema:** el pie de página muestra "+51 (1) 234-5678", con la forma de un número de relleno, y no es un enlace `tel:`, por lo que en el celular no se puede llamar con un toque.
+- **Recomendación:** publicar un número real, o retirarlo, y usar un enlace `tel:`.
+
+**Problema #10: El pie de página muestra "ClosedSource" como titular, no IoTech ni QualiTrack.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** el aviso indica "Copyright © 2026 ClosedSource", un nombre que no aparece en el resto del producto, donde la startup es IoTech y el producto QualiTrack.
+- **Recomendación:** usar el nombre de la startup en el aviso de derechos.
+
+**Aspectos positivos observados**
+
+- La aplicación web valida los campos vacíos de inicio de sesión y registro con mensajes claros junto a cada campo.
+- El cambio de idioma funciona en el Landing Page y en la aplicación web, incluido el atributo `lang` del documento y el título de la pestaña.
+- Los botones para mostrar la contraseña tienen nombre accesible ("Mostrar contraseña") y los campos tienen etiqueta y `autocomplete`.
+- Las pantallas públicas de la aplicación web se adaptan a 375 px sin desplazamiento horizontal.
