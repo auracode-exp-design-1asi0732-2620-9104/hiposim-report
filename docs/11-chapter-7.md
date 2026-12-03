@@ -91,6 +91,19 @@ Aplicamos cuatro controles de entrega:
 
 En la aplicación Android, las etapas 2 a 7 están automatizadas en el flujo `distribute.yml`. En cada `push` a `develop`, compila el APK `api` firmado con un `versionCode` igual al número de ejecución más 100 y lo sube a Firebase App Distribution para el grupo `equipo-hiposim`, que recibe un correo con cada versión. El flujo necesita cinco secretos del repositorio (el keystore en Base64, sus dos contraseñas, el alias y la cuenta de servicio de Firebase); mientras no estén cargados, termina con un aviso sin publicar nada. Por eso la versión 0.1.0 (10) del Sprint 3 se firmó y distribuyó manualmente con Firebase CLI.
 
+**Ambientes de trabajo**
+
+Separamos el desarrollo, la verificación y la operación en cuatro ambientes, para que las pruebas del equipo no se mezclen con el uso real ni con los datos que se miden en los experimentos.
+
+| Ambiente | Propósito | Componentes | Datos |
+|---|---|---|---|
+| Local (desarrollo) | Programar, probar cada historia antes del Pull Request y ejecutar las entrevistas de validación To-Be (sección 8.3.4) | API con `dotnet run` y PostgreSQL en Docker (`docker-compose.yml`), portal web con Vite y aplicación Android en el emulador o en un celular | Base local y datos de prueba creados por el equipo |
+| Demostración | Mostrar y probar las aplicaciones sin tocar el servicio desplegado | APK `demo` y modo simulado del portal web, con una API en memoria que cumple el mismo contrato | Datos ficticios en memoria, que se pierden al cerrar la aplicación |
+| Verificación automática | Comprobar cada cambio antes de integrarlo | GitHub Actions en el portal web y en la aplicación Android; `dotnet test` en la API, con una base en memoria | Datos de prueba de cada suite |
+| Producción | Operación real del producto y medición de eventos de uso (E04, E06 y seguimiento, sección 8.2.4) | Landing Page en GitHub Pages, portal web en Vercel, API y PostgreSQL en Render y APK `api` en Firebase App Distribution | Datos reales y eventos anónimos; las cuentas `@hiposim.test` y las sesiones de prueba del equipo se excluyen del análisis |
+
+No implementamos un ambiente de preproducción (staging) separado con su propia API y su propia base de datos. Las validaciones previas a cada liberación se hicieron en los ambientes local, de demostración y de verificación automática. Un ambiente de staging que replique producción, junto con la activación de funciones por *feature flags* para comparar variantes con usuarios reales, queda como mejora para la siguiente iteración.
+
 <div style="page-break-after: always;"></div>
 
 ## **7.3. Continuous Deployment**

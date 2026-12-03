@@ -529,12 +529,27 @@ Los indicadores basados en eventos se calculan con `tools/compute_kpis.py` sobre
 
 ### **8.2.4. Conditions**
 
-- **Productos:** Landing Page publicado, aplicación Android distribuida por Firebase App Distribution y portal web del asesor en Vercel, todos conectados a la API desplegada en Render.
+- **Productos y ambientes:** la medición por eventos usa el ambiente de producción: Landing Page publicado, aplicación Android distribuida por Firebase App Distribution y portal web del asesor en Vercel, todos conectados a la API desplegada en Render. Las pruebas piloto y las entrevistas de validación To-Be se ejecutan en el ambiente local, para no mezclar las sesiones de evaluación con el uso real (los ambientes se describen en la sección 7.2.2).
 - **Pruebas piloto (E01, E02, E03 y E05):** cinco compradores de primera vivienda y dos asesores inmobiliarios reales. Todos reciben los mismos datos de referencia y las mismas indicaciones, sin explicación sobre el uso de la interfaz durante la tarea.
 - **Medición por eventos (E04, E06 y seguimiento):** uso libre durante dos semanas desde la publicación de la versión 0.1.0 (110). No se pide a los participantes que usen una función concreta.
 - **Exclusiones:** las cuentas de demostración (`@hiposim.test`) y las sesiones de prueba del equipo se excluyen por cuenta, por identificador de sesión y por fecha.
 - **Privacidad:** los eventos no contienen nombre, correo, teléfono, DNI ni el nombre del escenario. La API rechaza propiedades con nombres de datos personales, y el pie legal de las aplicaciones informa el registro anónimo.
 - **Estabilidad:** las funciones medidas no cambian durante el periodo de experimentación.
+
+**Condición experimental y condición de control**
+
+Las preguntas basadas en creencias se contrastan con un diseño de un solo grupo frente a un umbral. La condición experimental es el producto actual, utilizado por los participantes en las condiciones descritas arriba. La condición de control es la hipótesis nula de la sección 8.2.1, que fija el resultado esperado si la creencia fuera falsa. No se dividió a los participantes en dos grupos ni se comparó una versión alternativa de la interfaz.
+
+| Experimento | Tipo | Condición experimental | Condición de control |
+|---|---|---|---|
+| E01 | Belief-led | Simulación con el producto actual, sin asistencia | Menos del 80 % de los compradores completa la simulación sin asistencia (H0) |
+| E02 | Belief-led | Resultados financieros actuales (TCEA, VAN, TIR y cronograma) | Menos del 80 % responde correctamente cinco o más de las seis preguntas (H0) |
+| E03 | Belief-led | Comparación de escenarios con el resaltado de los valores mínimos | Menos del 80 % identifica correctamente los escenarios de menor cuota y de menor costo total (H0) |
+| E04 | Exploratory | Uso libre de la exportación de PDF en producción | No aplica: la pregunta es exploratoria y solo se delimita el grupo estudiado (sesiones móviles con simulación completada) |
+| E05 | Belief-led | Bandeja y ficha del lead en el portal web actual | Al menos uno de los dos asesores no completa la tarea en tres minutos sin asistencia (H0) |
+| E06 | Belief-led | Guardado de escenarios en la aplicación actual, en producción | Menos del 25 % de las sesiones guarda un escenario o menos del 20 % de los compradores guarda en días distintos (H0) |
+
+Una comparación con dos variantes simultáneas, como una prueba A/B de E02 con la pantalla actual frente a una versión con ayudas breves de TCEA, VAN y TIR (idea ID-01), requiere separar a los usuarios por variante mediante *feature flags* y se propone como trabajo futuro, respetando la norma de XDPD de no ejecutar a la vez dos experimentos sobre el mismo tema que expongan a un mismo usuario a ambos.
 
 ### **8.2.5. Scale Calculations and Decisions**
 
