@@ -993,3 +993,112 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 - Las tarjetas de alertas muestran el valor, el límite, la variación y el responsable de un vistazo, con color según la severidad.
 - El detalle de una alerta guía el siguiente paso con acciones correctivas sugeridas y exige notas de al menos 10 caracteres para resolverla.
 - El inventario rotula cada cantidad (stock utilizable, balance físico y stock mínimo) y el generador de reportes describe el contenido de cada tipo de reporte antes de generarlo.
+
+
+### **6.4.2. Auditoría recibida**
+
+Esta sección documenta la evaluación heurística recibida sobre HipoSim, correspondiente al proceso de auditoría cruzada del curso Diseño de Experimentos de Ingeniería de Software. El informe recibido, actualizado el 30 de noviembre de 2026, examina la Landing Page, la aplicación móvil Android y el portal web de asesores.
+
+Se registran los hallazgos, sus niveles de severidad y las recomendaciones de mejora, diferenciando la evaluación externa de las verificaciones y subsanaciones realizadas por AuraCode.
+
+#### **6.4.2.1. Información del grupo auditor**
+
+| Campo | Detalle |
+|---|---|
+| Equipo auditado | AuraCode |
+| Producto auditado | HipoSim |
+| NRC | 9104 |
+| Equipo que remitió el documento | TuxSquad, sujeto a confirmación de autoría |
+| Documento recibido | Evaluación heurística de UX – HipoSim (AV2) |
+| Versión del documento | 30 de noviembre de 2026 |
+| Productos evaluados | Landing Page, aplicación Android y portal web inmobiliario |
+| Integrantes auditores | Pendiente de confirmación |
+| Representantes de AuraCode | Pendiente de registro |
+
+El archivo recibido está identificado como una auditoría de TuxSquad, pero su contenido menciona a AuraCode como auditor. Esta discrepancia de identificación deberá aclararse antes de la entrega definitiva.
+
+#### **6.4.2.2. Cronograma de auditoría recibida**
+
+| Actividad | Fecha | Modalidad | Evidencia |
+|---|---|---|---|
+| Evaluación inicial del informe AV2 | No especificada | Revisión documental | Hallazgos identificados a partir del informe y sus capturas |
+| Verificación complementaria de los productos | Hasta el 30/11/2026 | Evaluación funcional reportada | Sección 5 del documento recibido |
+| Actualización del informe de auditoría | 30/11/2026 | Documental | Versión actualizada del informe |
+| Recepción por AuraCode | Pendiente de registrar | Transferencia del documento | Archivo de auditoría recibido |
+| Revisión y respuesta de AuraCode | En proceso | Análisis documental y técnico | Sección 6.4.2.4 |
+
+Las fechas de las sesiones y los participantes deberán completarse con la evidencia proporcionada por el grupo auditor. No se consideran ejecutadas las actividades que carezcan de registro verificable.
+
+#### **6.4.2.3. Contenido de auditoría recibida**
+
+La evaluación recibida utiliza tres familias de principios: Usability, Inclusive Design e Information Architecture. Los problemas se clasifican mediante una escala de severidad de cuatro niveles, desde problemas superficiales hasta problemas graves que requieren atención antes del lanzamiento.
+
+El documento identifica dieciséis hallazgos, distribuidos entre los productos evaluados.
+
+**Tabla resumen de hallazgos recibidos**
+
+| Código | Problema identificado | Severidad | Producto |
+|---|---|---|---|
+| H-01 | Uso de la etiqueta TCEA para una tasa referencial que no incorpora todos los costos | 4 | Landing y app |
+| H-02 | Descripciones contradictorias sobre seguros incluidos en la cuota | 3 | Landing y app |
+| H-03 | Falta de evidencia concluyente del envío real del formulario de contacto | 3 | Landing |
+| H-04 | Dificultad de interpretación de TCEA, VAN y TIR | 3 | App |
+| H-05 | Accesibilidad insuficientemente acreditada | 3 | Todos |
+| H-06 | Falta de claridad sobre funciones y datos de demostración | 3 | Portal |
+| H-07 | Ausencia de registro público y recuperación de acceso documentada | 2 | Portal |
+| H-08 | Mock-ups con funcionalidades fuera del alcance implementado | 2 | Portal |
+| H-09 | Diferencia de precisión monetaria entre pantallas | 2 | App |
+| H-10 | Importes extensos distribuidos en varias líneas | 2 | App |
+| H-11 | Inconsistencia entre «Historial» y «Mis escenarios» | 2 | App |
+| H-12 | Uso del término «cotización» para una simulación referencial | 2 | App |
+| H-13 | Instrucciones de comparación con legibilidad limitada | 2 | App |
+| H-14 | Superposición del mensaje de guardado sobre enlaces legales | 1 | App |
+| H-15 | Etiquetas y botones afectados por fuentes ampliadas | 2 | App |
+| H-16 | Reporte PDF incompleto en modo demostración | 3 | App |
+
+**Interpretación de resultados**
+
+La evaluación identifica un problema de severidad crítica, seis problemas mayores, ocho problemas menores y un problema superficial.
+
+El hallazgo H-01 tiene especial relevancia porque afecta la interpretación de información financiera. Los hallazgos H-02 y H-04 también requieren atención debido a su relación con la claridad de los resultados y la comprensión de los indicadores.
+
+Los hallazgos H-09 y H-10 coinciden con problemas de presentación previamente identificados por AuraCode en la sección 6.3.3. Los hallazgos sobre terminología financiera son consistentes con las dificultades de comprensión registradas en las entrevistas de compradores y analizadas en el Capítulo VIII.
+
+El informe recibido contiene evidencias de pantallas Android y verificaciones funcionales realizadas en modo de demostración. Por esta razón, las observaciones deben interpretarse según el entorno y la versión evaluados, sin asumir que los mismos problemas persisten necesariamente en todas las compilaciones posteriores.
+
+#### **6.4.2.4. Resumen de modificaciones para subsanar hallazgos**
+
+A partir de los hallazgos recibidos, AuraCode establece una matriz inicial de seguimiento. Se distingue entre problemas identificados, mejoras recomendadas y cambios que requieren comprobación técnica. La inclusión de una acción en esta matriz no implica que haya sido implementada.
+
+| Código | Acción de subsanación o verificación | Estado |
+|---|---|---|
+| H-01 | Verificar los cálculos de tasas y corregir el rotulado de TEA/TCEA cuando corresponda. | Prioridad crítica |
+| H-02 | Unificar las descripciones de los componentes incluidos en la cuota. | Pendiente |
+| H-03 | Comprobar el envío efectivo del formulario y documentar el resultado. | Requiere verificación |
+| H-04 | Incorporar explicaciones financieras más claras y mejorar la jerarquía visual. | Pendiente |
+| H-05 | Registrar pruebas de contraste, accesibilidad y lectores de pantalla. | Evidencia parcial |
+| H-06 | Precisar el modo de datos usado durante las entrevistas con asesores. | Pendiente documental |
+| H-07 | Documentar solicitud y recuperación de acceso al portal. | Pendiente |
+| H-08 | Identificar las funcionalidades conceptuales y diferenciarlas del alcance real. | Pendiente |
+| H-09 | Comprobar y unificar la precisión monetaria entre pantallas. | Requiere verificación |
+| H-10 | Mejorar la distribución de importes extensos en la comparación. | Pendiente |
+| H-11 | Unificar los nombres de las opciones de navegación. | Pendiente |
+| H-12 | Evaluar reemplazar «cotización» por «simulación» en el flujo de envío. | Pendiente |
+| H-13 | Mejorar contraste y legibilidad de las instrucciones de comparación. | Pendiente |
+| H-14 | Evitar que los avisos temporales oculten los enlaces legales. | Pendiente |
+| H-15 | Ajustar botones y etiquetas para fuentes ampliadas. | Pendiente |
+| H-16 | Diferenciar el PDF de demostración del informe generado por la API y verificar su contenido. | Requiere verificación |
+
+**Relación con las correcciones existentes**
+
+Las mejoras sobre precisión monetaria y empates documentadas en la sección 6.3.3 constituyen avances previos de la aplicación móvil. No obstante, la corrección del redondeo durante la comparación no demuestra que todos los importes se presenten con el mismo formato en las distintas pantallas.
+
+Asimismo, las entrevistas documentadas en la sección 6.3.2 permiten contextualizar las recomendaciones sobre interpretación de indicadores financieros, aunque sus valoraciones cualitativas no constituyen por sí solas resultados de pruebas técnicas de accesibilidad o exactitud financiera.
+
+**Criterio de cierre**
+
+Un hallazgo se considerará subsanado únicamente cuando se disponga de evidencia de la modificación, verificación del comportamiento esperado y referencia al archivo, prueba, commit o artefacto correspondiente.
+
+Las observaciones que dependan de entornos de demostración deberán comprobarse también contra las versiones conectadas a la API antes de declarar su resolución.
+
+La presente matriz representa el estado inicial de respuesta de AuraCode y se actualizará conforme se obtengan evidencias verificables de las subsanaciones.
