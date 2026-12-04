@@ -1160,7 +1160,7 @@ La presente matriz representa el estado inicial de respuesta de AuraCode y se ac
 
 **Avance de las modificaciones**
 
-Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los hallazgos de la siguiente tabla. Los cambios están en el repositorio `hiposim-app-mobile` y se integraron en `develop` mediante los Pull Requests #32, #33 y #34. La matriz anterior se mantiene como estado inicial de respuesta; los hallazgos que no aparecen en esta tabla conservan el estado indicado en ella.
+Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los hallazgos H-01, H-05, H-09, H-11, H-12, H-13 y H-15. Estos cambios se integraron en `develop` de `hiposim-app-mobile` mediante los Pull Requests #32, #33 y #34. La matriz anterior se mantiene como estado inicial de respuesta; los hallazgos que no aparecen en esta tabla conservan el estado indicado en ella. El 4 de diciembre se incorporaron al código fuente las modificaciones del bloque 3 indicadas abajo; su integración y validación en Android siguen pendientes.
 
 | Código | Modificación realizada | Commit | Estado |
 |---|---|---|---|
@@ -1171,10 +1171,14 @@ Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los halla
 | H-12 | «Enviar cotización a inmobiliarias» pasa a «Compartir mi simulación con una inmobiliaria». En Registro, «Tu cotización está lista» pasa a «Tu simulación está lista». | `d2f7861` (PR #32) | Implementada |
 | H-13 | El texto «Elige 2 o 3 escenarios para compararlos» pasa a tamaño de cuerpo y color de texto principal. | `d2f7861` (PR #32) | Implementada |
 | H-15 | La pestaña «Inmobiliarias» pasa a «Agencias». Las etiquetas de la barra inferior se limitan a una línea con puntos suspensivos y ya no se parten a mitad de palabra con la fuente al máximo («Inmobili / arias» pasa a «Agenc...»). | `052ae9d` (PR #33) | Implementada para las etiquetas. Los botones largos siguen ocupando tres líneas con la fuente al máximo. |
+| H-04 | Se priorizan la cuota mensual y el total a pagar en `ResultsScreen.kt`. VAN y TIR se agrupan en «Indicadores avanzados»; la explicación del VAN utiliza `bodyMedium` y color de texto principal. Se mantienen las cifras y los cálculos existentes. | Pendiente de commit y PR | Cambio en código fuente; falta verificar la pantalla en el APK. |
+| H-10 | `CompareScenariosScreen.kt` establece un ancho mínimo de columna ajustado a la escala de fuente y permite el desplazamiento horizontal de toda la tabla. Las diferencias monetarias se muestran en una línea y se añade una instrucción de desplazamiento en ambos idiomas. | Pendiente de commit y PR | Cambio en código fuente; falta validar tres escenarios de S/ 800,000. |
+| H-14 | `ResultsScreen.kt` ubica el `SnackbarHost` debajo de la barra superior, dentro del flujo de diseño y fuera de la superposición de `Scaffold`, para no cubrir el pie legal. | Pendiente de commit y PR | Cambio en código fuente; falta comprobar el guardado con sesión iniciada y los enlaces visibles. |
+| H-16 | `FakeReportService.kt` incorpora una advertencia bilingüe de demostración; se conserva la generación del PDF real mediante la API. Se agrega una prueba unitaria del texto y la codificación. | Pendiente de commit y PR | PDF demo comprobado mediante ejecución aislada del generador Kotlin; falta probar la descarga desde el APK demo y desde el APK conectado a la API. |
 
 **Evidencia antes y después**
 
-Las capturas «antes» provienen de un celular físico con la versión anterior de la aplicación. Las capturas «después» provienen de un emulador (Pixel 9 Pro, API 37) con la versión de `develop` posterior a los tres Pull Requests, en modo de demostración.
+Las capturas de los bloques previos provienen de un celular físico (versión anterior) y de un emulador (Pixel 9 Pro, API 37, versión de `develop` posterior a los tres Pull Requests en modo de demostración). Para el bloque 3, se reutilizan capturas anteriores únicamente como referencia identificada; las nuevas capturas del APK todavía están pendientes.
 
 | Pantalla (hallazgos) | Antes | Después |
 |---|---|---|
@@ -1184,4 +1188,15 @@ Las capturas «antes» provienen de un celular físico con la versión anterior 
 | Comparar (H-01) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> |
 | Resultados con la fuente del sistema al máximo (H-15) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-despues.png" width="170"> |
 | Barra de composición con la fuente al máximo (H-05) | No aplica | <img src="../assets/10-chapter-6/ux-audit-fixes/H-05-composicion-fuente-max-despues.png" width="170"> |
+| Resultados (H-04) | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-despues-formatos.png" width="170"> | Pendiente de captura del APK corregido. |
+| Comparar (H-10) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> (referencia de diseño previo; falta reproducir el salto con tres escenarios). | Pendiente de captura con tres escenarios y montos grandes. |
+| Resultados y enlaces legales (H-14) | Pendiente de reproducir el aviso superpuesto. | Pendiente de captura del aviso y enlaces visibles. |
+| Reporte PDF (H-16) | Pendiente de captura del PDF demo anterior. | Pendiente de captura del APK demo y del APK conectado a la API. |
 
+**Comprobación aislada del PDF de demostración (H-16)**
+
+Se ejecutó de forma independiente la función Kotlin `demoPdf` con un identificador sintético. El archivo PDF resultante se abrió correctamente con un lector de PDF y se verificó la extracción de ambos avisos, incluido el texto con tildes en español. La siguiente imagen es un recorte del render de ese archivo de prueba local, no una captura del APK ni evidencia de la API real.
+
+<p align="center"><img src="../assets/10-chapter-6/ux-audit-fixes/H-16-demo-prueba-local.png" width="480" alt="Render del PDF generado en prueba local aislada de Kotlin"></p>
+
+Para el bloque 3 se modificaron las pruebas de interfaz de Resultados y Comparar y se añadió una prueba unitaria del PDF. La ejecución de `ktlintCheck`, `lint` y `testDebugUnitTest` queda pendiente: el entorno de preparación no pudo descargar Gradle 9.7.1 (`UnknownHostException: services.gradle.org`). Los identificadores de commit, enlaces de PR y capturas de ejecución deben registrarse después de comprobar el APK en Android Studio. Ninguno de los cuatro hallazgos se declara cerrado sin completar esas verificaciones.
