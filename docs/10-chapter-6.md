@@ -1185,6 +1185,3 @@ Las capturas «antes» provienen de un celular físico con la versión anterior 
 | Resultados con la fuente del sistema al máximo (H-15) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-despues.png" width="170"> |
 | Barra de composición con la fuente al máximo (H-05) | No aplica | <img src="../assets/10-chapter-6/ux-audit-fixes/H-05-composicion-fuente-max-despues.png" width="170"> |
 
-- Algunos pares no muestran la misma simulación. En Registro, «antes» usa una vivienda de S/ 280,000 y «después» una de S/ 400,000. En Comparar, la segunda columna lleva bono del buen pagador en «antes» y no en «después». Lo que se compara es el texto o el formato, no la cifra.
-- Según el criterio de cierre, estos cambios deben comprobarse también con la versión conectada a la API antes de declarar los hallazgos subsanados, porque la evidencia «después» se obtuvo en modo de demostración.
-- Observación fuera de la auditoría: con la fuente al máximo, en el «Cronograma inicial» el monto de la cuota se parte en dos líneas («S/ 4,341.3» y «9»).
