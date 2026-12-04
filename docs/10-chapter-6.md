@@ -1157,3 +1157,34 @@ Un hallazgo se considerará subsanado únicamente cuando se disponga de evidenci
 Las observaciones que dependan de entornos de demostración deberán comprobarse también contra las versiones conectadas a la API antes de declarar su resolución.
 
 La presente matriz representa el estado inicial de respuesta de AuraCode y se actualizará conforme se obtengan evidencias verificables de las subsanaciones.
+
+**Avance de las modificaciones**
+
+Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los hallazgos de la siguiente tabla. Los cambios están en el repositorio `hiposim-app-mobile` y se integraron en `develop` mediante los Pull Requests #32, #33 y #34. La matriz anterior se mantiene como estado inicial de respuesta; los hallazgos que no aparecen en esta tabla conservan el estado indicado en ella.
+
+| Código | Modificación realizada | Commit | Estado |
+|---|---|---|---|
+| H-01 | «TCEA» pasa a «TEA referencial» en Resultados, Registro, Escenarios y Comparar, y se ajusta la descripción del término. | `d2f7861` (PR #32) | Rotulado corregido. No cubre la verificación de los cálculos de tasas, que sigue pendiente. |
+| H-05 | No se cambió ningún color: el turquesa y el ámbar solo se usan como relleno, nunca como color de texto. Se agrega la prueba automática `ColorContrastTest`, que exige 4.5:1 (WCAG AA) en cada par de texto y fondo del tema. | `651fd8d` (PR #34) | Parcial. Contraste verificado con prueba automática; falta la prueba con lector de pantalla. |
+| H-09 | La cuota mensual se muestra con 2 decimales en Resultados, Registro y Escenarios («S/ 2,067» pasa a «S/ 2,066.94»). La cuota inicial se muestra con 1 decimal («15%» pasa a «15.0%»). | `dce05ef` (PR #33) | Implementada. En las tarjetas de Escenarios, «Total a pagar» sigue sin decimales. |
+| H-11 | La pestaña «Historial» pasa a «Escenarios», coherente con el título «Mis escenarios». | `d2f7861` (PR #32) | Implementada |
+| H-12 | «Enviar cotización a inmobiliarias» pasa a «Compartir mi simulación con una inmobiliaria». En Registro, «Tu cotización está lista» pasa a «Tu simulación está lista». | `d2f7861` (PR #32) | Implementada |
+| H-13 | El texto «Elige 2 o 3 escenarios para compararlos» pasa a tamaño de cuerpo y color de texto principal. | `d2f7861` (PR #32) | Implementada |
+| H-15 | La pestaña «Inmobiliarias» pasa a «Agencias». Las etiquetas de la barra inferior se limitan a una línea con puntos suspensivos y ya no se parten a mitad de palabra con la fuente al máximo («Inmobili / arias» pasa a «Agenc...»). | `052ae9d` (PR #33) | Implementada para las etiquetas. Los botones largos siguen ocupando tres líneas con la fuente al máximo. |
+
+**Evidencia antes y después**
+
+Las capturas «antes» provienen de un celular físico con la versión anterior de la aplicación. Las capturas «después» provienen de un emulador (Pixel 9 Pro, API 37) con la versión de `develop` posterior a los tres Pull Requests, en modo de demostración.
+
+| Pantalla (hallazgos) | Antes | Después |
+|---|---|---|
+| Resultados (H-01, H-09, H-11, H-12) | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-despues-formatos.png" width="170"> |
+| Registro (H-01, H-12) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-H-12-registro-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-H-12-registro-despues.png" width="170"> |
+| Escenarios (H-01, H-09, H-13) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-13-escenarios-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-13-escenarios-despues.png" width="170"> |
+| Comparar (H-01) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> |
+| Resultados con la fuente del sistema al máximo (H-15) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-despues.png" width="170"> |
+| Barra de composición con la fuente al máximo (H-05) | No aplica | <img src="../assets/10-chapter-6/ux-audit-fixes/H-05-composicion-fuente-max-despues.png" width="170"> |
+
+- Algunos pares no muestran la misma simulación. En Registro, «antes» usa una vivienda de S/ 280,000 y «después» una de S/ 400,000. En Comparar, la segunda columna lleva bono del buen pagador en «antes» y no en «después». Lo que se compara es el texto o el formato, no la cifra.
+- Según el criterio de cierre, estos cambios deben comprobarse también con la versión conectada a la API antes de declarar los hallazgos subsanados, porque la evidencia «después» se obtuvo en modo de demostración.
+- Observación fuera de la auditoría: con la fuente al máximo, en el «Cronograma inicial» el monto de la cuota se parte en dos líneas («S/ 4,341.3» y «9»).
