@@ -14,7 +14,7 @@ La solución abarca una Landing Page desarrollada con HTML5, CSS3 y JavaScript; 
 |---|---|---|---|
 | Unit Testing | Método francés, conversión de tasas, cálculo de indicadores, validación de entradas y elegibilidad al BBP | US01, US02, US04, US05, US15, SP02 | Reglas matemáticas y de negocio correctas de manera aislada |
 | Integration Testing | Autenticación, servicio de simulación, persistencia, consentimiento, API y clientes web/móvil | TS02, TS06, TS07, TS08, US21–US25 | Intercambio de datos coherente y aplicación de permisos entre componentes |
-| Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP y gestión autorizada de leads | US01, US05, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
+| Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP, gestión autorizada de leads y administración de parámetros | US01, US05, US09, US10, US11, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
 | System Testing | Navegación del sitio, resultados hipotecarios, acceso móvil y recorrido comprador–asesor | US14–US20, US13, US26, US21–US25 | Recorridos funcionales y seguros, con manejo comprensible de errores |
 
 Conforme a las verificaciones documentadas en `docs/bdd-and-static-analysis.md` del repositorio backend, el **30 de noviembre de 2026** se ejecutaron las suites de la API sobre `develop`, con el SDK de .NET 9.0.321. Los resultados fueron los siguientes:
@@ -244,6 +244,59 @@ Característica: Gestión segura de interesados inmobiliarios
     Y no expone datos personales ni financieros
 ```
 
+<div style="page-break-after: always;"></div>
+
+**Administración de parámetros: US09, US10 y US11**
+
+```gherkin
+# language: es
+@US09 @US10 @US11 @parameters
+Característica: Administración de parámetros del simulador
+  Como administrador de HipoSim
+  Quiero actualizar y previsualizar la tasa de referencia y los rangos del bono
+  Para mantener vigentes los valores sin publicar un cambio por error
+
+  Escenario: Actualización de la TEA de referencia
+    Dado que el administrador ingresa una TEA válida con su documento de respaldo
+    Cuando confirma la actualización
+    Entonces el sistema guarda el nuevo valor con su fecha de vigencia
+    Y registra el cambio en el historial
+
+  @pending
+  Escenario: Uso de la TEA guardada en las nuevas simulaciones
+    Dado que el administrador actualizó la TEA de referencia
+    Cuando se solicita una nueva simulación
+    Entonces el sistema la calcula con la TEA guardada
+
+  Escenario: TEA negativa o igual a cero
+    Dado que el administrador ingresa una TEA negativa o igual a cero
+    Cuando intenta confirmar la actualización
+    Entonces el sistema rechaza el valor
+    Y mantiene la TEA vigente
+
+  Escenario: Nuevos tramos del bono
+    Dado que la normativa cambia
+    Cuando el administrador ajusta los rangos de precio y los montos del bono
+    Entonces las nuevas simulaciones evalúan la elegibilidad con los nuevos tramos
+
+  Escenario: Previsualización sin publicar el cambio
+    Dado que la TEA vigente es 8,85 %
+    Y que el administrador propone una TEA de 9 %
+    Cuando solicita una previsualización
+    Entonces el sistema muestra la cuota anterior de S/ 1908,88 y la cuota nueva de S/ 1928,22 de la simulación estándar
+    Y no publica el cambio
+
+  Escenario: Acceso restringido al administrador
+    Dado que quien llama no ha iniciado sesión o tiene el rol de comprador o de asesor
+    Cuando intenta cambiar o previsualizar un parámetro
+    Entonces el sistema deniega el acceso
+    Y no guarda ningún cambio
+```
+
+La simulación estándar de la previsualización corresponde a una vivienda de **S/ 280 000**, con cuota inicial de **S/ 42 000**, plazo de **240 meses** y Bono del Buen Pagador. Las cuotas del ejemplo no incluyen seguros.
+
+El uso de la TEA guardada en las nuevas simulaciones forma parte del criterio de aceptación de US09 y **todavía no está implementado**: `POST /api/simulations` calcula con la TEA que envía el cliente, por eso ese escenario se marca como `@pending`. Los demás escenarios de este bloque tienen pruebas automatizadas (xUnit) en la API. El archivo `tests/acceptance/features/parameters.feature` y el documento `docs/bdd-and-static-analysis.md` del repositorio de la API detallan las pruebas que corresponden a cada escenario.
+
 Los escenarios BDD de HipoSim se encuentran especificados en archivos `.feature` mediante Gherkin. En el backend se documentaron escenarios para simulación hipotecaria, periodo de gracia, generación de reportes PDF y administración de parámetros financieros.
 
 El archivo `parameters.feature`, actualizado el 30 de noviembre de 2026, incorpora **13 escenarios de aceptación** relacionados con US09, US10 y US11: doce etiquetados como `@implemented` y uno como `@pending`. Los comportamientos implementados cuentan con trazabilidad hacia pruebas xUnit, incluidas las clases `ParametersEndpointTests`, `ParameterUpdatesTests` y `ParameterPreviewTests`.
@@ -320,6 +373,8 @@ La medición más reciente identificó **258 advertencias de analizadores**, pri
 | Otras reglas CA | 6 | Observaciones de estilo o rendimiento sin fallos funcionales acreditados. |
 | Espacios en blanco | 646 | Corrección recomendada mediante `dotnet format whitespace`. |
 | Sugerencias de formato y estilo | 45 | Recomendaciones de calidad, sin impacto funcional demostrado. |
+
+Entre ambas mediciones se sumaron 79 advertencias en modo Recommended; 75 de ellas son CA1707 de pruebas nuevas. En formato se sumaron 25 hallazgos de espacios en blanco y 15 sugerencias de estilo. Los 25 de espacios en blanco y 7 de las sugerencias están en el código y las pruebas de los parámetros de administración.
 
 Las pruebas de seguridad funcional verifican el rechazo de solicitudes sin autenticación (HTTP 401) o sin autorización suficiente (HTTP 403). Asimismo, se documentaron controles de limitación de solicitudes y restricciones para evitar el registro de datos personales en los eventos de uso. Estas comprobaciones complementan la revisión de dependencias, aunque no sustituyen un análisis especializado de seguridad del código.
 
