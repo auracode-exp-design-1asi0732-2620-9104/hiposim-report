@@ -662,7 +662,11 @@ La instrumentación prevista incluye `page_viewed`, `simulation_started`, `simul
 
 #### **8.3.3.3. Implemented To-Be Frontend-Web Application Evidence**
 
-El portal de asesores permite gestionar leads y consultar información financiera de los compradores, según las validaciones descritas en el Capítulo VI. La consulta protegida de historial en la API es una dependencia técnica del portal administrativo, no evidencia suficiente de que existan pantallas web de edición de tasas, previsualización e historial conectadas y verificadas. La evaluación E05 se refiere al recorrido de asesores y sus resultados se delimitan en 8.4.1.
+El portal web de HipoSim incorpora, además de la gestión de leads para asesores inmobiliarios, un módulo de administración de parámetros financieros. Las funcionalidades US09–US12 permiten visualizar y actualizar la TEA referencial y los rangos del Bono del Buen Pagador, previsualizar el impacto de las modificaciones y consultar su historial con información del administrador y documento de sustento.
+
+La implementación se encuentra integrada en el repositorio `hiposim-webApp`, mediante los Pull Requests #3 y #4. El informe registra una comprobación funcional realizada el 3 de diciembre de 2026 contra una API local: autenticación del administrador, modificación de la TEA de 8.85 % a 9.00 %, comparación previa de las cuotas y consulta del cambio en el historial. Esta evidencia corresponde al entorno local y se distingue de la publicación y verificación del portal actualizado en Vercel.
+
+La evaluación E05 se refiere al recorrido de asesores inmobiliarios y sus resultados se analizan en la sección 8.4.1. La implementación de las pantallas administrativas no constituye, por sí sola, un resultado de validación experimental con usuarios.
 
 #### **8.3.3.4. Implemented To-Be Native-Mobile Application Evidence**
 
@@ -676,23 +680,35 @@ La aplicación móvil incorporó un repositorio compartido que consulta `GET /ap
 
 Las verificaciones anteriores respaldan la integración técnica de esa versión, no la instalación por todos los entrevistados ni el cumplimiento experimental de una hipótesis. Tampoco demuestran que el PDF exportado contenga un informe financiero completo; ese contenido requiere revisión específica.
 
+
 #### **8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence**
 
-El backend cuenta con soporte de rol administrador, autorización y consulta de historial de parámetros. El desarrollo de parámetros incluye persistencia de TEA y rangos, valores iniciales y una ruta GET pública. Es necesario distinguir el código de la rama de parámetros del recorrido plenamente integrado y desplegado.
+El backend de HipoSim incorpora funcionalidades de administración de parámetros financieros desarrolladas con ASP.NET Core, Entity Framework Core y PostgreSQL. Durante el Sprint 4 se integraron el rol Administrador, las restricciones de acceso, la persistencia y actualización de la TEA referencial y los rangos del Bono del Buen Pagador, la previsualización del impacto financiero y el historial de modificaciones con documento de sustento.
+
+La API dispone de `GET /api/parameters` para consultar los valores vigentes; `PUT /api/admin/parameters/annualEffectiveRate` y `PUT /api/admin/parameters/goodPayerBonusRanges` para actualizar los parámetros; `POST /api/admin/parameters/preview` para calcular una vista previa sin guardar cambios; y `GET /api/admin/parameters/history` para consultar las modificaciones registradas. Estas funcionalidades cuentan con pruebas automatizadas de autorización, validación de entradas, persistencia y previsualización.
 
 | Evidencia | Alcance |
 |---|---|
-| [Backend PR #27](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/27) | Integración de administración e historial |
-| [Backend PR #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/30) | Persistencia y consulta de parámetros |
-| [Backend PR #23](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/23) | Instrumentación y herramientas EXP2 |
+| [Backend PR #24](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/24) | Rol Administrador y autorización de rutas |
+| [Backend PR #27](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/27) | Historial de parámetros y registro de modificaciones con documento de sustento (US12) |
+| [Backend PR #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/30) | Persistencia y consulta pública de TEA y rangos del Bono del Buen Pagador |
+| [Backend PR #33](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/33) | Actualización de tasas y rangos y previsualización del impacto financiero (US09–US11) |
+| [Backend PR #34](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/34) | Integración de los avances de administración financiera desde `develop` hacia `main` |
+| [Backend PR #35](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/35) | Documentación de escenarios BDD, trazabilidad con pruebas automatizadas y actualización del análisis estático |
+| [Backend PR #23](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/23) | Instrumentación de eventos y herramientas EXP2 |
 
-La configuración de despliegue y la presencia de pruebas automatizadas son evidencias distintas de una verificación ejecutada contra el entorno de producción. Los cálculos provenientes de datos sintéticos o de demostración no se emplean en las tasas experimentales del análisis 8.4.1.
+La documentación técnica del backend registra 13 escenarios de aceptación para US09–US11, de los cuales 12 están marcados como implementados y uno permanece pendiente. Estos escenarios están expresados en Gherkin y vinculados documentalmente con pruebas xUnit; no se ejecutan automáticamente como archivos `.feature`.
+
+En cuanto al alcance funcional, los cambios de rangos del Bono del Buen Pagador se aplican a nuevas simulaciones mediante la consulta de los valores almacenados. Sin embargo, `POST /api/simulations` continúa requiriendo que el cliente envíe `annualEffectiveRate`. Por tanto, actualizar la TEA desde el panel administrativo no obliga automáticamente a todos los clientes a utilizar dicha tasa. Esta limitación se conserva como un comportamiento pendiente de US09.
+
+Finalmente, la integración del código, las pruebas automatizadas y la publicación del servicio constituyen niveles de evidencia diferentes. El Capítulo VIII registra una comprobación funcional realizada el 3 de diciembre de 2026 contra una API local, pero ello no sustituye una validación equivalente de extremo a extremo en el entorno publicado. Los datos sintéticos o de demostración tampoco se consideran resultados experimentales observados en la sección 8.4.1.
+
 
 #### **8.3.3.6. Team Collaboration Insights**
 
-La división de trabajo entre Diego, Franco y Joaquín permitió abordar dependencias técnicas y documentales en paralelo. Los PR de backend y móvil trazan el trabajo de desarrollo; los registros de entrevistas y el Question Backlog trazan las decisiones de diseño experimental. La coordinación pendiente se centra en comprobar la interacción Android–API, la finalización del flujo administrativo y los datos reales de instrumentación.
+Durante el Sprint 4, AuraCode distribuyó las responsabilidades entre backend, frontend, Android y documentación experimental. Diego y Franco desarrollaron funcionalidades administrativas, parámetros financieros y mejoras móviles, mientras que Joaquín contribuyó al diseño experimental, las entrevistas, el análisis de resultados y la documentación de evidencias.
 
-El aprendizaje colaborativo central fue **diferenciar la implementación de una funcionalidad de su validación con usuarios**: la primera se documenta con commits, revisiones y pruebas técnicas; la segunda exige tareas, observaciones, datos y criterios de éxito verificables. Esa distinción se aplica a la interpretación de los resultados en 8.4.
+El equipo utilizó GitFlow, Pull Requests y pruebas automatizadas para asegurar la trazabilidad de los avances. Como aprendizaje principal, se identificó que una funcionalidad implementada no implica necesariamente una hipótesis validada. Queda pendiente completar las evidencias visuales y verificar las correcciones finales de UX.
 
 ### **Matriz de Evaluación Ética y de Impacto**
 
