@@ -31,7 +31,7 @@ A partir de las evaluaciones heurísticas, entrevistas previas y validación To-
 - La información financiera de los compradores resulta útil para orientar el seguimiento comercial.
 - Existe interés en retomar el seguimiento de solicitudes previamente descartadas.
 - Los asesores inmobiliarios mostraron interés en el acceso desde dispositivos móviles.
-- La demostración del aplicativo móvil para compradores recibió una valoración favorable por parte de los asesores entrevistados.
+- La demostración de la aplicación móvil para compradores recibió una valoración favorable por parte de los asesores entrevistados.
 
 Asimismo, se han incorporado mecanismos de registro de eventos anónimos para complementar las evaluaciones cualitativas mediante información sobre el comportamiento de los usuarios.
 
@@ -614,10 +614,10 @@ La iteración To-Be priorizó el control de parámetros financieros y su trazabi
 
 | Historia | Necesidad del usuario | Evidencia técnica documentada | Alcance verificable |
 |---|---|---|---|
-| US09 — Actualizar tasas referenciales | Mantener la TEA de referencia vigente y controlada. | Persistencia y consulta mediante `GET /api/parameters` en el desarrollo de parámetros; lectura móvil incorporada. | La consulta y el consumo son avances parciales; la edición administrativa, sus validaciones y la publicación efectiva requieren verificación del flujo completo. |
-| US10 — Configurar rangos Mivivienda | Gestionar rangos y condiciones del Bono del Buen Pagador. | Persistencia y consulta de rangos en el desarrollo de parámetros, con lectura desde Android. | El consumo de rangos no demuestra que un administrador pueda modificarlos ni que los valores referenciales estén jurídicamente actualizados. |
-| US11 — Previsualizar cambios | Comprobar el efecto de una modificación antes de publicarla. | Requerimiento documentado en el Capítulo III. | No se dispone aquí de evidencia de aceptación end-to-end de la previsualización. |
-| US12 — Historial de cambios | Registrar quién cambió un parámetro, su valor anterior, su valor nuevo y su respaldo. | Servicio y consulta de historial integrados en backend, con autorización por rol. | La API no equivale por sí sola a la interfaz administrativa ni a un cambio de parámetro completado y auditado de principio a fin. |
+| US09: Actualizar tasas referenciales | Mantener la TEA de referencia vigente y controlada. | API: `GET /api/parameters` y `PUT /api/admin/parameters/annualEffectiveRate`, con validación de la tasa y documento de sustento obligatorio. Portal web: pantalla «Parámetros financieros» del Administrador de la plataforma. Android lee la tasa vigente. | Recorrido completo comprobado el 3 de diciembre de 2026 contra la API local: inicio de sesión del administrador, cambio de la TEA de 8.85% a 9.00% y registro en el historial. Falta la publicación del portal actualizado en Vercel. |
+| US10: Configurar rangos Mivivienda | Gestionar rangos y condiciones del Bono del Buen Pagador. | API: `PUT /api/admin/parameters/goodPayerBonusRanges`, que reemplaza la tabla completa (precio mínimo, precio máximo y monto) y rechaza rangos superpuestos. Portal web: tabla editable de rangos. Android lee los rangos vigentes. | Implementado e integrado. Los montos y rangos son referenciales: su actualización jurídica depende de la normativa vigente del Fondo Mivivienda. |
+| US11: Previsualizar cambios | Comprobar el efecto de una modificación antes de publicarla. | API: `POST /api/admin/parameters/preview`, que calcula una simulación estándar con los valores vigentes y con los propuestos sin guardar nada. Portal web: botón «Previsualizar impacto» con la tabla de valores vigentes, propuestos y diferencia. | Comprobado el 3 de diciembre de 2026: subir la TEA de 8.85% a 9.00% muestra una cuota de S/ 1,908.88 frente a S/ 1,928.22 (diferencia de S/ 19.34) sin modificar los parámetros. |
+| US12: Historial de cambios | Registrar quién cambió un parámetro, su valor anterior, su valor nuevo y su respaldo. | API: `GET /api/admin/parameters/history`, con autorización por rol. Portal web: pantalla de solo lectura «Historial de parámetros», filtrable por parámetro. | Comprobado el 3 de diciembre de 2026: el cambio de tasa apareció en el historial con fecha, valor anterior, valor nuevo, autor y documento de sustento. |
 
 Las funcionalidades de simulación, comparación y seguimiento de leads que ya existían se utilizan como línea base para la experimentación; no se contabilizan nuevamente como historias To-Be recién completadas.
 
@@ -628,11 +628,11 @@ El Product Backlog To-Be se presenta por incrementos contrastables. No se atribu
 | Orden | Incremento | Relación | Estado documentado al corte | Referencia |
 |---|---|---|---|---|
 | 1 | Rol administrador, semilla y autorización de rutas | Soporte US09–US12 | Integrado en backend | [Backend PR #24](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/24) |
-| 2 | Historial y registro de modificaciones con documento de respaldo | US12 | Backend integrado; falta verificar interfaz y recorrido completo | [Backend PR #27](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/27) |
-| 3 | Persistencia y consulta pública de tasas y rangos | US09 y US10 | Desarrollo registrado en rama de parámetros; integración final no acreditada en este corte | [Backend PR #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/30) |
+| 2 | Historial y registro de modificaciones con documento de respaldo | US12 | Backend integrado y desplegado en Render | [Backend PR #27](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/27) |
+| 3 | Persistencia, consulta pública y actualización de tasas y rangos, y previsualización | US09, US10 y US11 | Backend integrado en `main` y desplegado en Render | [Backend PR #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/30), [PR #33](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/33) y [PR #34](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/34) |
 | 4 | Consumo Android de parámetros y valores de referencia ante fallo de consulta | Soporte de US09 y US10 | Integrado en `develop` móvil con CI y distribución registrada | [Móvil PR #30](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/pull/30) |
 | 5 | Instrumentación de eventos y herramientas EXP2 | ERQ-10–ERQ-12 | Evidencia técnica y pruebas locales; resultados reales no acreditados | [Backend PR #23](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/23) |
-| 6 | Edición y previsualización administrativa de parámetros; interfaz de historial | US09–US12 | No se presenta como completada sin evidencia de aceptación integral | Referencia: historias del Capítulo III |
+| 6 | Portal del Administrador de la plataforma: inicio de sesión por rol, edición y previsualización de parámetros, e historial de cambios | US09 a US12 | Integrado en `master` del portal web y comprobado de principio a fin contra la API local; falta la publicación en Vercel | [Web PR #3](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-webApp/pull/3) y commit [`16c2124`](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-webApp/commit/16c2124) (historial) |
 
 La condición “integrado” se aplica solo al componente y al repositorio respaldados por la referencia correspondiente. Las prioridades de las historias no sustituyen la priorización de preguntas de 8.1.4 y 8.4.2.
 
@@ -766,7 +766,7 @@ En las tareas de comparación se prepararán escenarios que permitan comprobar s
 
 Para E04 no se solicitará directamente descargar un PDF durante la fase de observación espontánea. La frecuencia de exportación se analizará mediante los eventos definidos en 8.2, mientras que la entrevista permitirá conocer los motivos de uso o desuso.
 
-**Cuestionario de comprensión financiera — E02**
+**Cuestionario de comprensión financiera: E02**
 
 Después de consultar los resultados y el cronograma de un caso común, cada comprador responderá las siguientes preguntas sin recibir explicaciones adicionales:
 
@@ -864,7 +864,7 @@ Esta sección documenta **cuatro entrevistas presenciales a compradores de prime
 
 Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, interpretación de resultados y comparación hipotecaria. Al haberse utilizado escenarios de exploración diferentes, los comentarios no constituyen puntuaciones de una prueba controlada común. La distinción entre hallazgos cualitativos y criterios experimentales se desarrolla en 8.4.1.
 
-##### Registro COM-01 — César Honorio
+##### Registro COM-01: César Honorio
 
 **Perfil y contexto.** César tiene 23 años, reside en San Juan de Lurigancho y manifestó interés en comprar un departamento en los próximos años. No había utilizado previamente un simulador hipotecario. Consideró prioritarios la cuota mensual, el costo total, la cuota inicial y los beneficios estatales.
 
@@ -874,7 +874,7 @@ Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, 
 
 
 
-##### Registro COM-02 — Gustavo Honorio
+##### Registro COM-02: Gustavo Honorio
 
 **Perfil y contexto.** Gustavo Honorio tiene 24 años y evalúa adquirir su primera vivienda. Declaró no tener experiencia anterior con simuladores de préstamos ni conocimientos previos sobre hipotecas. Consideró importantes la cuota mensual y los costos asociados al financiamiento.
 
@@ -885,7 +885,7 @@ Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, 
 
 
 
-##### Registro COM-03 — Alec Azcarruz
+##### Registro COM-03: Alec Azcarruz
 
 **Perfil y contexto.** Alec Azcarruz tiene 25 años, reside en San Juan de Miraflores y manifestó interés en tener una vivienda propia. Señaló experiencia previa en simuladores y consideró importantes la tasa y el plazo para estimar el costo del crédito.
 
@@ -896,7 +896,7 @@ Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, 
 
 
 
-##### Registro COM-04 — Dannfer Marrufo
+##### Registro COM-04: Dannfer Marrufo
 
 **Perfil y contexto.** Dannfer Marrufo tiene 21 años, está interesado en independizarse y señaló conocimientos sobre préstamos por experiencias familiares y cálculos propios. Consideró relevantes cuota mensual, interés, plazo y costo total.
 
@@ -967,12 +967,12 @@ El análisis de entrevistas no proporciona una secuencia verificable de `simulat
 
 | Experimento | Evidencia efectivamente observada | Conclusión que permite la evidencia | Alcance respecto del criterio original |
 |---|---|---|---|
-| **E01 — Simulación** | 4/4 valoraciones favorables de uso o claridad | Experiencia percibida favorable entre los entrevistados | No equivale a 4/5 finalizaciones sin asistencia |
-| **E02 — Comprensión** | 2/4 registros con dudas financieras explícitas | Existe una necesidad concreta de explicaciones accesibles | No equivale a una calificación de seis preguntas por persona |
-| **E03 — Comparación** | 4/4 fichas con comparación; 2/4 con empates expresos | La comparación es utilizada y el resaltado de mínimos requiere claridad | No equivale a 4/5 respuestas correctas bajo un caso común |
-| **E04 — PDF** | Sin secuencia instrumentada de exportación espontánea en las fichas | Las entrevistas no permiten estimar frecuencia de exportación | Indicador exploratorio no cuantificado |
-| **E05 — Leads** | Valoraciones cualitativas de dos profesionales | Utilidad percibida de la gestión y oportunidades de mejora | Sin registro uniforme de tareas en ≤3 minutos |
-| **E06 — Guardado y retorno** | Sin seguimiento longitudinal de usuarios en las fichas | Las entrevistas no permiten evaluar retención | Umbrales de 25 % y 20 % no contrastados |
+| **E01: Simulación** | 4/4 valoraciones favorables de uso o claridad | Experiencia percibida favorable entre los entrevistados | No equivale a 4/5 finalizaciones sin asistencia |
+| **E02: Comprensión** | 2/4 registros con dudas financieras explícitas | Existe una necesidad concreta de explicaciones accesibles | No equivale a una calificación de seis preguntas por persona |
+| **E03: Comparación** | 4/4 fichas con comparación; 2/4 con empates expresos | La comparación es utilizada y el resaltado de mínimos requiere claridad | No equivale a 4/5 respuestas correctas bajo un caso común |
+| **E04: PDF** | Sin secuencia instrumentada de exportación espontánea en las fichas | Las entrevistas no permiten estimar frecuencia de exportación | Indicador exploratorio no cuantificado |
+| **E05: Leads** | Valoraciones cualitativas de dos profesionales | Utilidad percibida de la gestión y oportunidades de mejora | Sin registro uniforme de tareas en ≤3 minutos |
+| **E06: Guardado y retorno** | Sin seguimiento longitudinal de usuarios en las fichas | Las entrevistas no permiten evaluar retención | Umbrales de 25 % y 20 % no contrastados |
 
 La interpretación distingue las **frecuencias descriptivas de hallazgos** de los **criterios de aceptación experimentales**. No se acepta ni rechaza una hipótesis cuantitativa únicamente por una opinión favorable o por una mención narrativa.
 

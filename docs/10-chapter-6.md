@@ -132,7 +132,7 @@ Adoptamos BDD como mecanismo de comunicación entre requisitos, implementación 
 
 Los escenarios siguientes expresan las reglas principales de HipoSim con la estructura **Dado–Cuando–Entonces**. El texto es compatible con el dialecto español de Gherkin y mantiene los identificadores funcionales utilizados en el informe.
 
-**Simulación hipotecaria sin registro — US01, US15 y TS06**
+**Simulación hipotecaria sin registro: US01, US15 y TS06**
 
 ```gherkin
 # language: es
@@ -161,7 +161,7 @@ Característica: Simulación hipotecaria básica
 ```
 <div style="page-break-after: always;"></div>
 
-**Bono del Buen Pagador — US05 y US15**
+**Bono del Buen Pagador: US05 y US15**
 
 ```gherkin
 # language: es
@@ -185,7 +185,7 @@ Característica: Evaluación del Bono del Buen Pagador
     Y conserva el monto financiado sin subsidio
 ```
 
-**Consentimiento para compartir la simulación — US21 y TS08**
+**Consentimiento para compartir la simulación: US21 y TS08**
 
 ```gherkin
 # language: es
@@ -213,7 +213,7 @@ Característica: Intercambio autorizado de simulaciones
 ```
 <div style="page-break-after: always;"></div>
 
-**Acceso y seguimiento de leads — US22, US23, US24, US25 y TS08**
+**Acceso y seguimiento de leads: US22, US23, US24, US25 y TS08**
 
 ```gherkin
 # language: es
@@ -436,7 +436,7 @@ En esta sección se documentan las entrevistas de validación realizadas con los
 
 Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 2026, utilizando la aplicación móvil de HipoSim en un entorno local. Para facilitar la interacción y respetar la comodidad de los participantes, no se efectuaron grabaciones audiovisuales. Los resultados experimentales se desarrollan en el Capítulo VIII.
 
-##### Entrevista #1 — César Honorio
+##### Entrevista #1: César Honorio
 
 | Campo | Descripción |
 |---|---|
@@ -447,7 +447,7 @@ Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 
 | Duración | 7:10 min |
 | Resumen | Evaluó una simulación de S/ 280 000 y destacó la sencillez del formulario y la comparación de cuotas. Presentó dudas sobre la TCEA y los requisitos del Bono del Buen Pagador. Se identificó la necesidad de incorporar explicaciones financieras más claras. |
 
-##### Entrevista #2 — Gustavo Honorio
+##### Entrevista #2: Gustavo Honorio
 
 | Campo | Descripción |
 |---|---|
@@ -458,7 +458,7 @@ Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 
 | Duración | 5:39 min |
 | Resumen | Consideró la aplicación sencilla y cómoda. Comparó alternativas hipotecarias, identificó una cuota mensual de S/ 943,15 y reconoció empates entre valores mínimos. Valoró la claridad de los resultados y el resaltado mediante colores. |
 
-##### Entrevista #3 — Alec Azcarruz
+##### Entrevista #3: Alec Azcarruz
 
 | Campo | Descripción |
 |---|---|
@@ -469,7 +469,7 @@ Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 
 | Duración | 6:41 min |
 | Resumen | Realizó tres simulaciones y consideró claro el proceso de interacción. Comparó las cuotas de distintas viviendas, pero presentó dificultades para comprender la amortización, los intereses y la TCEA. Sugirió incluir explicaciones financieras y características de los inmuebles. |
 
-##### Entrevista #4 — Dannfer Marrufo
+##### Entrevista #4: Dannfer Marrufo
 
 | Campo | Descripción |
 |---|---|
@@ -662,17 +662,17 @@ La siguiente tabla presenta los problemas identificados durante la revisión de 
 
 | #Orden | Problema | Severidad (1–4) | Heurística evaluada | Estado |
 |---|---|---|---|---|
-| #1 | Redondeo de los importes monetarios en la comparación de escenarios. | 3 — Mayor | Consistencia y estándares | Corregido |
-| #2 | Resaltado de un único escenario cuando existen valores mínimos empatados. | 3 — Mayor | Consistencia y estándares | Corregido |
-| #3 | Distribución de importes extensos en varias líneas al comparar tres escenarios. | 2 — Menor | Diseño estético y minimalista | Pendiente |
-| #4 | Diferencia de precisión monetaria entre la lista de escenarios y la pantalla de comparación. | 2 — Menor | Consistencia y estándares | Pendiente |
+| #1 | Redondeo de los importes monetarios en la comparación de escenarios. | 3 (Mayor) | Consistencia y estándares | Corregido |
+| #2 | Resaltado de un único escenario cuando existen valores mínimos empatados. | 3 (Mayor) | Consistencia y estándares | Corregido |
+| #3 | Distribución de importes extensos en varias líneas al comparar tres escenarios. | 2 (Menor) | Diseño estético y minimalista | Pendiente |
+| #4 | Diferencia de precisión monetaria entre la lista de escenarios y la pantalla de comparación. | 2 (Menor) | Consistencia y estándares | Pendiente |
 
 **Justificación de las severidades**
 
-- **Problema #1 — Severidad 3:** el redondeo podía ocultar diferencias pequeñas entre escenarios, afectando la interpretación de importes financieros.
-- **Problema #2 — Severidad 3:** el resaltado de una sola alternativa podía inducir al comprador a identificar incorrectamente el escenario con menor valor.
-- **Problema #3 — Severidad 2:** la distribución de importes en varias líneas dificulta la lectura, pero no se ha acreditado que impida completar la comparación.
-- **Problema #4 — Severidad 2:** la diferencia de formato entre pantallas afecta la consistencia y puede generar dudas; su impacto efectivo deberá contrastarse durante las pruebas con usuarios.
+- **Problema #1, severidad 3:** el redondeo podía ocultar diferencias pequeñas entre escenarios, afectando la interpretación de importes financieros.
+- **Problema #2, severidad 3:** el resaltado de una sola alternativa podía inducir al comprador a identificar incorrectamente el escenario con menor valor.
+- **Problema #3, severidad 2:** la distribución de importes en varias líneas dificulta la lectura, pero no se ha acreditado que impida completar la comparación.
+- **Problema #4, severidad 2:** la diferencia de formato entre pantallas afecta la consistencia y puede generar dudas; su impacto efectivo deberá contrastarse durante las pruebas con usuarios.
 
 Los niveles reflejan la valoración inicial del equipo y no constituyen resultados cuantitativos de las entrevistas.
 
@@ -1123,26 +1123,26 @@ El informe recibido contiene evidencias de pantallas Android y verificaciones fu
 
 #### **6.4.2.4. Resumen de modificaciones para subsanar hallazgos**
 
-A partir de los hallazgos recibidos, AuraCode establece una matriz inicial de seguimiento. Se distingue entre problemas identificados, mejoras recomendadas y cambios que requieren comprobación técnica. La inclusión de una acción en esta matriz no implica que haya sido implementada.
+A partir de los hallazgos recibidos, AuraCode estableció una matriz de seguimiento. La siguiente tabla resume el estado de cada hallazgo al 5 de diciembre de 2026. El detalle de cada modificación, con su commit, se presenta más abajo en «Avance de las modificaciones».
 
-| Código | Acción de subsanación o verificación | Estado |
-|---|---|---|
-| H-01 | Verificar los cálculos de tasas y corregir el rotulado de TEA/TCEA cuando corresponda. | Prioridad crítica |
-| H-02 | Unificar las descripciones de los componentes incluidos en la cuota. | Pendiente |
-| H-03 | Comprobar el envío efectivo del formulario y documentar el resultado. | Requiere verificación |
-| H-04 | Incorporar explicaciones financieras más claras y mejorar la jerarquía visual. | Pendiente |
-| H-05 | Registrar pruebas de contraste, accesibilidad y lectores de pantalla. | Evidencia parcial |
-| H-06 | Precisar el modo de datos usado durante las entrevistas con asesores. | Pendiente documental |
-| H-07 | Documentar solicitud y recuperación de acceso al portal. | Pendiente |
-| H-08 | Identificar las funcionalidades conceptuales y diferenciarlas del alcance real. | Pendiente |
-| H-09 | Comprobar y unificar la precisión monetaria entre pantallas. | Requiere verificación |
-| H-10 | Mejorar la distribución de importes extensos en la comparación. | Pendiente |
-| H-11 | Unificar los nombres de las opciones de navegación. | Pendiente |
-| H-12 | Evaluar reemplazar «cotización» por «simulación» en el flujo de envío. | Pendiente |
-| H-13 | Mejorar contraste y legibilidad de las instrucciones de comparación. | Pendiente |
-| H-14 | Evitar que los avisos temporales oculten los enlaces legales. | Pendiente |
-| H-15 | Ajustar botones y etiquetas para fuentes ampliadas. | Pendiente |
-| H-16 | Diferenciar el PDF de demostración del informe generado por la API y verificar su contenido. | Requiere verificación |
+| Código | Acción de subsanación o verificación | Producto | Estado al 5 de diciembre de 2026 |
+|---|---|---|---|
+| H-01 | Rotular la tasa como TEA referencial y retirar las promesas de costos que el cálculo no incluye. | Landing y app | Corregido en el Landing (`4de5170`) y en la app (`d2f7861`). La verificación de los cálculos de tasas sigue pendiente. |
+| H-02 | Unificar las descripciones de los componentes incluidos en la cuota. | Landing y app | Corregido (`4de5170`): el Landing describe la cuota como «capital e interés, sin seguros», igual que la app. |
+| H-03 | Comprobar el envío efectivo del formulario y documentar el resultado. | Landing | Implementado: el formulario envía el mensaje a `POST /api/contact-messages`. Falta adjuntar la captura del envío y de su registro. |
+| H-04 | Incorporar explicaciones financieras más claras y mejorar la jerarquía visual. | App | Implementado en el bloque 3, pendiente de integración en `develop` y de captura del APK. |
+| H-05 | Registrar pruebas de contraste, accesibilidad y lectores de pantalla. | Todos | Parcial: contraste verificado en la app con prueba automática (`651fd8d`). Faltan Lighthouse en el Landing y el portal, y la prueba con lector de pantalla. |
+| H-06 | Precisar el modo de datos usado durante las entrevistas con asesores. | Portal | Pendiente documental |
+| H-07 | Documentar solicitud y recuperación de acceso al portal. | Portal | Corregido (`288f8bb`): el inicio de sesión enlaza a «Solicita tu acceso» y explica la recuperación de la contraseña. |
+| H-08 | Identificar las funcionalidades conceptuales y diferenciarlas del alcance real. | Portal (diseño) | Pendiente |
+| H-09 | Comprobar y unificar la precisión monetaria entre pantallas. | App | Implementado (`dce05ef`). El total a pagar de las tarjetas de Escenarios sigue sin decimales. |
+| H-10 | Mejorar la distribución de importes extensos en la comparación. | App | Implementado en el bloque 3, pendiente de integración y de captura con tres escenarios. |
+| H-11 | Unificar los nombres de las opciones de navegación. | App | Implementado (`d2f7861`) |
+| H-12 | Reemplazar «cotización» por «simulación» en el flujo de envío. | App | Implementado (`d2f7861`) |
+| H-13 | Mejorar contraste y legibilidad de las instrucciones de comparación. | App | Implementado (`d2f7861`) |
+| H-14 | Evitar que los avisos temporales oculten los enlaces legales. | App | Implementado en el bloque 3, pendiente de integración y de captura. |
+| H-15 | Ajustar botones y etiquetas para fuentes ampliadas. | App | Parcial (`052ae9d`): corregidas las etiquetas de la barra inferior. Los botones largos siguen ocupando tres líneas con la fuente al máximo. |
+| H-16 | Diferenciar el PDF de demostración del informe generado por la API y verificar su contenido. | App | Implementado en el bloque 3, pendiente de integración y de captura del PDF desde el APK conectado a la API. |
 
 **Relación con las correcciones existentes**
 
@@ -1156,11 +1156,13 @@ Un hallazgo se considerará subsanado únicamente cuando se disponga de evidenci
 
 Las observaciones que dependan de entornos de demostración deberán comprobarse también contra las versiones conectadas a la API antes de declarar su resolución.
 
-La presente matriz representa el estado inicial de respuesta de AuraCode y se actualizará conforme se obtengan evidencias verificables de las subsanaciones.
+La matriz se actualiza conforme se obtienen evidencias verificables de las subsanaciones.
 
 **Avance de las modificaciones**
 
-Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los hallazgos de la siguiente tabla. Los cambios están en el repositorio `hiposim-app-mobile` y se integraron en `develop` mediante los Pull Requests #32, #33 y #34. La matriz anterior se mantiene como estado inicial de respuesta; los hallazgos que no aparecen en esta tabla conservan el estado indicado en ella.
+Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los hallazgos H-01, H-05, H-09, H-11, H-12, H-13 y H-15. Estos cambios se integraron en `develop` de `hiposim-app-mobile` mediante los Pull Requests #32, #33 y #34. El 4 de diciembre se incorporaron al código fuente las modificaciones del bloque 3 indicadas abajo, en la rama `fix/ux-audit-block3-screens`; su integración en `develop` y su validación en Android siguen pendientes.
+
+**Correcciones en la aplicación móvil**
 
 | Código | Modificación realizada | Commit | Estado |
 |---|---|---|---|
@@ -1171,10 +1173,22 @@ Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los halla
 | H-12 | «Enviar cotización a inmobiliarias» pasa a «Compartir mi simulación con una inmobiliaria». En Registro, «Tu cotización está lista» pasa a «Tu simulación está lista». | `d2f7861` (PR #32) | Implementada |
 | H-13 | El texto «Elige 2 o 3 escenarios para compararlos» pasa a tamaño de cuerpo y color de texto principal. | `d2f7861` (PR #32) | Implementada |
 | H-15 | La pestaña «Inmobiliarias» pasa a «Agencias». Las etiquetas de la barra inferior se limitan a una línea con puntos suspensivos y ya no se parten a mitad de palabra con la fuente al máximo («Inmobili / arias» pasa a «Agenc...»). | `052ae9d` (PR #33) | Implementada para las etiquetas. Los botones largos siguen ocupando tres líneas con la fuente al máximo. |
+| H-04 | Se priorizan la cuota mensual y el total a pagar en `ResultsScreen.kt`. VAN y TIR se agrupan en «Indicadores avanzados»; la explicación del VAN utiliza `bodyMedium` y color de texto principal. Se mantienen las cifras y los cálculos existentes. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta verificar la pantalla en el APK. |
+| H-10 | `CompareScenariosScreen.kt` establece un ancho mínimo de columna ajustado a la escala de fuente y permite el desplazamiento horizontal de toda la tabla. Las diferencias monetarias se muestran en una línea y se añade una instrucción de desplazamiento en ambos idiomas. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta validar tres escenarios de S/ 800,000. |
+| H-14 | `ResultsScreen.kt` ubica el `SnackbarHost` debajo de la barra superior, dentro del flujo de diseño y fuera de la superposición de `Scaffold`, para no cubrir el pie legal. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta comprobar el guardado con sesión iniciada y los enlaces visibles. |
+| H-16 | `FakeReportService.kt` incorpora una advertencia bilingüe de demostración; se conserva la generación del PDF real mediante la API. Se agrega una prueba unitaria del texto y la codificación. | `15f1afc` y `803f655` (PR pendiente) | PDF demo comprobado mediante ejecución aislada del generador Kotlin; falta probar la descarga desde el APK demo y desde el APK conectado a la API. |
+
+**Correcciones en el Landing Page y en el portal web**
+
+| Código | Modificación realizada | Commit | Estado |
+|---|---|---|---|
+| H-01 | El simulador del Landing rotula la tasa como «TEA referencial» (antes «TCEA estimada») y la nota al pie aclara que no incluye seguros ni comisiones. Se retiran del título, la descripción, la sección de funcionamiento, las preguntas frecuentes y el aviso legal las referencias a «TCEA real», seguros y gastos notariales calculados, y tasas promedio de la SBS. Textos en español e inglés. | [`4de5170`](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-LandingPage/commit/4de5170) ([PR #3](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-LandingPage/pull/3)) | Implementada y publicada en GitHub Pages |
+| H-02 | La cuota del Landing se describe como «capital e interés, sin seguros» (antes «incluye desgravamen»), igual que la app. | [`4de5170`](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-LandingPage/commit/4de5170) ([PR #3](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-LandingPage/pull/3)) | Implementada y publicada en GitHub Pages |
+| H-07 | El inicio de sesión del portal enlaza a «Solicita tu acceso» (formulario de contacto del Landing) y explica que el equipo de HipoSim restablece la contraseña a pedido. Se agrega una prueba de la vista. | [`288f8bb`](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-webApp/commit/288f8bb) ([PR #5](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-webApp/pull/5)) | Implementada en `master`; falta la captura del portal publicado |
 
 **Evidencia antes y después**
 
-Las capturas «antes» provienen de un celular físico con la versión anterior de la aplicación. Las capturas «después» provienen de un emulador (Pixel 9 Pro, API 37) con la versión de `develop` posterior a los tres Pull Requests, en modo de demostración.
+Las capturas de los bloques previos provienen de un celular físico (versión anterior) y de un emulador (Pixel 9 Pro, API 37, versión de `develop` posterior a los tres Pull Requests en modo de demostración). Para el bloque 3, se reutilizan capturas anteriores únicamente como referencia identificada; las nuevas capturas del APK todavía están pendientes.
 
 | Pantalla (hallazgos) | Antes | Después |
 |---|---|---|
@@ -1184,4 +1198,15 @@ Las capturas «antes» provienen de un celular físico con la versión anterior 
 | Comparar (H-01) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> |
 | Resultados con la fuente del sistema al máximo (H-15) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-despues.png" width="170"> |
 | Barra de composición con la fuente al máximo (H-05) | No aplica | <img src="../assets/10-chapter-6/ux-audit-fixes/H-05-composicion-fuente-max-despues.png" width="170"> |
+| Resultados (H-04) | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-despues-formatos.png" width="170"> | Pendiente de captura del APK corregido. |
+| Comparar (H-10) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> (referencia de diseño previo; falta reproducir el salto con tres escenarios). | Pendiente de captura con tres escenarios y montos grandes. |
+| Resultados y enlaces legales (H-14) | Pendiente de reproducir el aviso superpuesto. | Pendiente de captura del aviso y enlaces visibles. |
+| Reporte PDF (H-16) | Pendiente de captura del PDF demo anterior. | Pendiente de captura del APK demo y del APK conectado a la API. |
 
+**Comprobación aislada del PDF de demostración (H-16)**
+
+Se ejecutó de forma independiente la función Kotlin `demoPdf` con un identificador sintético. El archivo PDF resultante se abrió correctamente con un lector de PDF y se verificó la extracción de ambos avisos, incluido el texto con tildes en español. La siguiente imagen es un recorte del render de ese archivo de prueba local, no una captura del APK ni evidencia de la API real.
+
+<p align="center"><img src="../assets/10-chapter-6/ux-audit-fixes/H-16-demo-prueba-local.png" width="480" alt="Render del PDF generado en prueba local aislada de Kotlin"></p>
+
+Para el bloque 3 se modificaron las pruebas de interfaz de Resultados y Comparar y se añadió una prueba unitaria del PDF. El 5 de diciembre, la verificación local detectó un error de compilación en `CompareScenariosScreen.kt` (lectura de `maxWidth` fuera de su ámbito), corregido en el commit `803f655`. Después de esa corrección, `ktlintCheck`, `lintDebug`, `testDebugUnitTest` y la compilación de las pruebas de interfaz se ejecutaron sin errores. Quedan pendientes la ejecución de las pruebas de interfaz en un emulador, el Pull Request hacia `develop` y las capturas del APK. Ninguno de los cuatro hallazgos se declara cerrado sin completar esas verificaciones.
