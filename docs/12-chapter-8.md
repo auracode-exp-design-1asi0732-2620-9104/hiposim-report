@@ -126,6 +126,16 @@ Las entrevistas realizadas a los asesores inmobiliarios proporcionan evidencia c
 
 Las preguntas formuladas se incorporaron al Question Backlog y se priorizaron considerando su relevancia para los segmentos objetivo, el riesgo asociado y su impacto potencial sobre el producto.
 
+**Indicadores secundarios para futuras iteraciones.** El planteamiento inicial del AV2 incluía mediciones complementarias por comportamiento que no sustituyen las doce ERQ ni su priorización por confianza, riesgo, impacto e interés. Se conservan como propuestas exploratorias, sin resultados acreditados ni nuevas tarjetas en esta entrega.
+
+| Pregunta complementaria del AV2 | Vinculación actual | Medición propuesta |
+|---|---|---|
+| ¿Cuánto tarda el visitante hasta completar su primera simulación? | E01 | Mediana del tiempo entre `page_viewed` o `app_opened` y el primer `simulation_completed` de la sesión. |
+| ¿Las sesiones con dos o más escenarios guardados completan más simulaciones? ¿Las que comparan envían más leads? | E03, E06, E12 | Media de simulaciones completadas por sesión, según número de escenarios guardados; proporción de sesiones con envío posterior a la comparación. |
+| ¿Con qué frecuencia se abre el cronograma completo? | E02 | Sesiones con `schedule_opened` posterior a la simulación / sesiones con simulación completada, por producto. |
+| ¿La finalización difiere entre sesiones del Landing Page en inglés y español? | E01 | Finalización por idioma; registrar el idioma vigente en el inicio de la simulación y separar sesiones mixtas si no pueden clasificarse. |
+| ¿Qué cuota inicial eligen los compradores y con qué frecuencia aplican el bono? | E01 | Mediana y distribución de `downPaymentPercent`; proporción con `goodPayerBonus` aplicado. |
+
 #### Clasificación de las preguntas experimentales
 
 De acuerdo con XDPD, las preguntas experimentales se clasifican en dos tipos:
@@ -453,9 +463,9 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Question Type | Belief-led |
 | Segmento objetivo | Compradores de primera vivienda |
 | Question | ¿Una distribución visual mejorada de los importes facilita la lectura y comparación de tres escenarios hipotecarios? |
-| Why | La evaluación heurística del Capítulo VI (problema #3) identificó que, al comparar tres escenarios, los importes extensos ocupan varias líneas por el ancho de las columnas. Antes de rediseñar la pantalla es necesario comprobar si una distribución alternativa reduce el esfuerzo de lectura sin introducir errores de interpretación. |
-| Hypothesis | Con la distribución mejorada, el tiempo medio para identificar el escenario de menor cuota mensual y el de menor costo total entre tres escenarios se reduce al menos en 20 % respecto de la distribución actual, sin que aumenten los errores de interpretación. |
-| What (SUT) | Dos prototipos estáticos de la pantalla de comparación con los mismos tres escenarios: la distribución actual de la aplicación y una distribución alternativa con los importes en una sola línea, columnas de ancho adaptable y tamaño de texto ajustado. |
+| Why | La evaluación heurística del Capítulo VI (problema #3) identificó que, al comparar tres escenarios, los importes extensos ocupan varias líneas por el ancho de las columnas. La corrección H-10 ya se integró y se comprobó visualmente en emulador (6.4.2.4); falta comprobar con usuarios si reduce el esfuerzo de lectura sin introducir errores de interpretación. |
+| Hypothesis | Con la distribución corregida, el tiempo medio para identificar el escenario de menor cuota mensual y el de menor costo total entre tres escenarios se reduce al menos en 20 % respecto de la distribución anterior a H-10, sin aumentar los errores y con legibilidad promedio de 4 o más en una escala de 1 a 5. |
+| What (SUT) | Dos versiones de referencia de la pantalla de comparación con los mismos tres escenarios: la distribución anterior a H-10 y la distribución corregida con ancho mínimo adaptable, importes en una sola línea y desplazamiento horizontal. |
 
 **Lado posterior**
 
@@ -464,7 +474,7 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Measures | Tiempo para identificar los escenarios de menor cuota mensual y menor costo total con cada distribución, número de respuestas incorrectas y legibilidad percibida en una escala de 1 a 5. |
 | Conditions | Cada participante evalúa ambas distribuciones con dos conjuntos de escenarios de dificultad equivalente. El orden de las distribuciones se alterna entre participantes para controlar el efecto de aprendizaje. No se explica la interfaz durante la tarea. Se ejecuta en el ambiente local, después de E03 y en sesiones distintas de E08. |
 | Scale | Prueba piloto propuesta con cinco compradores de primera vivienda, con diseño intra-sujeto. |
-| Success Criteria | El tiempo medio con la distribución mejorada es al menos 20 % menor que con la actual, el número de respuestas incorrectas no supera al de la distribución actual y la legibilidad promedio es de 4 o más. |
+| Success Criteria | El tiempo medio con la distribución corregida es al menos 20 % menor que con la anterior a H-10, el número de respuestas incorrectas no supera al de la versión anterior y la legibilidad promedio es de 4 o más. |
 | Evidence | Registro de tiempos y respuestas, capturas de ambos prototipos y cuestionario de legibilidad. |
 
 
@@ -481,9 +491,9 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Question Type | Belief-led |
 | Segmento objetivo | Compradores de primera vivienda |
 | Question | ¿La presentación de importes con la misma precisión monetaria en todas las pantallas reduce las inconsistencias percibidas por los compradores? |
-| Why | La lista Mis escenarios presenta importes redondeados, mientras que la pantalla de comparación los muestra con dos decimales (problema #4 del Capítulo VI). Esta diferencia puede llevar al comprador a pensar que una misma cifra cambió entre pantallas y reducir su confianza en los resultados financieros. |
+| Why | El hallazgo H-09 documenta diferencias de precisión entre pantallas. Según 6.4.2.4, se incorporaron correcciones de formato, pero «Total a pagar» en las tarjetas de Escenarios sigue sin decimales. Esta diferencia puede llevar al comprador a pensar que una misma cifra cambió entre pantallas y reducir su confianza en los resultados financieros. |
 | Hypothesis | Con la precisión monetaria unificada, menos participantes perciben diferencias entre las cifras de un mismo escenario que con la versión actual: como máximo uno de cinco, con una consistencia percibida promedio de 4 o más en una escala de 1 a 5. |
-| What (SUT) | Una versión de prueba de la aplicación (variante `demo`) en la que Mis escenarios utiliza el mismo formato monetario de dos decimales que la pantalla de comparación, contrastada con la versión actual. |
+| What (SUT) | Una versión de prueba de la aplicación (variante `demo`) que completa la corrección H-09 y utiliza el mismo formato monetario de dos decimales en Mis escenarios y la comparación, contrastada con la versión parcialmente corregida. |
 
 **Lado posterior**
 
@@ -566,14 +576,14 @@ Las hipótesis, condiciones y criterios de éxito establecidos corresponden a pr
 | Segmento objetivo | Compradores de primera vivienda |
 | Question | ¿Qué proporción de las simulaciones completadas usa periodo de gracia, y las simulaciones con gracia terminan más veces en un envío a una inmobiliaria? |
 | Why | El periodo de gracia (US03) se incorporó para los compradores cuyas primeras cuotas no caben en su presupuesto. Si casi nadie lo utiliza, o si las simulaciones con gracia conducen a menos envíos a inmobiliarias, conviene reducir su protagonismo en el formulario; si se usa y acompaña el envío, merece mayor visibilidad. |
-| Hypothesis | Al menos el 15 % de las simulaciones completadas en la aplicación móvil usa periodo de gracia, y la tasa de envío a inmobiliarias de las simulaciones con gracia es igual o mayor que la de las simulaciones sin gracia. |
+| Hypothesis | Al menos el 15 % de las simulaciones completadas en la aplicación móvil usa periodo de gracia, y la tasa de envío a inmobiliarias de las sesiones elegibles con gracia es igual o mayor que la de las sesiones elegibles sin gracia. |
 | What (SUT) | El selector de periodo de gracia del formulario de simulación de la aplicación móvil. |
 
 **Lado posterior**
 
 | Campo | Descripción |
 |---|---|
-| Measures | Proporción de eventos `simulation_completed` con `graceType` distinto de `none`, y tasa de envío (eventos `lead_sent` entre eventos `simulation_completed`) separada por simulaciones con y sin gracia. |
+| Measures | Proporción de eventos `simulation_completed` con `graceType` distinto de `none`, y tasa de envío por sesión elegible, separada por uso de gracia. Una sesión se clasifica por sus simulaciones completadas de tipo inequívoco (con gracia o sin gracia) y se cuenta una sola vez; un `lead_sent` posterior a una simulación completada en esa sesión constituye conversión. Las sesiones mixtas se reportan aparte. |
 | Conditions | Uso libre en el ambiente de producción. Solo se consideran eventos con origen `mobile`, porque el simulador del Landing Page no ofrece periodo de gracia. Se excluyen las cuentas de demostración, las sesiones del equipo y las sesiones de las pruebas piloto ejecutadas en el ambiente local. |
 | Scale | Mínimo de 30 simulaciones completadas en la aplicación móvil durante el periodo de medición. Si no se alcanza, el resultado se reporta como exploratorio. |
 | Success Criteria | Se cumplen las dos condiciones de la hipótesis. |
@@ -743,8 +753,8 @@ Para cada pregunta del Question Backlog se presenta su posición en la priorizac
 | Question Backlog | ERQ-06 · Orden 8 · Total Score 14 · Prioridad Media · Siguiente iteración |
 | Question | ¿Una distribución visual mejorada de los importes facilita la lectura y comparación de tres escenarios hipotecarios? |
 | Belief | Creemos que presentar los importes en una sola línea, con columnas que se ajusten a su ancho, hará que el comprador lea y compare tres escenarios con menos esfuerzo y sin cometer más errores. |
-| Hipótesis nula (H0) | Con la distribución mejorada, el tiempo medio para identificar los escenarios de menor cuota mensual y de menor costo total no se reduce al menos en 20 % respecto de la distribución actual, o aumentan los errores de interpretación. |
-| Hipótesis alternativa (H1) | Con la distribución mejorada, el tiempo medio para identificar los escenarios de menor cuota mensual y de menor costo total se reduce al menos en 20 % respecto de la distribución actual, sin que aumenten los errores de interpretación. |
+| Hipótesis nula (H0) | La reducción del tiempo medio respecto de la distribución anterior a H-10 es menor de 20 %, aumentan los errores de interpretación o la legibilidad promedio es menor de 4/5. |
+| Hipótesis alternativa (H1) | La reducción del tiempo medio respecto de la distribución anterior a H-10 es de al menos 20 %, no aumentan los errores de interpretación y la legibilidad promedio es de al menos 4/5. |
 
 **Hipótesis E08: Precisión monetaria uniforme**
 
@@ -783,8 +793,8 @@ Para cada pregunta del Question Backlog se presenta su posición en la priorizac
 | Question Backlog | ERQ-10 · Orden 10 · Total Score 13 · Prioridad Media · Siguiente iteración |
 | Question | ¿Qué proporción de las simulaciones completadas usa periodo de gracia, y las simulaciones con gracia terminan más veces en un envío a una inmobiliaria? |
 | Belief | Creemos que el periodo de gracia es útil para los compradores cuyas primeras cuotas no caben en su presupuesto y que su uso no los aleja de compartir la simulación con una inmobiliaria. |
-| Hipótesis nula (H0) | Menos del 15 % de las simulaciones completadas en la aplicación móvil usa periodo de gracia, o la tasa de envío a inmobiliarias de las simulaciones con gracia es menor que la de las simulaciones sin gracia. |
-| Hipótesis alternativa (H1) | Al menos el 15 % de las simulaciones completadas en la aplicación móvil usa periodo de gracia, y la tasa de envío a inmobiliarias de las simulaciones con gracia es igual o mayor que la de las simulaciones sin gracia. |
+| Hipótesis nula (H0) | Menos del 15 % de las simulaciones completadas en la aplicación móvil usa periodo de gracia, o la tasa de envío a inmobiliarias de las sesiones elegibles con gracia es menor que la de las sesiones elegibles sin gracia. |
+| Hipótesis alternativa (H1) | Al menos el 15 % de las simulaciones completadas en la aplicación móvil usa periodo de gracia, y la tasa de envío a inmobiliarias de las sesiones elegibles con gracia es igual o mayor que la de las sesiones elegibles sin gracia. |
 
 **Hipótesis E12: Conversión de la simulación a contacto**
 
@@ -809,7 +819,7 @@ Para cada pregunta del Question Backlog se presenta su posición en la priorizac
 | Legibilidad de la comparación | Tiempo medio y errores al leer la comparación de tres escenarios con cada distribución | Reduce el esfuerzo de decidir entre alternativas de financiamiento (H3). | E07 |
 | Consistencia percibida | Participantes que perciben diferencias entre las cifras de un mismo escenario en distintas pantallas | Sostiene la confianza del comprador en los resultados financieros. | E08 |
 | Recuperación de solicitudes | Asesores que reactivan una solicitud descartada sin ayuda y valoran la función | Permite recuperar oportunidades comerciales que hoy se pierden. | E09 |
-| Uso del periodo de gracia | Simulaciones con gracia entre simulaciones completadas, y tasa de envío con y sin gracia | Indica si la gracia aporta valor al comprador sin frenar el contacto con las inmobiliarias. | E11 |
+| Uso del periodo de gracia | Simulaciones con gracia entre simulaciones completadas, y tasa de envío por sesión elegible con y sin gracia | Indica si la gracia aporta valor al comprador sin frenar el contacto con las inmobiliarias. | E11 |
 | Conversión a contacto | Sesiones con contacto o lead enviado entre sesiones con simulación completada | Mide el valor del simulador como canal hacia las inmobiliarias (H1). | E12 |
 
 ### **8.2.3. Measurements**
@@ -826,10 +836,10 @@ Para cada pregunta del Question Backlog se presenta su posición en la priorizac
 | Escenarios guardados | Eventos de uso | Sesiones con `scenario_saved` entre sesiones con `simulation_completed` |
 | Retorno | Base de datos de la API | Días distintos de `created_at` en la tabla `scenarios` por Comprador |
 | Uso del periodo de gracia | Eventos de uso | Eventos `simulation_completed` de origen `mobile` con `graceType` distinto de `none` entre el total de eventos `simulation_completed` de origen `mobile` (seguimiento de ERQ-10; E11) |
-| Tasa de envío por tipo de gracia | Eventos de uso | Eventos `lead_sent` entre eventos `simulation_completed`, separados por simulaciones con y sin gracia (E11) |
+| Tasa de envío por tipo de gracia | Eventos de uso | Sesiones elegibles con `lead_sent` posterior a `simulation_completed` / sesiones elegibles con simulación completada, calculado por separado para sesiones inequívocas con y sin gracia; reportar sesiones mixtas aparte (E11) |
 | Contacto | Eventos de uso | Sesiones con `contact_message_sent` o `lead_sent` posteriores a un `simulation_completed`, en total y por origen (seguimiento de ERQ-12; E12) |
 
-Los indicadores basados en eventos se calculan con `tools/compute_kpis.py` sobre el CSV que exporta `tools/export_usage_events.py`, con la configuración `tools/kpi_config.json` del repositorio de la API.
+Los indicadores basados en eventos se calculan con `tools/compute_kpis.py` sobre el CSV que exporta `tools/export_usage_events.py`, con la configuración `tools/kpi_config.json` del repositorio de la API. Para E11 y E12 se deberá comprobar que las herramientas apliquen los denominadores, el orden temporal y las exclusiones especificados antes de interpretar los resultados; su documentación no acredita por sí sola dicho cálculo.
 
 ### **8.2.4. Conditions**
 
@@ -844,11 +854,11 @@ Los indicadores basados en eventos se calculan con `tools/compute_kpis.py` sobre
 
 **Condición experimental y condición de control**
 
-Las preguntas basadas en creencias de esta iteración (E01 a E06) se contrastan con un diseño de un solo grupo frente a un umbral. La condición experimental es el producto actual, utilizado por los participantes en las condiciones descritas arriba. La condición de control es la hipótesis nula de la sección 8.2.1, que fija el resultado esperado si la creencia fuera falsa. No se dividió a los participantes en dos grupos ni se comparó una versión alternativa de la interfaz.
+Las preguntas basadas en creencias de esta iteración (E01 a E06) se contrastan con un diseño de un solo grupo frente a un umbral. La condición experimental es el producto actual, utilizado por los participantes en las condiciones descritas arriba. Los umbrales de decisión de la sección 8.2.1 permiten contrastar la creencia; la hipótesis nula no constituye por sí misma una condición de control. No se dividió a los participantes en dos grupos ni se comparó una versión alternativa de la interfaz.
 
-En la siguiente iteración, E07 y E08 sí comparan la versión actual con una alternativa, pero mediante un diseño intra-sujeto: cada participante utiliza ambas versiones en orden alternado, de modo que la versión actual actúa como condición de control sin dividir a los usuarios en grupos. Las demás tarjetas de la siguiente iteración mantienen el diseño de un solo grupo frente a un umbral.
+En la siguiente iteración, E07 y E08 comparan dos versiones mediante un diseño intra-sujeto: cada participante utiliza ambas versiones en orden alternado y la versión de referencia actúa como condición de control. E09, E10 y E12 contrastan umbrales sin grupo de control; E11 compara cohortes observacionales con y sin gracia, sin asignación aleatoria ni inferencia causal.
 
-| Experimento | Tipo | Condición experimental | Condición de control |
+| Experimento | Tipo | Condición experimental | Control o criterio de referencia |
 |---|---|---|---|
 | E01 | Belief-led | Simulación con el producto actual, sin asistencia | Menos del 80 % de los compradores completa la simulación sin asistencia (H0) |
 | E02 | Belief-led | Resultados financieros actuales (TCEA, VAN, TIR y cronograma) | Menos del 80 % responde correctamente cinco o más de las seis preguntas (H0) |
@@ -856,8 +866,8 @@ En la siguiente iteración, E07 y E08 sí comparan la versión actual con una al
 | E04 | Exploratory | Uso libre de la exportación de PDF en producción | No aplica: la pregunta es exploratoria y solo se delimita el grupo estudiado (sesiones móviles con simulación completada) |
 | E05 | Belief-led | Bandeja y ficha del lead en el portal web actual | Al menos uno de los dos asesores no completa la tarea en tres minutos sin asistencia (H0) |
 | E06 | Belief-led | Guardado de escenarios en la aplicación actual, en producción | Menos del 25 % de las sesiones guarda un escenario o menos del 20 % de los compradores guarda en días distintos (H0) |
-| E07 | Belief-led | Prototipo de la comparación con importes en una sola línea y columnas adaptables | Distribución actual de la comparación, evaluada por los mismos participantes en orden alternado |
-| E08 | Belief-led | Variante `demo` con importes de dos decimales en Mis escenarios y en la comparación | Versión actual con importes redondeados en Mis escenarios, evaluada por los mismos participantes en orden alternado |
+| E07 | Belief-led | Distribución corregida H-10 de la comparación | Distribución anterior a H-10, evaluada por los mismos participantes en orden alternado |
+| E08 | Belief-led | Variante `demo` con importes de dos decimales en Mis escenarios y en la comparación | Versión parcialmente corregida H-09, evaluada por los mismos participantes en orden alternado |
 | E09 | Belief-led | Prototipo de la ficha del lead con la acción «Reactivar seguimiento» | Menos de dos de los tres asesores reactivan la solicitud en un minuto o menos sin asistencia y valoran la función con 4 o más (H0) |
 | E10 | Belief-led | Portal del asesor en el ambiente local, abierto desde el smartphone | Menos de dos de los tres asesores completan las tareas desde el smartphone en tres minutos o menos sin asistencia y valoran la facilidad de uso con 4 o más (H0) |
 | E11 | Belief-led | Uso libre del selector de periodo de gracia en producción | Menos del 15 % de las simulaciones usa gracia, o la tasa de envío con gracia es menor que sin gracia (H0) |
@@ -875,8 +885,8 @@ Una comparación con dos variantes simultáneas, como una prueba A/B de E02 con 
 | E04 | Sesiones móviles con simulación completada durante dos semanas | Describir frecuencia y motivos si hay datos suficientes. | Si faltan registros o la escala es insuficiente, declarar resultado indeterminado y no inferir desinterés. |
 | E05 | 2 asesores | Mantener el flujo de la bandeja y la ficha del lead. | Simplificar la actualización de estado y revisar las ideas ID-04 e ID-05. |
 | E06 | Mínimo de 15 sesiones móviles con simulación completada y dos semanas de observación | Considerar mecanismos de continuidad después de comprobar ambos umbrales y su factibilidad. | Revisar las barreras de guardado y retorno y repetir la medición con datos elegibles. |
-| E07 | 5 compradores, con diseño intra-sujeto | Implementar la distribución mejorada y cerrar el problema #3 de la evaluación heurística. | Probar otra alternativa, como presentar los escenarios en filas, antes de modificar la aplicación. |
-| E08 | 5 compradores, con diseño intra-sujeto | Aplicar el formato de dos decimales en Mis escenarios y cerrar el problema #4 de la evaluación heurística. | Revisar si las diferencias percibidas provienen de otros elementos, como etiquetas o el redondeo de la TCEA, antes de cambiar el formato. |
+| E07 | 5 compradores, con diseño intra-sujeto | Mantener la corrección H-10 si los criterios se cumplen y documentar su evaluación con usuarios. | Probar otra alternativa, como presentar los escenarios en filas, antes de modificar la aplicación. |
+| E08 | 5 compradores, con diseño intra-sujeto | Completar la corrección H-09 con el formato de dos decimales y documentar su evaluación con usuarios. | Revisar si las diferencias percibidas provienen de otros elementos, como etiquetas o el redondeo de la TCEA, antes de cambiar el formato. |
 | E09 | 3 asesores | Proponer al Product Backlog la reactivación de solicitudes (transición de `Discarded` a `InContact`). | Mantener los estados actuales y registrar la reactivación como nota de seguimiento. |
 | E10 | 3 asesores | Mantener el portal responsivo y priorizar las notificaciones de nuevos interesados en el móvil. | Adaptar la bandeja y la ficha al móvil, con tarjetas en lugar de tabla y acciones fijas, y volver a medir. |
 | E11 | Mínimo de 30 simulaciones completadas en la aplicación móvil | Dar mayor visibilidad a la gracia en el formulario y explicar su efecto sobre el costo total. | Mover la gracia a una opción avanzada del formulario. Si no se alcanza la escala, declarar resultado indeterminado. |
@@ -906,10 +916,10 @@ Con cinco compradores y dos o tres asesores por prueba piloto los resultados son
 | Que el comprador lleve su resultado al banco | Sesiones con exportación de PDF | Indicador exploratorio, sin meta | E04 |
 | Que el asesor gestione sus leads con rapidez | Tiempo de consulta y actualización | 3 minutos o menos | E05 |
 | Que el comprador vuelva | Sesiones con escenario guardado y compradores que vuelven | 25 % y 20 % | E06 |
-| Que la comparación de tres escenarios se lea sin esfuerzo | Reducción del tiempo medio de lectura | 20 % o más, sin más errores | E07 |
-| Que las cifras sean consistentes entre pantallas | Participantes que perciben diferencias | Como máximo 1 de 5 | E08 |
+| Que la comparación de tres escenarios se lea sin esfuerzo | Reducción del tiempo medio de lectura | 20 % o más, sin más errores y con legibilidad media ≥4/5 | E07 |
+| Que las cifras sean consistentes entre pantallas | Participantes que perciben diferencias | Como máximo 1 de 5, menos que en la versión de referencia y consistencia media ≥4/5 | E08 |
 | Que el asesor recupere solicitudes descartadas | Asesores que reactivan en un minuto o menos y valoran la función con 4 o más | Al menos 2 de 3 | E09 |
-| Que el asesor trabaje desde el celular | Asesores que completan las tareas desde el smartphone en 3 minutos o menos | Al menos 2 de 3 | E10 |
+| Que el asesor trabaje desde el celular | Asesores que completan las tareas desde el smartphone en 3 minutos o menos sin asistencia y califican la facilidad de uso con 4 o más | Al menos 2 de 3 | E10 |
 | Que la gracia sea útil | Simulaciones con gracia | 15 % o más, con tasa de envío no menor que sin gracia | E11 (seguimiento de ERQ-10) |
 | Que la simulación genere contacto | Conversión a contacto | 10 % o más | E12 (seguimiento de ERQ-12) |
 
@@ -1005,6 +1015,8 @@ La aplicación móvil incorporó un repositorio compartido que consulta `GET /ap
 | [CI Android](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/actions/runs/46121066712) | Compilación y comprobaciones automáticas registradas |
 | [Distribución Firebase](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/actions/runs/46121066720) | Publicación del artefacto móvil para el grupo configurado |
 
+Como trazabilidad del incremento de consulta de parámetros, el corte del 28 de noviembre identifica el [repositorio de parámetros](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/blob/190880f4448be04c434a8118d4f5a5e7931252ea/app/src/main/java/com/auracode/hiposim/feature/parameters/data/DefaultParametersRepository.kt#L15-L34) y el [formulario de simulación](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/blob/190880f4448be04c434a8118d4f5a5e7931252ea/app/src/main/java/com/auracode/hiposim/feature/simulation/ui/SimulationFormViewModel.kt#L47-L69) en `190880f`. Son referencias al código de la versión documentada, no una comprobación adicional de la versión desplegada.
+
 Las verificaciones anteriores respaldan la integración técnica de esa versión, no la instalación por todos los entrevistados ni el cumplimiento experimental de una hipótesis. Tampoco demuestran que el PDF exportado contenga un informe financiero completo; ese contenido requiere revisión específica.
 
 #### **8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence**
@@ -1022,6 +1034,8 @@ La API dispone de `GET /api/parameters` para consultar los valores vigentes; `PU
 | [Backend PR #34](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/34) | Integración de los avances de administración financiera desde `develop` hacia `main` |
 | [Backend PR #35](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/35) | Documentación de escenarios BDD, trazabilidad con pruebas automatizadas y actualización del análisis estático |
 | [Backend PR #23](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/pull/23) | Instrumentación de eventos y herramientas EXP2 |
+
+El corte previo documentó el [controlador de historial](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/src/HipoSim.Api/Admin/ParameterHistoryController.cs#L8-L54), el [registro con documento de sustento](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/src/HipoSim.Api/Admin/ParameterChangeLog.cs#L42-L85), las [pruebas de autorización](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/tests/HipoSim.Api.Tests/AdminRoleTests.cs#L122-L206), las [pruebas de historial](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/tests/HipoSim.Api.Tests/ParameterHistoryTests.cs#L114-L270) y la [configuración de Render](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-backEnd/blob/777f655b462566a939c14a68937dabec7c1c8f6f/render.yaml#L12-L48), todos en el commit `777f655`. Estas referencias conservan la trazabilidad histórica del Sprint 4; no sustituyen las evidencias de integración posteriores.
 
 La documentación técnica del backend registra 13 escenarios de aceptación para US09–US11, de los cuales 12 están marcados como implementados y uno permanece pendiente. Estos escenarios están expresados en Gherkin y vinculados documentalmente con pruebas xUnit; no se ejecutan automáticamente como archivos `.feature`.
 
@@ -1315,6 +1329,12 @@ El análisis de entrevistas no proporciona una secuencia verificable de `simulat
 | **E04: PDF** | Sin secuencia instrumentada de exportación espontánea en las fichas | Las entrevistas no permiten estimar frecuencia de exportación | Indicador exploratorio no cuantificado |
 | **E05: Leads** | Valoraciones cualitativas de dos profesionales | Utilidad percibida de la gestión y oportunidades de mejora | Sin registro uniforme de tareas en ≤3 minutos |
 | **E06: Guardado y retorno** | Sin seguimiento longitudinal de usuarios en las fichas | Las entrevistas no permiten evaluar retención | Umbrales de 25 % y 20 % no contrastados |
+| **E07: Distribución visual** | H-10 integrado y comprobado visualmente en emulador (6.4.2.4) | La mejora está disponible para una evaluación comparativa | Sin tiempos, errores ni valoraciones comparativas de usuarios |
+| **E08: Precisión uniforme** | H-09 implementado parcialmente; permanece un importe sin decimales | La variante uniforme requiere completar la corrección | Sin contraste de percepciones entre versiones |
+| **E09: Reactivación** | Interés cualitativo registrado en entrevista de asesores | Se justifica evaluar el prototipo | Sin prueba de tres asesores ni tiempos registrados |
+| **E10: Gestión móvil de leads** | Interés cualitativo registrado en entrevistas | Se justifica probar el portal responsivo | Sin medición estandarizada desde smartphones |
+| **E11: Gracia y envío** | Sin datos reales elegibles de uso y envío por grupo | Resultado indeterminado | Umbrales no contrastados |
+| **E12: Conversión a contacto** | Instrumentación documentada; sin secuencia verificable de eventos reales | Resultado indeterminado | Umbral del 10 % no contrastado |
 
 La interpretación distingue las **frecuencias descriptivas de hallazgos** de los **criterios de aceptación experimentales**. No se acepta ni rechaza una hipótesis cuantitativa únicamente por una opinión favorable o por una mención narrativa.
 
