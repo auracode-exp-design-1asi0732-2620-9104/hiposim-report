@@ -30,7 +30,7 @@ Seleccionamos las herramientas de acuerdo con la arquitectura de HipoSim. Para l
 <thead><tr style="background-color:#0E5C63; color:#FFFFFF;"><th style="border:1px solid #B8C2CC; padding:10px;">Actividad</th><th style="border:1px solid #B8C2CC; padding:10px;">Herramienta</th><th style="border:1px solid #B8C2CC; padding:10px;">Propósito en HipoSim</th><th style="border:1px solid #B8C2CC; padding:10px;">Referencia</th></tr></thead>
 <tbody>
 <tr><td style="border:1px solid #B8C2CC; padding:9px;">Gestión del proyecto</td><td style="border:1px solid #B8C2CC; padding:9px;">Jira</td><td style="border:1px solid #B8C2CC; padding:9px;">Gestionamos épicas, historias de usuario, Sprint Backlogs, responsables y seguimiento del avance.</td><td style="border:1px solid #B8C2CC; padding:9px;"><a href="https://www.atlassian.com/software/jira">Sitio oficial</a></td></tr>
-<tr style="background-color:#F7FAFC;"><td style="border:1px solid #B8C2CC; padding:9px;">Gestión de requerimientos</td><td style="border:1px solid #B8C2CC; padding:9px;">Jira y Markdown</td><td style="border:1px solid #B8C2CC; padding:9px;">Vinculamos los criterios de aceptación del backlog con la implementación y el informe.</td><td style="border:1px solid #B8C2CC; padding:9px;"><a href="https://www.markdownguide.org/">Markdown Guide</a></td></tr>
+<tr style="background-color:#F7FAFC;"><td style="border:1px solid #B8C2CC; padding:9px;">Gestión de requisitos</td><td style="border:1px solid #B8C2CC; padding:9px;">Jira y Markdown</td><td style="border:1px solid #B8C2CC; padding:9px;">Vinculamos los criterios de aceptación del backlog con la implementación y el informe.</td><td style="border:1px solid #B8C2CC; padding:9px;"><a href="https://www.markdownguide.org/">Markdown Guide</a></td></tr>
 <tr><td style="border:1px solid #B8C2CC; padding:9px;">Diseño UX/UI</td><td style="border:1px solid #B8C2CC; padding:9px;">Figma</td><td style="border:1px solid #B8C2CC; padding:9px;">Diseñamos wireframes, mock-ups y flujos de las interfaces web y Android.</td><td style="border:1px solid #B8C2CC; padding:9px;"><a href="https://www.figma.com/">Sitio oficial</a></td></tr>
 <tr style="background-color:#F7FAFC;"><td style="border:1px solid #B8C2CC; padding:9px;">Arquitectura y modelado</td><td style="border:1px solid #B8C2CC; padding:9px;">Structurizr y Lucidchart</td><td style="border:1px solid #B8C2CC; padding:9px;">Modelamos y revisamos los diagramas C4, de clases y de base de datos.</td><td style="border:1px solid #B8C2CC; padding:9px;"><a href="https://structurizr.com/">Structurizr</a> / <a href="https://www.lucidchart.com/">Lucidchart</a></td></tr>
 <tr><td style="border:1px solid #B8C2CC; padding:9px;">Control de versiones</td><td style="border:1px solid #B8C2CC; padding:9px;">Git y GitHub</td><td style="border:1px solid #B8C2CC; padding:9px;">Registramos los cambios, aplicamos GitFlow y revisamos las contribuciones de los repositorios.</td><td style="border:1px solid #B8C2CC; padding:9px;"><a href="https://git-scm.com/">Git</a> / <a href="https://github.com/">GitHub</a></td></tr>
@@ -332,7 +332,7 @@ El flujo funcional relaciona la autenticación del asesor con la consulta de los
 
 </div>
 
-| Módulo | Requerimiento | Estado documentado |
+| Módulo | Requisito | Estado documentado |
 |:--|:--|:--|
 | Autenticación del asesor | US22 | Conectada a `POST /api/auth/login` con JWT; solo ingresan cuentas de asesor. |
 | Bandeja de leads | US23 | Consume `GET /api/leads` con filtro por estado. |
@@ -580,7 +580,7 @@ Organizamos los recursos REST de acuerdo con los casos de uso del comprador, el 
 
 </div>
 
-| Método | Recurso | Propósito | Requerimiento | Situación al Avance 2 |
+| Método | Recurso | Propósito | Requisito | Situación al Avance 2 |
 |:--:|:--|:--|:--:|:--|
 | `POST` | `/api/auth/register` | Registrar una cuenta de comprador. | US13, TS07 | Implementado; integrado con la aplicación móvil (US13). |
 | `POST` | `/api/auth/login` | Autenticar compradores y asesores. | US22, US26, TS07 | Implementado; integrado con la aplicación móvil (US26) y consumido por la aplicación web (US22). |
@@ -638,7 +638,7 @@ Los servicios se desarrollaron en el backend de HipoSim mediante **ASP.NET Core 
 
 </div>
 
-| Método | Endpoint | Funcionalidad implementada | Requerimiento |
+| Método | Endpoint | Funcionalidad implementada | Requisito |
 |:--:|:--|:--|:--:|
 | `POST` | `/api/leads` | Crear una solicitud de contacto con consentimiento del comprador. | US21, TS08 |
 | `GET` | `/api/leads` | Consultar la bandeja de interesados de la inmobiliaria del asesor, con filtrado por estado. | US23, TS08 |

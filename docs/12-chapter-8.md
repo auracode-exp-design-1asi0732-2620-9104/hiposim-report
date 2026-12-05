@@ -31,7 +31,7 @@ A partir de las evaluaciones heurísticas, entrevistas previas y validación To-
 - La información financiera de los compradores resulta útil para orientar el seguimiento comercial.
 - Existe interés en retomar el seguimiento de solicitudes previamente descartadas.
 - Los asesores inmobiliarios mostraron interés en el acceso desde dispositivos móviles.
-- La demostración del aplicativo móvil para compradores recibió una valoración favorable por parte de los asesores entrevistados.
+- La demostración de la aplicación móvil para compradores recibió una valoración favorable por parte de los asesores entrevistados.
 
 Asimismo, se han incorporado mecanismos de registro de eventos anónimos para complementar las evaluaciones cualitativas mediante información sobre el comportamiento de los usuarios.
 
