@@ -85,6 +85,10 @@
       <br>
         Adapté y validé el motor financiero en C# y trabajé en el endpoint de simulación hipotecaria y la aplicación del Bono del Buen Pagador. Mediante la revisión del contrato de la API y de los casos de prueba del motor, procuré que las fórmulas, los parámetros y los resultados fueran reproducibles, evitando comunicar cálculos estimados como si constituyeran una oferta bancaria.
       <br><br>
+        <b><i>TF</i></b>
+      <br>
+        Implementé en la API la persistencia y la consulta de la TEA y de los rangos del Bono del Buen Pagador (US09 y US10), su actualización por el Administrador y la previsualización del efecto de un cambio antes de publicarlo (US11). Documenté 13 escenarios de aceptación de estas historias y mantuve como pendiente el único que no estaba implementado, el uso de la TEA guardada en las nuevas simulaciones, para no presentar como terminado un comportamiento no verificado. En la aplicación móvil atendí los hallazgos de la auditoría recibida sobre textos, formatos y contraste (H-01, H-05, H-09, H-11, H-12, H-13 y H-15), conservé las capturas de antes y después, y en la sección 6.4.2.4 dejé como parciales los que no se comprobaron por completo (H-01, H-05 y H-15).
+      <br><br>
       <hr>
       <br><br>
         <b>Olivares Lao, Gustavo Alonso</b>
@@ -169,6 +173,10 @@
         <b><i>TB1</i></b>
       <br>
         Al comparar las cuotas obtenidas en el Landing Page, la aplicación móvil y la API, identifiqué diferencias de tasa y tratamiento de seguros que debían resolverse para no inducir decisiones financieras equivocadas. Impulsé la unificación de parámetros y la explicación del costo estimado, considerando el impacto económico y social de ofrecer simulaciones transparentes a compradores primerizos.
+      <br><br>
+        <b><i>TF</i></b>
+      <br>
+        Al construir la administración de parámetros consideré que una TEA o un rango del Bono del Buen Pagador mal registrados alteran las cuotas que ven los compradores, por lo que validé la tasa y los rangos antes de guardarlos y añadí la previsualización de la cuota vigente y la propuesta. En la auditoría de la aplicación móvil evalué cómo los textos y los formatos afectan la comprensión financiera: reemplacé «TCEA» por «TEA referencial», mostré la cuota con decimales y comprobé el contraste y el uso con la fuente ampliada para que la información fuera legible para más personas. En las herramientas de los experimentos calculé la tasa de finalización por sesiones y conté los contactos móviles, de modo que las cifras describan el uso real y no eventos repetidos de una misma persona.
       <br><br>
       <hr>
       <br><br>
