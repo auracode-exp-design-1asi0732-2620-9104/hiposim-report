@@ -124,7 +124,7 @@
         <strong>Sobre mí:</strong> Soy estudiante de séptimo ciclo de Ingeniería de Software en la UPC. Cuento con conocimientos técnicos en desarrollo frontend con Angular y Vue.js, gestión del control de versiones con Git y GitFlow, y consumo de APIs REST. También cuento con certificaciones en metodologías ágiles y Scrum, lo que me permite aportar tanto en el aspecto técnico como en la organización del equipo.
       </p>
       <p style="margin: 10px 0 6px 0;">
-        Puedo contribuir al proyecto con mi experiencia en desarrollo web, buenas prácticas de trabajo colaborativo —como GitFlow y control de versiones— y un enfoque orientado a mantener al equipo organizado para cumplir con entregables de calidad dentro de los plazos establecidos.
+        Puedo contribuir al proyecto con mi experiencia en desarrollo web, buenas prácticas de trabajo colaborativo (como GitFlow y control de versiones) y un enfoque orientado a mantener al equipo organizado para cumplir con entregables de calidad dentro de los plazos establecidos.
       </p>
     </td>
   </tr>

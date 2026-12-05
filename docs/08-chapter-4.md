@@ -238,7 +238,7 @@ Los wireframes de baja fidelidad a continuación validan la estructura y jerarqu
   <img src="../assets/08-chapter-4/mobile-applications-ux-ui-design/wireframes/registration-wireframe.png" alt="Wireframe de la pantalla de Registro Contextual (mobile)" width="320">
 </div>
 
-- **Resultados del Crédito**: expone primero la cuota mensual y el TCEA calculados por el motor financiero, seguidos del subsidio estatal aplicado (Bono del Buen Pagador), el desglose de la cuota (capital, interés, seguros) y el cronograma inicial de amortización, antes de ofrecer la conexión con inmobiliarias — reforzando que el valor (la simulación) se entrega primero.
+- **Resultados del Crédito**: expone primero la cuota mensual y el TCEA calculados por el motor financiero, seguidos del subsidio estatal aplicado (Bono del Buen Pagador), el desglose de la cuota (capital, interés, seguros) y el cronograma inicial de amortización, antes de ofrecer la conexión con inmobiliarias, reforzando que el valor (la simulación) se entrega primero.
 - **Registro Contextual**: se activa desde el botón "Enviar cotización a inmobiliarias" de la pantalla de resultados y mantiene visible un resumen de la cotización ya calculada, para que el usuario entienda por qué se le pide crear una cuenta en ese momento específico.
 
 ### **4.4.2. Mobile Applications Wireflow Diagrams**
@@ -275,7 +275,7 @@ En el mock-up de Resultados, el TCEA y la cuota mensual se destacan en ámbar (`
 
 ### **4.4.4. Mobile Applications User Flow Diagrams**
 
-A diferencia del wireflow, el diagrama de flujo de usuario representa las decisiones del Comprador en abstracto, sin atarse a pantallas específicas — en particular, la regla de acceso definida en el Capítulo I: el simulador es libre y el login solo se pide al intentar enviar una cotización.
+A diferencia del wireflow, el diagrama de flujo de usuario representa las decisiones del Comprador en abstracto, sin atarse a pantallas específicas, en particular, la regla de acceso definida en el Capítulo I: el simulador es libre y el login solo se pide al intentar enviar una cotización.
 
 ```mermaid
 flowchart TD
@@ -299,7 +299,7 @@ flowchart TD
 ### **4.5.2. iOS Mobile Applications Prototyping**
 ## **4.6. Web Applications UX/UI Design**
 
-Esta sección presenta el diseño UX/UI de la Web Application para el rol Inmobiliaria (cliente principal de la plataforma), cubriendo la Bandeja de Leads e Interesados y la Ficha de Detalle de un Lead — las dos pantallas centrales de su flujo de trabajo diario.
+Esta sección presenta el diseño UX/UI de la Web Application para el rol Inmobiliaria (cliente principal de la plataforma), cubriendo la Bandeja de Leads e Interesados y la Ficha de Detalle de un Lead: las dos pantallas centrales de su flujo de trabajo diario.
 
 ### **4.6.1. Web Applications Wireframes**
 
@@ -351,7 +351,7 @@ flowchart LR
   <img src="../assets/08-chapter-4/web-applications-ux-ui-design/mock-ups/lead-detail-mockup.png" alt="Mock-up de la Ficha de Detalle de un Lead (desktop)" width="900">
 </div>
 
-Los mock-ups aplican el sistema de componentes de PrimeVue sobre la estructura validada en los wireframes: el verde azulado (`#0E5C63`) organiza la navegación y la tarjeta de simulación certificada, el turquesa (`#3AAFA9`) resalta el TCEA y los indicadores secundarios, y el ámbar (`#F5A524`) se reserva para las alertas de leads nuevos sin atender y el botón "Nueva Propuesta" — sin reutilizarse en ningún otro elemento de la pantalla, conforme a la regla de acento único.
+Los mock-ups aplican el sistema de componentes de PrimeVue sobre la estructura validada en los wireframes: el verde azulado (`#0E5C63`) organiza la navegación y la tarjeta de simulación certificada, el turquesa (`#3AAFA9`) resalta el TCEA y los indicadores secundarios, y el ámbar (`#F5A524`) se reserva para las alertas de leads nuevos sin atender y el botón "Nueva Propuesta", sin reutilizarse en ningún otro elemento de la pantalla, conforme a la regla de acento único.
 
 ### **4.6.4. Web Applications User Flow Diagrams**
 

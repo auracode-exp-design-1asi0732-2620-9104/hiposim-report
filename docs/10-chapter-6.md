@@ -14,20 +14,26 @@ La solución abarca una Landing Page desarrollada con HTML5, CSS3 y JavaScript; 
 |---|---|---|---|
 | Unit Testing | Método francés, conversión de tasas, cálculo de indicadores, validación de entradas y elegibilidad al BBP | US01, US02, US04, US05, US15, SP02 | Reglas matemáticas y de negocio correctas de manera aislada |
 | Integration Testing | Autenticación, servicio de simulación, persistencia, consentimiento, API y clientes web/móvil | TS02, TS06, TS07, TS08, US21–US25 | Intercambio de datos coherente y aplicación de permisos entre componentes |
-| Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP y gestión autorizada de leads | US01, US05, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
+| Behavior-Driven Development | Simulación sin registro, validación de cuota inicial, aplicación del BBP, gestión autorizada de leads y administración de parámetros | US01, US05, US09, US10, US11, US15, US21, US23–US25 | Cumplimiento de escenarios expresados en lenguaje del dominio |
 | System Testing | Navegación del sitio, resultados hipotecarios, acceso móvil y recorrido comprador–asesor | US14–US20, US13, US26, US21–US25 | Recorridos funcionales y seguros, con manejo comprensible de errores |
 
-Al cierre del Sprint 3 contamos con los siguientes resultados de ejecución, todos en verde:
+Conforme a las verificaciones documentadas en `docs/bdd-and-static-analysis.md` del repositorio backend, el **30 de noviembre de 2026** se ejecutaron las suites de la API sobre `develop`, con el SDK de .NET 9.0.321. Los resultados fueron los siguientes:
 
-| Producto | Suite | Pruebas | Ejecución |
-|---|---|---:|---|
-| API | `HipoSim.FinancialEngine.Tests` (motor financiero) | 109 | `dotnet test` sobre `develop` |
-| API | `HipoSim.Simulations.Tests` (simulación, gracia y reporte PDF) | 118 | `dotnet test` sobre `develop` |
-| API | `HipoSim.Api.Tests` (endpoints, autenticación, leads, escenarios, eventos y conformidad con OpenAPI) | 76 | `dotnet test` sobre `develop` |
-| Aplicación Android | Pruebas unitarias (`testDebugUnitTest`) | 292 | GitHub Actions en cada Pull Request, junto con `ktlint` y Android Lint |
-| Portal web | Pruebas unitarias y de componentes (`npm test`) | Suite del repositorio | GitHub Actions en cada Pull Request, junto con lint y verificación de tipos |
+| Producto | Suite | Pruebas aprobadas | Pruebas fallidas |
+|---|---|---:|---:|
+| API | `HipoSim.FinancialEngine.Tests` | 121 | 0 |
+| API | `HipoSim.Simulations.Tests` | 123 | 0 |
+| API | `HipoSim.Api.Tests` | 187 | 0 |
+| **Total API** | | **431** | **0** |
+| Herramientas Python | `python -m unittest discover -s tools/tests` | 40 | 0 |
 
-En total, la API suma **303 pruebas** y la aplicación Android **292 pruebas unitarias**, además de sus pruebas de interfaz instrumentadas.
+**Verificación complementaria de los clientes.** La aplicación Android dispone de un pipeline de integración continua que ejecuta `ktlintCheck`, `lintDebug`, `testDebugUnitTest` y `assembleDebug`. Se verificó una ejecución satisfactoria asociada a la integración del consumo de parámetros financieros del PR móvil #30. Por su parte, el frontend web cuenta con un workflow que ejecuta ESLint, comprobación de tipos TypeScript, pruebas unitarias y de componentes con Vitest y compilación de producción. La existencia de estos workflows acredita los controles configurados; sus resultados deben asociarse a ejecuciones específicas antes de afirmar su aprobación.
+
+Las **431 pruebas de la API** finalizaron satisfactoriamente. Adicionalmente, las 40 pruebas de las herramientas Python se ejecutaron sin fallos. Estas últimas se presentan por separado debido a que corresponden a otro entorno de ejecución.
+
+La aplicación Android registró previamente 292 pruebas unitarias, además de pruebas de interfaz instrumentadas. El portal web dispone de pruebas unitarias y de componentes. Estos resultados corresponden a las evidencias documentadas de sus respectivas suites y no se incluyen en el conteo actualizado del backend.
+
+**Fuente técnica:** `docs/bdd-and-static-analysis.md`, secciones 3 y 4, repositorio `hiposim-backEnd`.
 
 <div style="page-break-after: always;"></div>
 
@@ -126,7 +132,7 @@ Adoptamos BDD como mecanismo de comunicación entre requisitos, implementación 
 
 Los escenarios siguientes expresan las reglas principales de HipoSim con la estructura **Dado–Cuando–Entonces**. El texto es compatible con el dialecto español de Gherkin y mantiene los identificadores funcionales utilizados en el informe.
 
-**Simulación hipotecaria sin registro — US01, US15 y TS06**
+**Simulación hipotecaria sin registro: US01, US15 y TS06**
 
 ```gherkin
 # language: es
@@ -155,7 +161,7 @@ Característica: Simulación hipotecaria básica
 ```
 <div style="page-break-after: always;"></div>
 
-**Bono del Buen Pagador — US05 y US15**
+**Bono del Buen Pagador: US05 y US15**
 
 ```gherkin
 # language: es
@@ -179,7 +185,7 @@ Característica: Evaluación del Bono del Buen Pagador
     Y conserva el monto financiado sin subsidio
 ```
 
-**Consentimiento para compartir la simulación — US21 y TS08**
+**Consentimiento para compartir la simulación: US21 y TS08**
 
 ```gherkin
 # language: es
@@ -207,7 +213,7 @@ Característica: Intercambio autorizado de simulaciones
 ```
 <div style="page-break-after: always;"></div>
 
-**Acceso y seguimiento de leads — US22, US23, US24, US25 y TS08**
+**Acceso y seguimiento de leads: US22, US23, US24, US25 y TS08**
 
 ```gherkin
 # language: es
@@ -238,7 +244,66 @@ Característica: Gestión segura de interesados inmobiliarios
     Y no expone datos personales ni financieros
 ```
 
-Para enlazar estos escenarios con la automatización, distinguimos la **especificación funcional** (archivo `.feature`), su **implementación ejecutable** (definiciones de pasos) y el **reporte de resultados**. Los escenarios aquí redactados constituyen especificaciones de aceptación; el informe actual no acredita todavía definiciones de pasos ejecutadas contra la API para cada uno de ellos. Esta distinción evita equiparar una historia redactada en Gherkin con una prueba automatizada que haya superado su ejecución.
+<div style="page-break-after: always;"></div>
+
+**Administración de parámetros: US09, US10 y US11**
+
+```gherkin
+# language: es
+@US09 @US10 @US11 @parameters
+Característica: Administración de parámetros del simulador
+  Como administrador de HipoSim
+  Quiero actualizar y previsualizar la tasa de referencia y los rangos del bono
+  Para mantener vigentes los valores sin publicar un cambio por error
+
+  Escenario: Actualización de la TEA de referencia
+    Dado que el administrador ingresa una TEA válida con su documento de respaldo
+    Cuando confirma la actualización
+    Entonces el sistema guarda el nuevo valor con su fecha de vigencia
+    Y registra el cambio en el historial
+
+  @pending
+  Escenario: Uso de la TEA guardada en las nuevas simulaciones
+    Dado que el administrador actualizó la TEA de referencia
+    Cuando se solicita una nueva simulación
+    Entonces el sistema la calcula con la TEA guardada
+
+  Escenario: TEA negativa o igual a cero
+    Dado que el administrador ingresa una TEA negativa o igual a cero
+    Cuando intenta confirmar la actualización
+    Entonces el sistema rechaza el valor
+    Y mantiene la TEA vigente
+
+  Escenario: Nuevos tramos del bono
+    Dado que la normativa cambia
+    Cuando el administrador ajusta los rangos de precio y los montos del bono
+    Entonces las nuevas simulaciones evalúan la elegibilidad con los nuevos tramos
+
+  Escenario: Previsualización sin publicar el cambio
+    Dado que la TEA vigente es 8,85 %
+    Y que el administrador propone una TEA de 9 %
+    Cuando solicita una previsualización
+    Entonces el sistema muestra la cuota anterior de S/ 1908,88 y la cuota nueva de S/ 1928,22 de la simulación estándar
+    Y no publica el cambio
+
+  Escenario: Acceso restringido al administrador
+    Dado que quien llama no ha iniciado sesión o tiene el rol de comprador o de asesor
+    Cuando intenta cambiar o previsualizar un parámetro
+    Entonces el sistema deniega el acceso
+    Y no guarda ningún cambio
+```
+
+La simulación estándar de la previsualización corresponde a una vivienda de **S/ 280 000**, con cuota inicial de **S/ 42 000**, plazo de **240 meses** y Bono del Buen Pagador. Las cuotas del ejemplo no incluyen seguros.
+
+El uso de la TEA guardada en las nuevas simulaciones forma parte del criterio de aceptación de US09 y **todavía no está implementado**: `POST /api/simulations` calcula con la TEA que envía el cliente, por eso ese escenario se marca como `@pending`. Los demás escenarios de este bloque tienen pruebas automatizadas (xUnit) en la API. El archivo `tests/acceptance/features/parameters.feature` y el documento `docs/bdd-and-static-analysis.md` del repositorio de la API detallan las pruebas que corresponden a cada escenario.
+
+Los escenarios BDD de HipoSim se encuentran especificados en archivos `.feature` mediante Gherkin. En el backend se documentaron escenarios para simulación hipotecaria, periodo de gracia, generación de reportes PDF y administración de parámetros financieros.
+
+El archivo `parameters.feature`, actualizado el 30 de noviembre de 2026, incorpora **13 escenarios de aceptación** relacionados con US09, US10 y US11: doce etiquetados como `@implemented` y uno como `@pending`. Los comportamientos implementados cuentan con trazabilidad hacia pruebas xUnit, incluidas las clases `ParametersEndpointTests`, `ParameterUpdatesTests` y `ParameterPreviewTests`.
+
+Los archivos `.feature` no se ejecutan automáticamente mediante Reqnroll o SpecFlow. La etiqueta `@implemented` identifica escenarios cuya verificación está relacionada con pruebas xUnit documentadas, por lo que no debe interpretarse como evidencia de una ejecución automatizada de Gherkin.
+
+Esta trazabilidad permite relacionar los criterios de aceptación con las verificaciones técnicas sin confundir la especificación de comportamiento con su ejecución.
 
 Las reglas de privacidad se consideran transversales: el consentimiento tiene que ser explícito, la identidad del comprador debe estar autenticada para compartir y el asesor solamente puede acceder a los leads para los que posee autorización. Así preservamos la finalidad informativa de HipoSim y el tratamiento responsable de los datos personales descrito en la Ley N.° 29733.
 
@@ -271,7 +336,7 @@ Las pruebas de sistema abarcan el comportamiento completo de los productos digit
 
 ## **6.2. Static Code Analysis & Verification**
 
-Complementamos las pruebas con análisis estático en cada producto. En la aplicación Android y en el portal web, el análisis se ejecuta en cada Pull Request dentro de la integración continua; en la API lo ejecutamos sobre la integración de las ramas del Sprint 3 con las herramientas del SDK de .NET 9.
+Complementamos las pruebas con análisis estático en cada producto. En la aplicación Android y en el portal web, el análisis se ejecuta en cada Pull Request dentro de la integración continua; en la API se realizaron verificaciones documentadas durante los Sprints 3 y 4, utilizando herramientas del SDK de .NET 9.
 
 ### **6.2.1. Coding Standard & Code Conventions**
 
@@ -284,24 +349,40 @@ Complementamos las pruebas con análisis estático en cada producto. En la aplic
 
 ### **6.2.2. Code Quality & Code Security**
 
-Resultados del análisis estático de la API, medidos el 9 de noviembre de 2026 sobre la integración de las ramas de US03 y TS03 (documento `docs/bdd-and-static-analysis.md` del repositorio de la API):
+El análisis estático de la API fue actualizado el **30 de noviembre de 2026** sobre el commit `f1a65a0` de `develop`, utilizando el SDK de .NET 9.0.321. Los resultados se contrastaron con la medición del 9 de noviembre para identificar cambios en la calidad del código.
 
-| Revisión | Comando | Resultado |
-|---|---|---|
-| Compilación con analizadores por defecto | `dotnet build` | 0 advertencias y 0 errores |
-| Analizadores de .NET en modo Recommended | `dotnet build -p:AnalysisMode=Recommended` | 179 advertencias y 0 errores |
-| Formato | `dotnet format --verify-no-changes` | 651 hallazgos (621 de espacios en blanco y 30 sugerencias de estilo) |
-| Paquetes con vulnerabilidades conocidas | `dotnet list package --vulnerable --include-transitive` | Ninguno, incluido QuestPDF 2026.9.1 |
-| Paquetes en desuso | `dotnet list package --deprecated` | Solo `xunit 2.9.2`, marcado como Legacy |
+| Verificación | 09/11/2026 | 30/11/2026 |
+|---|---:|---:|
+| Compilación por defecto: errores | 0 | 0 |
+| Compilación por defecto: advertencias | 0 | 0 |
+| Analizadores .NET Recommended | 179 advertencias | 258 advertencias |
+| Hallazgos de `dotnet format` | 651 | 691 |
+| Paquetes con vulnerabilidades conocidas | 0 | 0 |
+| Paquetes en desuso | `xunit 2.9.2` | `xunit 2.9.2` |
 
-| Hallazgo | Cantidad | Decisión |
+La medición más reciente identificó **258 advertencias de analizadores**, principalmente relacionadas con convenciones de nomenclatura en las pruebas unitarias. Asimismo, `dotnet format` reportó **691 hallazgos**, distribuidos en 646 observaciones de espacios en blanco y 45 sugerencias de estilo y calidad.
+
+**Clasificación y tratamiento de hallazgos**
+
+| Hallazgo | Cantidad | Interpretación y decisión |
 |---|---:|---|
-| CA1707, guiones bajos en nombres de pruebas | 166 | Aceptado: es la convención `Metodo_Cuando_Resultado` de las pruebas. |
-| CA1305, conversión de texto sin cultura | 7 | Pendiente de riesgo bajo: se corrige con `CultureInfo.InvariantCulture` en las pruebas afectadas. |
-| CA1822, CA1859, CA1869 y CA1050 | 6 | Aceptados: sugerencias de estilo o rendimiento sin efecto funcional. |
-| Espacios en blanco en `HipoSim.Api` y sus pruebas | 621 | Se corrigen con `dotnet format whitespace`; ninguno está en el motor financiero. |
+| CA1707: guiones bajos en nombres de pruebas | 241 | Aceptado por corresponder a convenciones descriptivas de las pruebas. |
+| CA1305: conversiones sin cultura explícita | 7 | Riesgo bajo; se recomienda utilizar `CultureInfo.InvariantCulture`. |
+| CA1861: arreglos constantes | 3 | Aceptado en migraciones generadas por Entity Framework Core. |
+| CA1848: registro de mensajes | 1 | Sugerencia de rendimiento aceptada. |
+| Otras reglas CA | 6 | Observaciones de estilo o rendimiento sin fallos funcionales acreditados. |
+| Espacios en blanco | 646 | Corrección recomendada mediante `dotnet format whitespace`. |
+| Sugerencias de formato y estilo | 45 | Recomendaciones de calidad, sin impacto funcional demostrado. |
 
-No se encontraron vulnerabilidades en las dependencias. Entre las medidas de seguridad verificadas por las pruebas están el rechazo de solicitudes sin token (401) o de otro rol (403), el límite de solicitudes por IP en el formulario de contacto y en los eventos de uso, y el rechazo de propiedades con nombres de datos personales en `POST /api/events`. Como limitación, no ejecutamos un analizador de seguridad dedicado (por ejemplo CodeQL); queda como mejora para el Sprint 4, junto con la ejecución de estos análisis en la integración continua de la API.
+Entre ambas mediciones se sumaron 79 advertencias en modo Recommended; 75 de ellas son CA1707 de pruebas nuevas. En formato se sumaron 25 hallazgos de espacios en blanco y 15 sugerencias de estilo. Los 25 de espacios en blanco y 7 de las sugerencias están en el código y las pruebas de los parámetros de administración.
+
+Las pruebas de seguridad funcional verifican el rechazo de solicitudes sin autenticación (HTTP 401) o sin autorización suficiente (HTTP 403). Asimismo, se documentaron controles de limitación de solicitudes y restricciones para evitar el registro de datos personales en los eventos de uso. Estas comprobaciones complementan la revisión de dependencias, aunque no sustituyen un análisis especializado de seguridad del código.
+
+La ausencia de errores de compilación y de vulnerabilidades conocidas en los paquetes revisados constituye un resultado favorable. Sin embargo, los hallazgos de formato evidencian oportunidades de mejora en la uniformidad del código.
+
+La revisión no incluyó herramientas específicas de análisis de seguridad como CodeQL o SonarCloud. Asimismo, los análisis estáticos de la API se ejecutaron manualmente y no formaban parte de su integración continua en el corte documentado.
+
+**Fuente técnica:** `docs/bdd-and-static-analysis.md`, sección 2, repositorio `hiposim-backEnd`.
 
 <div style="page-break-after: always;"></div>
 
@@ -348,87 +429,58 @@ Las respuestas obtenidas permitirán identificar oportunidades de mejora relacio
 
 ### **6.3.2. Registro de entrevistas**
 
-En esta sección se registrarán las entrevistas de validación correspondientes a los segmentos objetivo de HipoSim, con la finalidad de evaluar la usabilidad, claridad y utilidad de las funcionalidades implementadas.
+En esta sección se documentan las entrevistas de validación realizadas con los segmentos objetivo de HipoSim, para evaluar la usabilidad, claridad y utilidad de sus funcionalidades.
+
 
 #### **Segmento 1: Comprador de Primera Vivienda**
 
-<table>
-    <thead>
-        <tr>
-            <th colspan="2">Entrevista #1</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Nombre</td>
-            <td>Pendiente </td>
-        </tr>
-        <tr>
-            <td>Apellido</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Edad</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Evidencia</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Link</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Duración de la entrevista</td>
-            <td> Pendiente </td>
-        </tr>
-        <tr>
-            <td>Resumen</td>
-            <td> Pendiente</td>
-        </tr>
-    </tbody>
-</table>
+Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 2026, utilizando la aplicación móvil de HipoSim en un entorno local. Para facilitar la interacción y respetar la comodidad de los participantes, no se efectuaron grabaciones audiovisuales. Los resultados experimentales se desarrollan en el Capítulo VIII.
 
-<div style="page-break-after: always;"></div>
+##### Entrevista #1: César Honorio
 
-<table>
-    <thead>
-        <tr>
-            <th colspan="2">Entrevista #2</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Nombre</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Apellido</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Edad</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Evidencia</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Link</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Duración de la entrevista</td>
-            <td>Pendiente</td>
-        </tr>
-        <tr>
-            <td>Resumen</td>
-            <td>Pendiente</td>
-        </tr>
-    </tbody>
-</table>
+| Campo | Descripción |
+|---|---|
+| Nombre | César |
+| Apellido | Honorio|
+| Edad | 23 años |
+| Evidencia | Registro descriptivo de entrevista presencial |
+| Duración | 7:10 min |
+| Resumen | Evaluó una simulación de S/ 280 000 y destacó la sencillez del formulario y la comparación de cuotas. Presentó dudas sobre la TCEA y los requisitos del Bono del Buen Pagador. Se identificó la necesidad de incorporar explicaciones financieras más claras. |
+
+##### Entrevista #2: Gustavo Honorio
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Gustavo |
+| Apellido | Honorio |
+| Edad | 24 años |
+| Evidencia | Registro descriptivo de entrevista presencial |
+| Duración | 5:39 min |
+| Resumen | Consideró la aplicación sencilla y cómoda. Comparó alternativas hipotecarias, identificó una cuota mensual de S/ 943,15 y reconoció empates entre valores mínimos. Valoró la claridad de los resultados y el resaltado mediante colores. |
+
+##### Entrevista #3: Alec Azcarruz
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Alec |
+| Apellido | Azcarruz |
+| Edad | 25 años |
+| Evidencia | Registro descriptivo de entrevista presencial |
+| Duración | 6:41 min |
+| Resumen | Realizó tres simulaciones y consideró claro el proceso de interacción. Comparó las cuotas de distintas viviendas, pero presentó dificultades para comprender la amortización, los intereses y la TCEA. Sugirió incluir explicaciones financieras y características de los inmuebles. |
+
+##### Entrevista #4: Dannfer Marrufo
+
+| Campo | Descripción |
+|---|---|
+| Nombre | Dannfer |
+| Apellido | Marrufo |
+| Edad | 21 años |
+| Evidencia | Registro descriptivo de entrevista presencial |
+| Duración | 9:27 min|
+| Resumen | Destacó la facilidad de simulación y comparó alternativas según cuota mensual y costo total. Identificó que los valores mínimos podían corresponder a escenarios distintos y reconoció empates. Recomendó mejorar la presentación visual y los colores de la aplicación. |
+
+**Síntesis de resultados:** Los cuatro entrevistados valoraron favorablemente la experiencia de uso y realizaron comparaciones hipotecarias. Dos expresaron dudas financieras y dos reconocieron empates de manera explícita. Estos hallazgos se analizan en la sección 8.4.1.
 
 <div style="page-break-after: always;"></div>
 
@@ -588,42 +640,41 @@ Para esta evaluación se consideran los principios de usabilidad de Jakob Nielse
 - Descargar el reporte de una simulación.
 - Consultar y gestionar las solicitudes de compradores interesados desde la plataforma web.
 
+
 **Escala de severidad**
 
-<table>
-    <thead>
-        <tr>
-            <th colspan="5">Escala de severidad</th>
-        </tr>
-        <tr>
-            <th>1</th>
-            <th>2</th>
-            <th>3</th>
-            <th>4</th>
-            <th>5</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>No tan grave</td>
-            <td>Leve</td>
-            <td>Moderado</td>
-            <td>Grave</td>
-            <td>Muy grave</td>
-        </tr>
-    </tbody>
-</table>
+Para clasificar los problemas identificados durante la evaluación heurística se utiliza una escala de cuatro niveles. La severidad se determina considerando el impacto del problema en las tareas del usuario, su persistencia y la posibilidad de que genere errores de interpretación o impida completar una operación.
+
+| Nivel | Clasificación | Descripción |
+|---|---|---|
+| 1 | Cosmético | Problema visual que no impide completar la tarea y cuya corrección tiene baja urgencia. |
+| 2 | Menor | Dificultad de usabilidad que afecta la claridad o comodidad de la interacción, pero permite completar la tarea. |
+| 3 | Mayor | Problema que puede ocasionar errores de interpretación, afectar decisiones del usuario o dificultar considerablemente una tarea. |
+| 4 | Crítico | Problema que impide completar una tarea esencial o genera un riesgo grave para el uso correcto de la plataforma. |
+
+La clasificación corresponde a una valoración heurística preliminar. Los resultados de las sesiones de validación podrán utilizarse posteriormente para revisar las prioridades de corrección.
+
+
 
 **Tabla de resumen**
 
-La siguiente tabla presenta los problemas preliminares identificados durante las pruebas técnicas de la aplicación móvil. La severidad asignada corresponde a una valoración inicial del equipo y podrá actualizarse después de las entrevistas de validación.
+La siguiente tabla presenta los problemas identificados durante la revisión de la aplicación móvil HipoSim. La severidad se asignó considerando el impacto potencial de cada problema sobre la comprensión financiera, la consistencia visual y la ejecución de las tareas del comprador.
 
-| #Orden | Problema | Escala de severidad | Heurística evaluada | Estado |
+| #Orden | Problema | Severidad (1–4) | Heurística evaluada | Estado |
 |---|---|---|---|---|
-| #1 | Redondeo de los importes monetarios en la comparación de escenarios. | 3 | Consistencia y estándares | Corregido |
-| #2 | Resaltado de un único escenario cuando existen valores mínimos empatados. | 3 | Consistencia y estándares | Corregido |
-| #3 | Distribución de importes extensos en varias líneas al comparar tres escenarios. | 2 | Diseño estético y minimalista | Pendiente |
-| #4 | Diferencia de precisión monetaria entre la lista de escenarios y la pantalla de comparación. | 2 | Consistencia y estándares | Pendiente |
+| #1 | Redondeo de los importes monetarios en la comparación de escenarios. | 3 (Mayor) | Consistencia y estándares | Corregido |
+| #2 | Resaltado de un único escenario cuando existen valores mínimos empatados. | 3 (Mayor) | Consistencia y estándares | Corregido |
+| #3 | Distribución de importes extensos en varias líneas al comparar tres escenarios. | 2 (Menor) | Diseño estético y minimalista | Pendiente |
+| #4 | Diferencia de precisión monetaria entre la lista de escenarios y la pantalla de comparación. | 2 (Menor) | Consistencia y estándares | Pendiente |
+
+**Justificación de las severidades**
+
+- **Problema #1, severidad 3:** el redondeo podía ocultar diferencias pequeñas entre escenarios, afectando la interpretación de importes financieros.
+- **Problema #2, severidad 3:** el resaltado de una sola alternativa podía inducir al comprador a identificar incorrectamente el escenario con menor valor.
+- **Problema #3, severidad 2:** la distribución de importes en varias líneas dificulta la lectura, pero no se ha acreditado que impida completar la comparación.
+- **Problema #4, severidad 2:** la diferencia de formato entre pantallas afecta la consistencia y puede generar dudas; su impacto efectivo deberá contrastarse durante las pruebas con usuarios.
+
+Los niveles reflejan la valoración inicial del equipo y no constituyen resultados cuantitativos de las entrevistas.
 
 <div style="page-break-after: always;"></div>
 
@@ -696,3 +747,466 @@ La siguiente tabla presenta los problemas preliminares identificados durante las
 <div align="center">
     <img src="../assets/10-chapter-6/heuristic-evaluation/Heuristica2.png" width="350">
 </div>
+
+
+<div style="page-break-after: always;"></div>
+
+## **6.4. Auditoría de Experiencias de Usuario**
+
+En esta sección se registra la auditoría cruzada de experiencias de usuario entre equipos del curso. AuraCode audita el producto de otro equipo (auditoría realizada) con el formato de evaluación de User Experience según heurísticas del Anexo D del enunciado, que cubre usabilidad, diseño inclusivo y arquitectura de información, y la escala de severidad de 1 a 4.
+
+### **6.4.1. Auditoría realizada**
+
+#### **6.4.1.1. Información del grupo auditado**
+
+| Campo | Detalle |
+|---|---|
+| Nombre del equipo (startup) | IoTech |
+| Nombre del producto | QualiTrack |
+| NRC | 9104 |
+| Integrantes | Calvo Yalan, Renato Guillermo; Becerra Ttito, Felix Orlando; Quiroz Caceres, Adrian; Huapaya Galindo, Dyron; Ruiz Madrid, Billy Jake |
+| Productos auditados | Landing Page y Frontend Web Application (pantallas públicas y con sesión iniciada como Quality manager) |
+| URL de los productos | Landing Page: https://experimentos-1asi0732-2620-9104.github.io/Qualitrack-LandingPage/ <br> Web Application: https://qualitrack-iotech.web.app |
+
+#### **6.4.1.2. Cronograma de auditoría realizada**
+
+| Actividad | Fecha | Hora | Modalidad | Responsable de AuraCode |
+|---|---|---|---|---|
+| Definición de alcance y tareas a evaluar | 2026-12-02 | 10:59 | Sin reunión: alcance definido a partir de las URL del informe del Avance 2 de IoTech | Bautista Rivera, Jose Diego |
+| Sesión de evaluación: Landing Page y pantallas públicas | 2026-12-02 | 11:04 a 11:11 | Remota, sobre los productos publicados | Bautista Rivera, Jose Diego |
+| Sesión de evaluación: aplicación web con sesión iniciada | 2026-12-02 | 11:34 a 11:39 | Remota, con la cuenta de prueba de rol Quality manager facilitada por Huapaya Galindo, Dyron | Bautista Rivera, Jose Diego |
+| Consolidación y envío del informe | 2026-12-02 | Según la hora del correo | Correo electrónico a IoTech | Bautista Rivera, Jose Diego |
+
+#### **6.4.1.3. Contenido de auditoría realizada**
+
+**UX Heuristics & Principles Evaluation** (Usability, Inclusive Design e Information Architecture)
+
+| Campo | Detalle |
+|---|---|
+| Carrera | Ingeniería de Software |
+| Curso | Diseño de Experimentos de Ingeniería de Software |
+| NRC | 9104 |
+| Profesor | Noriega Melendez, Julio Manuel |
+| Auditor | AuraCode (Bautista Rivera, Jose Diego) |
+| Cliente(s) | IoTech: Huapaya Galindo, Dyron |
+| Site o app a evaluar | QualiTrack: Landing Page y Frontend Web Application |
+
+**Tareas a evaluar.** El alcance de esta evaluación incluye la revisión de la usabilidad de las siguientes tareas:
+
+1. Conocer la propuesta de valor y las características en el Landing Page, en escritorio y en celular.
+2. Navegar entre secciones del Landing Page desde el menú, en escritorio y en celular.
+3. Comparar los planes mensual y anual.
+4. Pasar del Landing Page a la aplicación web con los botones "Comenzar", "Empieza ahora" y "Obtener Plan".
+5. Cambiar el idioma (ES/EN) en el Landing Page y en la aplicación web.
+6. Iniciar sesión (validación de campos vacíos) y abrir la recuperación de contraseña.
+7. Crear una cuenta de QA Manager / Supervisor (validación de campos vacíos).
+8. Revisar el estado del laboratorio en el dashboard, en inglés y en español.
+9. Revisar las alertas activas, abrir el detalle de una alerta y consultar los perfiles ambientales que definen sus límites.
+10. Consultar los lotes de producción y el detalle de un lote.
+11. Consultar el inventario de materias primas y el personal del laboratorio.
+12. Revisar las notificaciones, el generador de reportes y el registro de auditoría.
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Acciones que modifican datos del laboratorio: atender o resolver alertas, liberar o rechazar lotes, registrar equipos, materiales o personal, cambiar umbrales y generar reportes.
+2. La aplicación móvil, que IoTech distribuye por Firebase App Distribution solo a su grupo de testers.
+3. El envío real de formularios públicos: no se creó ninguna cuenta ni se solicitó ningún código de recuperación.
+
+**Tabla resumen**
+
+| # | Problema | Severidad | Heurística o principio violado |
+|---|---|---|---|
+| 1 | En el celular, el menú hamburguesa del Landing Page no se abre. | 3 | Usability: Libertad y control del usuario |
+| 2 | El botón del menú en celular no se puede usar con teclado ni tiene nombre accesible. | 3 | Inclusive Design: Proporciona experiencias comparables |
+| 3 | Los botones del Landing Page llevan a una versión antigua de la aplicación web. | 3 | Usability: Consistencia y estándares |
+| 4 | El enlace "Cómo Funciona" del pie de página no lleva a ningún contenido. | 2 | Information Architecture: Is it usable? |
+| 5 | Los textos alternativos de las imágenes describen escenas distintas y están en inglés. | 2 | Inclusive Design: Proporciona experiencias comparables |
+| 6 | Jerarquía de encabezados irregular (tres `h1`) y sin región `main`. | 2 | Inclusive Design: Prioriza el contenido |
+| 7 | El registro no muestra los requisitos de la contraseña ni pide aceptar Términos y Privacidad. | 2 | Usability: Prevención de errores |
+| 8 | El ahorro anual anunciado (15 %) no coincide con los precios mostrados. | 1 | Usability: Consistencia y estándares |
+| 9 | El teléfono de contacto parece un número de ejemplo y no se puede marcar desde el enlace. | 1 | Information Architecture: Is it findable? |
+| 10 | El pie de página muestra "ClosedSource" como titular, no IoTech ni QualiTrack. | 1 | Usability: Consistencia y estándares |
+| 11 | El registro de auditoría no muestra ningún registro, aunque hay acciones registradas en las alertas. | 3 | Usability: Visibilidad del estado del sistema |
+| 12 | Las variables de las alertas aparecen como códigos internos sin traducir (HUMIDITY, AIR_QUALITY). | 2 | Usability: Relación entre el sistema y el mundo real |
+| 13 | Las alertas muestran solo el límite crítico, así que una desviación de advertencia parece estar dentro del límite. | 2 | Usability: Visibilidad del estado del sistema |
+| 14 | Hay alertas activas duplicadas para el mismo equipo, variable y valor. | 2 | Usability: Consistencia y estándares |
+| 15 | Un mismo equipo aparece en ambientes distintos según la alerta o la pantalla. | 2 | Usability: Consistencia y estándares |
+| 16 | En pantallas angostas, el panel de notificaciones se sale por la izquierda y corta el texto. | 2 | Inclusive Design: Proporciona experiencias comparables |
+| 17 | El panel de notificaciones repite el mismo mensaje varias veces. | 1 | Usability: Diseño estético y minimalista |
+| 18 | El gráfico de telemetría usa coma decimal mientras el resto de la interfaz usa punto. | 1 | Usability: Consistencia y estándares |
+| 19 | En lotes, el orden "Newest first" convive con un selector "Order: Ascending" deshabilitado. | 1 | Usability: Consistencia y estándares |
+
+<div style="page-break-after: always;"></div>
+
+**Descripción de problemas**
+
+**Problema #1: En el celular, el menú hamburguesa del Landing Page no se abre.**
+
+- **Severidad:** 3.
+- **Heurística violada:** Usability: Libertad y control del usuario.
+- **Problema:** con un ancho de 375 px, al tocar el ícono de menú no aparece ninguna opción (Inicio, Características, Beneficios, Nosotros, Planes) y el usuario solo puede desplazarse. El script agrega la clase `active` al elemento `nav.navbar`, pero la hoja de estilos solo muestra el menú cuando la tiene el contenedor `.menu-wrapper`, que sigue oculto.
+- **Recomendación:** aplicar la clase `active` a `.menu-wrapper`, o ajustar el selector del CSS, y comprobarlo en un celular real.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/02-landing-movil-menu-no-abre.jpg" width="260">
+</div>
+
+**Problema #2: El botón del menú en celular no se puede usar con teclado ni tiene nombre accesible.**
+
+- **Severidad:** 3.
+- **Heurística violada:** Inclusive Design: Proporciona experiencias comparables.
+- **Problema:** el ícono de menú es un `div` sin `role`, sin `tabindex` y sin `aria-label`. No recibe el foco del teclado y un lector de pantalla no lo anuncia, así que la navegación en celular queda fuera de alcance para quien no usa el tacto.
+- **Recomendación:** usar un `button` con `aria-label` y `aria-expanded`, y actualizar este último al abrir y cerrar el menú.
+
+**Problema #3: Los botones del Landing Page llevan a una versión antigua de la aplicación web.**
+
+- **Severidad:** 3.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** "Comenzar", "Empieza ahora", "Obtener Plan Estándar" y "Obtener Plan Enterprise" apuntan a https://qualitrack-experimentos-2620.web.app/, publicada por última vez el 19 de septiembre de 2026. El informe de IoTech indica que la aplicación vigente es https://qualitrack-iotech.web.app, publicada el 1 de diciembre de 2026. La versión antigua todavía ofrece crear una cuenta de "Lab Operator", opción que la vigente ya no tiene, por lo que el visitante entra a un producto distinto del que se describe.
+- **Recomendación:** apuntar todos los botones a la URL vigente y retirar o redirigir el despliegue antiguo.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/04-web-antigua-enlazada-desde-landing.jpg" width="520">
+</div>
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/03-web-actual-inicio.jpg" width="520">
+</div>
+
+<div style="page-break-after: always;"></div>
+
+**Problema #4: El enlace "Cómo Funciona" del pie de página no lleva a ningún contenido.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Information Architecture: Is it usable?
+- **Problema:** el enlace tiene `href="#"`; al pulsarlo, la página vuelve al inicio en lugar de mostrar una explicación del funcionamiento.
+- **Recomendación:** crear la sección correspondiente o quitar el enlace.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/06-landing-pie.jpg" width="520">
+</div>
+
+**Problema #5: Los textos alternativos de las imágenes describen escenas distintas y están en inglés.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Inclusive Design: Proporciona experiencias comparables.
+- **Problema:** la imagen principal muestra a dos farmacéuticas revisando inventario con una tabla de apuntes, pero su texto alternativo dice "A pharmaceutical scientist in a white lab coat monitors industrial equipment...". En la sección de beneficios, la imagen de una sola farmacéutica de brazos cruzados se describe como "A quality assurance team in a pharmaceutical facility monitors production parameters on multiple screens...". Además, los textos alternativos están en inglés aunque la página esté en español.
+- **Recomendación:** describir lo que realmente muestra cada imagen y traducir el texto alternativo junto con el resto del contenido.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/01-landing-inicio.jpg" width="520">
+</div>
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/07-landing-beneficios-alt.jpg" width="520">
+</div>
+
+<div style="page-break-after: always;"></div>
+
+**Problema #6: Jerarquía de encabezados irregular (tres `h1`) y sin región `main`.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Inclusive Design: Prioriza el contenido.
+- **Problema:** la página tiene tres `h1` ("El Futuro de la Gestión de Calidad Farmacéutica", "Lo que ofrecemos" y "Nuestro Equipo") y salta niveles de encabezado. Tampoco tiene un elemento `main`, solo `header`, `nav` y `footer`, de modo que quien navega con lector de pantalla no obtiene un esquema claro del contenido.
+- **Recomendación:** dejar un único `h1`, ordenar los niveles sin saltos y envolver el contenido principal en `main`.
+
+**Problema #7: El registro no muestra los requisitos de la contraseña ni pide aceptar Términos y Privacidad.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Prevención de errores.
+- **Problema:** el formulario "Crear Cuenta" solo indica que los campos son obligatorios después de enviarlo vacío y no informa de antemano qué reglas debe cumplir la contraseña. Tampoco incluye un enlace ni una casilla para aceptar los Términos de Servicio y la Política de Privacidad, aunque el Landing Page sí los publica.
+- **Recomendación:** mostrar las reglas de la contraseña bajo el campo desde el inicio y agregar la aceptación de Términos y Privacidad antes de crear la cuenta.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/05-web-registro-validacion.jpg" width="520">
+</div>
+
+**Problema #8: El ahorro anual anunciado (15 %) no coincide con los precios mostrados.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** con la opción "Anual", el Plan Estándar cuesta $1,990 frente a 12 × $199 = $2,388, y el Plan Enterprise $5,990 frente a 12 × $599 = $7,188. En ambos casos el ahorro es de 16.7 %, pero la página indica "Ahorra 15% anualmente".
+- **Recomendación:** corregir el porcentaje o los precios para que coincidan.
+
+**Problema #9: El teléfono de contacto parece un número de ejemplo y no se puede marcar desde el enlace.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Information Architecture: Is it findable?
+- **Problema:** el pie de página muestra "+51 (1) 234-5678", con la forma de un número de relleno, y no es un enlace `tel:`, por lo que en el celular no se puede llamar con un toque.
+- **Recomendación:** publicar un número real, o retirarlo, y usar un enlace `tel:`.
+
+**Problema #10: El pie de página muestra "ClosedSource" como titular, no IoTech ni QualiTrack.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** el aviso indica "Copyright © 2026 ClosedSource", un nombre que no aparece en el resto del producto, donde la startup es IoTech y el producto QualiTrack.
+- **Recomendación:** usar el nombre de la startup en el aviso de derechos.
+
+<div style="page-break-after: always;"></div>
+
+**Problema #11: El registro de auditoría no muestra ningún registro, aunque hay acciones registradas en las alertas.**
+
+- **Severidad:** 3.
+- **Heurística violada:** Usability: Visibilidad del estado del sistema.
+- **Problema:** en Reports & KPIs, la pestaña "Audit log" muestra "No audit records found for the selected criteria." sin ningún filtro aplicado, y el resultado no cambia al pulsar "Search..." con los filtros vacíos. Sin embargo, el laboratorio sí tiene acciones registradas: por ejemplo, la alerta #7 indica que Andrea Salazar Vega la tomó el 1 de octubre de 2026, y su detalle lista acciones automáticas ejecutadas. El mensaje sugiere un problema de filtros cuando no hay ninguno, y la trazabilidad que promete el Landing Page no se puede consultar.
+- **Recomendación:** mostrar por defecto los registros más recientes, y, si la lista está vacía, explicar si se debe a que no hay datos o a un error al cargarlos.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/11-web-registro-auditoria-vacio.jpg" width="380">
+</div>
+
+**Problema #12: Las variables de las alertas aparecen como códigos internos sin traducir (HUMIDITY, AIR_QUALITY).**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Relación entre el sistema y el mundo real.
+- **Problema:** en el bloque "Alertas por atender" del dashboard, las variables se muestran como "HUMIDITY", "LUMINOSITY" y "AIR_QUALITY", con mayúsculas y guion bajo, incluso con la interfaz en español. En la página de alertas la misma variable sí aparece como "Humidity" o "Air quality", por lo que el dashboard es inconsistente con el resto del producto.
+- **Recomendación:** traducir las variables con el mismo diccionario que usa la página de alertas.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/08-web-alertas-codigos-sin-traducir.jpg" width="420">
+</div>
+
+**Problema #13: Las alertas muestran solo el límite crítico, así que una desviación de advertencia parece estar dentro del límite.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Visibilidad del estado del sistema.
+- **Problema:** la alerta #7 (Temperature · Contenedor PT-B1) muestra "limit 30 °C" y, a la vez, "Last deviation 25.1 °C". En el perfil ambiental del contenedor el rango normal es de 15 a 25 °C y el crítico llega a 30 °C, así que 25.1 °C es una desviación de advertencia; pero como la tarjeta solo muestra el límite crítico, el usuario ve una "desviación" por debajo del límite y no entiende por qué lo es. Ocurre lo mismo en otras alertas, como "Last deviation 601 ppm" con "limit 900 ppm".
+- **Recomendación:** mostrar el rango normal y el crítico, e indicar el nivel (advertencia o crítico) de cada desviación.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/09-web-detalle-alerta-limite.jpg" width="420">
+</div>
+
+<div style="page-break-after: always;"></div>
+
+**Problema #14: Hay alertas activas duplicadas para el mismo equipo, variable y valor.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** la lista de alertas activas tiene dos tarjetas "Temperature · Contenedor MP-A1" (alertas #13 y #14), ambas con 27 °C, límite de 25 °C y abiertas "yesterday", y dos tarjetas "Humidity · Refrigerador CF-01" (#16 y #17), ambas con 82 %RH y abiertas hace 21 horas. Cada una tiene su propio botón "Register attention", por lo que dos personas podrían atender el mismo problema por separado.
+- **Recomendación:** agrupar las desviaciones de un mismo equipo y variable en una sola alerta abierta.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/10-web-alertas-duplicadas.jpg" width="420">
+</div>
+
+**Problema #15: Un mismo equipo aparece en ambientes distintos según la alerta o la pantalla.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** "Contenedor PT-B1" figura en "ALM-PT-01 · Almacén de producto terminado" en la alerta de temperatura #7, pero en "ALM-MP-01 · Almacén de materias primas" en su alerta de humedad y en la pantalla de perfiles ambientales. Lo mismo ocurre con "Refrigerador CF-01", que aparece en "CAD-FRIO-01 · Cámara de cadena de frío" y en "ALM-MP-01". Si el equipo cambió de ambiente, la interfaz no lo indica, y el usuario no sabe dónde está físicamente.
+- **Recomendación:** mostrar la ubicación vigente del equipo y, si fue trasladado, indicar en la alerta el ambiente en que se encontraba cuando se abrió.
+
+**Problema #16: En pantallas angostas, el panel de notificaciones se sale por la izquierda y corta el texto.**
+
+- **Severidad:** 2.
+- **Heurística violada:** Inclusive Design: Proporciona experiencias comparables.
+- **Problema:** con un ancho de ventana de 603 px, el panel que se abre desde la campana mide 380 px y empieza 95 px fuera de la pantalla, así que el título "Notifications" y el inicio de cada mensaje quedan cortados.
+- **Recomendación:** limitar el ancho del panel al de la ventana o mostrarlo a pantalla completa en dispositivos angostos.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/12-web-notificaciones-cortadas.jpg" width="380">
+</div>
+
+<div style="page-break-after: always;"></div>
+
+**Problema #17: El panel de notificaciones repite el mismo mensaje varias veces.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Diseño estético y minimalista.
+- **Problema:** de las 15 notificaciones visibles en el panel, solo 11 son distintas; por ejemplo, "The alert of Temperature in Cámara de cadena de frío deviated again (critical): 21.5 °C." aparece cuatro veces entre las 19 y las 21 horas previas. La repetición oculta las notificaciones nuevas y favorece que se ignoren.
+- **Recomendación:** agrupar las desviaciones repetidas de una misma alerta en una sola notificación con un contador.
+
+**Problema #18: El gráfico de telemetría usa coma decimal mientras el resto de la interfaz usa punto.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** en el dashboard, el eje del gráfico muestra "26,80" y "26,70", mientras que la lectura y el resumen del mismo bloque muestran "26.7 °C" y "Máx 26.8 °C", en inglés y en español. Además, la escala del eje va de 26.70 a 26.80 °C, por lo que una variación de 0.1 °C se ve como una caída brusca.
+- **Recomendación:** usar el mismo formato numérico del idioma elegido en todo el bloque y fijar una escala mínima para que variaciones pequeñas no parezcan abruptas.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/13-web-grafico-decimales.jpg" width="420">
+</div>
+
+**Problema #19: En lotes, el orden "Newest first" convive con un selector "Order: Ascending" deshabilitado.**
+
+- **Severidad:** 1.
+- **Heurística violada:** Usability: Consistencia y estándares.
+- **Problema:** en Production Batches, el criterio "Sort by: Newest first" ya define el orden, pero junto a él aparece "Order: Ascending" deshabilitado, lo que sugiere un orden contrario al que se muestra.
+- **Recomendación:** ocultar el selector de orden cuando el criterio ya lo incluye, o dejar un solo control.
+
+<div align="center">
+    <img src="../assets/10-chapter-6/ux-audit/14-web-lotes-orden.jpg" width="380">
+</div>
+
+**Aspectos positivos observados**
+
+- La aplicación web valida los campos vacíos de inicio de sesión y registro con mensajes claros junto a cada campo.
+- El cambio de idioma funciona en el Landing Page y en la aplicación web, incluido el atributo `lang` del documento y el título de la pestaña.
+- Los botones para mostrar la contraseña tienen nombre accesible ("Mostrar contraseña") y los campos tienen etiqueta y `autocomplete`.
+- Las pantallas públicas de la aplicación web se adaptan a 375 px sin desplazamiento horizontal.
+- Las tarjetas de alertas muestran el valor, el límite, la variación y el responsable de un vistazo, con color según la severidad.
+- El detalle de una alerta guía el siguiente paso con acciones correctivas sugeridas y exige notas de al menos 10 caracteres para resolverla.
+- El inventario rotula cada cantidad (stock utilizable, balance físico y stock mínimo) y el generador de reportes describe el contenido de cada tipo de reporte antes de generarlo.
+
+
+### **6.4.2. Auditoría recibida**
+
+Esta sección documenta la evaluación heurística recibida sobre HipoSim, correspondiente al proceso de auditoría cruzada del curso Diseño de Experimentos de Ingeniería de Software. El informe recibido, actualizado el 30 de noviembre de 2026, examina la Landing Page, la aplicación móvil Android y el portal web de asesores.
+
+Se registran los hallazgos, sus niveles de severidad y las recomendaciones de mejora, diferenciando la evaluación externa de las verificaciones y subsanaciones realizadas por AuraCode.
+
+#### **6.4.2.1. Información del grupo auditor**
+
+| Campo | Detalle |
+|---|---|
+| Equipo auditado | AuraCode |
+| Producto auditado | HipoSim |
+| NRC | 9104 |
+| Equipo que remitió el documento | TuxSquad, sujeto a confirmación de autoría |
+| Documento recibido | Evaluación heurística de UX – HipoSim (AV2) |
+| Versión del documento | 30 de noviembre de 2026 |
+| Productos evaluados | Landing Page, aplicación Android y portal web inmobiliario |
+| Integrantes auditores | Pendiente de confirmación |
+| Representantes de AuraCode | Pendiente de registro |
+
+El archivo recibido está identificado como una auditoría de TuxSquad, pero su contenido menciona a AuraCode como auditor. Esta discrepancia de identificación deberá aclararse antes de la entrega definitiva.
+
+#### **6.4.2.2. Cronograma de auditoría recibida**
+
+| Actividad | Fecha | Modalidad | Evidencia |
+|---|---|---|---|
+| Evaluación inicial del informe AV2 | No especificada | Revisión documental | Hallazgos identificados a partir del informe y sus capturas |
+| Verificación complementaria de los productos | Hasta el 30/11/2026 | Evaluación funcional reportada | Sección 5 del documento recibido |
+| Actualización del informe de auditoría | 30/11/2026 | Documental | Versión actualizada del informe |
+| Recepción por AuraCode | Pendiente de registrar | Transferencia del documento | Archivo de auditoría recibido |
+| Revisión y respuesta de AuraCode | En proceso | Análisis documental y técnico | Sección 6.4.2.4 |
+
+Las fechas de las sesiones y los participantes deberán completarse con la evidencia proporcionada por el grupo auditor. No se consideran ejecutadas las actividades que carezcan de registro verificable.
+
+#### **6.4.2.3. Contenido de auditoría recibida**
+
+La evaluación recibida utiliza tres familias de principios: Usability, Inclusive Design e Information Architecture. Los problemas se clasifican mediante una escala de severidad de cuatro niveles, desde problemas superficiales hasta problemas graves que requieren atención antes del lanzamiento.
+
+El documento identifica dieciséis hallazgos, distribuidos entre los productos evaluados.
+
+**Tabla resumen de hallazgos recibidos**
+
+| Código | Problema identificado | Severidad | Producto |
+|---|---|---|---|
+| H-01 | Uso de la etiqueta TCEA para una tasa referencial que no incorpora todos los costos | 4 | Landing y app |
+| H-02 | Descripciones contradictorias sobre seguros incluidos en la cuota | 3 | Landing y app |
+| H-03 | Falta de evidencia concluyente del envío real del formulario de contacto | 3 | Landing |
+| H-04 | Dificultad de interpretación de TCEA, VAN y TIR | 3 | App |
+| H-05 | Accesibilidad insuficientemente acreditada | 3 | Todos |
+| H-06 | Falta de claridad sobre funciones y datos de demostración | 3 | Portal |
+| H-07 | Ausencia de registro público y recuperación de acceso documentada | 2 | Portal |
+| H-08 | Mock-ups con funcionalidades fuera del alcance implementado | 2 | Portal |
+| H-09 | Diferencia de precisión monetaria entre pantallas | 2 | App |
+| H-10 | Importes extensos distribuidos en varias líneas | 2 | App |
+| H-11 | Inconsistencia entre «Historial» y «Mis escenarios» | 2 | App |
+| H-12 | Uso del término «cotización» para una simulación referencial | 2 | App |
+| H-13 | Instrucciones de comparación con legibilidad limitada | 2 | App |
+| H-14 | Superposición del mensaje de guardado sobre enlaces legales | 1 | App |
+| H-15 | Etiquetas y botones afectados por fuentes ampliadas | 2 | App |
+| H-16 | Reporte PDF incompleto en modo demostración | 3 | App |
+
+**Interpretación de resultados**
+
+La evaluación identifica un problema de severidad crítica, seis problemas mayores, ocho problemas menores y un problema superficial.
+
+El hallazgo H-01 tiene especial relevancia porque afecta la interpretación de información financiera. Los hallazgos H-02 y H-04 también requieren atención debido a su relación con la claridad de los resultados y la comprensión de los indicadores.
+
+Los hallazgos H-09 y H-10 coinciden con problemas de presentación previamente identificados por AuraCode en la sección 6.3.3. Los hallazgos sobre terminología financiera son consistentes con las dificultades de comprensión registradas en las entrevistas de compradores y analizadas en el Capítulo VIII.
+
+El informe recibido contiene evidencias de pantallas Android y verificaciones funcionales realizadas en modo de demostración. Por esta razón, las observaciones deben interpretarse según el entorno y la versión evaluados, sin asumir que los mismos problemas persisten necesariamente en todas las compilaciones posteriores.
+
+#### **6.4.2.4. Resumen de modificaciones para subsanar hallazgos**
+
+A partir de los hallazgos recibidos, AuraCode estableció una matriz de seguimiento. La siguiente tabla resume el estado de cada hallazgo al 5 de diciembre de 2026. El detalle de cada modificación, con su commit, se presenta más abajo en «Avance de las modificaciones».
+
+| Código | Acción de subsanación o verificación | Producto | Estado al 5 de diciembre de 2026 |
+|---|---|---|---|
+| H-01 | Rotular la tasa como TEA referencial y retirar las promesas de costos que el cálculo no incluye. | Landing y app | Corregido en el Landing (`4de5170`) y en la app (`d2f7861`). La verificación de los cálculos de tasas sigue pendiente. |
+| H-02 | Unificar las descripciones de los componentes incluidos en la cuota. | Landing y app | Corregido (`4de5170`): el Landing describe la cuota como «capital e interés, sin seguros», igual que la app. |
+| H-03 | Comprobar el envío efectivo del formulario y documentar el resultado. | Landing | Implementado: el formulario envía el mensaje a `POST /api/contact-messages`. Falta adjuntar la captura del envío y de su registro. |
+| H-04 | Incorporar explicaciones financieras más claras y mejorar la jerarquía visual. | App | Implementado en el bloque 3, pendiente de integración en `develop` y de captura del APK. |
+| H-05 | Registrar pruebas de contraste, accesibilidad y lectores de pantalla. | Todos | Parcial: contraste verificado en la app con prueba automática (`651fd8d`). Faltan Lighthouse en el Landing y el portal, y la prueba con lector de pantalla. |
+| H-06 | Precisar el modo de datos usado durante las entrevistas con asesores. | Portal | Pendiente documental |
+| H-07 | Documentar solicitud y recuperación de acceso al portal. | Portal | Corregido (`288f8bb`): el inicio de sesión enlaza a «Solicita tu acceso» y explica la recuperación de la contraseña. |
+| H-08 | Identificar las funcionalidades conceptuales y diferenciarlas del alcance real. | Portal (diseño) | Pendiente |
+| H-09 | Comprobar y unificar la precisión monetaria entre pantallas. | App | Implementado (`dce05ef`). El total a pagar de las tarjetas de Escenarios sigue sin decimales. |
+| H-10 | Mejorar la distribución de importes extensos en la comparación. | App | Implementado en el bloque 3, pendiente de integración y de captura con tres escenarios. |
+| H-11 | Unificar los nombres de las opciones de navegación. | App | Implementado (`d2f7861`) |
+| H-12 | Reemplazar «cotización» por «simulación» en el flujo de envío. | App | Implementado (`d2f7861`) |
+| H-13 | Mejorar contraste y legibilidad de las instrucciones de comparación. | App | Implementado (`d2f7861`) |
+| H-14 | Evitar que los avisos temporales oculten los enlaces legales. | App | Implementado en el bloque 3, pendiente de integración y de captura. |
+| H-15 | Ajustar botones y etiquetas para fuentes ampliadas. | App | Parcial (`052ae9d`): corregidas las etiquetas de la barra inferior. Los botones largos siguen ocupando tres líneas con la fuente al máximo. |
+| H-16 | Diferenciar el PDF de demostración del informe generado por la API y verificar su contenido. | App | Implementado en el bloque 3, pendiente de integración y de captura del PDF desde el APK conectado a la API. |
+
+**Relación con las correcciones existentes**
+
+Las mejoras sobre precisión monetaria y empates documentadas en la sección 6.3.3 constituyen avances previos de la aplicación móvil. No obstante, la corrección del redondeo durante la comparación no demuestra que todos los importes se presenten con el mismo formato en las distintas pantallas.
+
+Asimismo, las entrevistas documentadas en la sección 6.3.2 permiten contextualizar las recomendaciones sobre interpretación de indicadores financieros, aunque sus valoraciones cualitativas no constituyen por sí solas resultados de pruebas técnicas de accesibilidad o exactitud financiera.
+
+**Criterio de cierre**
+
+Un hallazgo se considerará subsanado únicamente cuando se disponga de evidencia de la modificación, verificación del comportamiento esperado y referencia al archivo, prueba, commit o artefacto correspondiente.
+
+Las observaciones que dependan de entornos de demostración deberán comprobarse también contra las versiones conectadas a la API antes de declarar su resolución.
+
+La matriz se actualiza conforme se obtienen evidencias verificables de las subsanaciones.
+
+**Avance de las modificaciones**
+
+Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los hallazgos H-01, H-05, H-09, H-11, H-12, H-13 y H-15. Estos cambios se integraron en `develop` de `hiposim-app-mobile` mediante los Pull Requests #32, #33 y #34. El 4 de diciembre se incorporaron al código fuente las modificaciones del bloque 3 indicadas abajo, en la rama `fix/ux-audit-block3-screens`; su integración en `develop` y su validación en Android siguen pendientes.
+
+**Correcciones en la aplicación móvil**
+
+| Código | Modificación realizada | Commit | Estado |
+|---|---|---|---|
+| H-01 | «TCEA» pasa a «TEA referencial» en Resultados, Registro, Escenarios y Comparar, y se ajusta la descripción del término. | `d2f7861` (PR #32) | Rotulado corregido. No cubre la verificación de los cálculos de tasas, que sigue pendiente. |
+| H-05 | No se cambió ningún color: el turquesa y el ámbar solo se usan como relleno, nunca como color de texto. Se agrega la prueba automática `ColorContrastTest`, que exige 4.5:1 (WCAG AA) en cada par de texto y fondo del tema. | `651fd8d` (PR #34) | Parcial. Contraste verificado con prueba automática; falta la prueba con lector de pantalla. |
+| H-09 | La cuota mensual se muestra con 2 decimales en Resultados, Registro y Escenarios («S/ 2,067» pasa a «S/ 2,066.94»). La cuota inicial se muestra con 1 decimal («15%» pasa a «15.0%»). | `dce05ef` (PR #33) | Implementada. En las tarjetas de Escenarios, «Total a pagar» sigue sin decimales. |
+| H-11 | La pestaña «Historial» pasa a «Escenarios», coherente con el título «Mis escenarios». | `d2f7861` (PR #32) | Implementada |
+| H-12 | «Enviar cotización a inmobiliarias» pasa a «Compartir mi simulación con una inmobiliaria». En Registro, «Tu cotización está lista» pasa a «Tu simulación está lista». | `d2f7861` (PR #32) | Implementada |
+| H-13 | El texto «Elige 2 o 3 escenarios para compararlos» pasa a tamaño de cuerpo y color de texto principal. | `d2f7861` (PR #32) | Implementada |
+| H-15 | La pestaña «Inmobiliarias» pasa a «Agencias». Las etiquetas de la barra inferior se limitan a una línea con puntos suspensivos y ya no se parten a mitad de palabra con la fuente al máximo («Inmobili / arias» pasa a «Agenc...»). | `052ae9d` (PR #33) | Implementada para las etiquetas. Los botones largos siguen ocupando tres líneas con la fuente al máximo. |
+| H-04 | Se priorizan la cuota mensual y el total a pagar en `ResultsScreen.kt`. VAN y TIR se agrupan en «Indicadores avanzados»; la explicación del VAN utiliza `bodyMedium` y color de texto principal. Se mantienen las cifras y los cálculos existentes. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta verificar la pantalla en el APK. |
+| H-10 | `CompareScenariosScreen.kt` establece un ancho mínimo de columna ajustado a la escala de fuente y permite el desplazamiento horizontal de toda la tabla. Las diferencias monetarias se muestran en una línea y se añade una instrucción de desplazamiento en ambos idiomas. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta validar tres escenarios de S/ 800,000. |
+| H-14 | `ResultsScreen.kt` ubica el `SnackbarHost` debajo de la barra superior, dentro del flujo de diseño y fuera de la superposición de `Scaffold`, para no cubrir el pie legal. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta comprobar el guardado con sesión iniciada y los enlaces visibles. |
+| H-16 | `FakeReportService.kt` incorpora una advertencia bilingüe de demostración; se conserva la generación del PDF real mediante la API. Se agrega una prueba unitaria del texto y la codificación. | `15f1afc` y `803f655` (PR pendiente) | PDF demo comprobado mediante ejecución aislada del generador Kotlin; falta probar la descarga desde el APK demo y desde el APK conectado a la API. |
+
+**Correcciones en el Landing Page y en el portal web**
+
+| Código | Modificación realizada | Commit | Estado |
+|---|---|---|---|
+| H-01 | El simulador del Landing rotula la tasa como «TEA referencial» (antes «TCEA estimada») y la nota al pie aclara que no incluye seguros ni comisiones. Se retiran del título, la descripción, la sección de funcionamiento, las preguntas frecuentes y el aviso legal las referencias a «TCEA real», seguros y gastos notariales calculados, y tasas promedio de la SBS. Textos en español e inglés. | [`4de5170`](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-LandingPage/commit/4de5170) ([PR #3](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-LandingPage/pull/3)) | Implementada y publicada en GitHub Pages |
+| H-02 | La cuota del Landing se describe como «capital e interés, sin seguros» (antes «incluye desgravamen»), igual que la app. | [`4de5170`](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-LandingPage/commit/4de5170) ([PR #3](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-LandingPage/pull/3)) | Implementada y publicada en GitHub Pages |
+| H-07 | El inicio de sesión del portal enlaza a «Solicita tu acceso» (formulario de contacto del Landing) y explica que el equipo de HipoSim restablece la contraseña a pedido. Se agrega una prueba de la vista. | [`288f8bb`](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-webApp/commit/288f8bb) ([PR #5](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-webApp/pull/5)) | Implementada en `master`; falta la captura del portal publicado |
+
+**Evidencia antes y después**
+
+Las capturas de los bloques previos provienen de un celular físico (versión anterior) y de un emulador (Pixel 9 Pro, API 37, versión de `develop` posterior a los tres Pull Requests en modo de demostración). Para el bloque 3, se reutilizan capturas anteriores únicamente como referencia identificada; las nuevas capturas del APK todavía están pendientes.
+
+| Pantalla (hallazgos) | Antes | Después |
+|---|---|---|
+| Resultados (H-01, H-09, H-11, H-12) | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-despues-formatos.png" width="170"> |
+| Registro (H-01, H-12) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-H-12-registro-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-H-12-registro-despues.png" width="170"> |
+| Escenarios (H-01, H-09, H-13) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-13-escenarios-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-13-escenarios-despues.png" width="170"> |
+| Comparar (H-01) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> |
+| Resultados con la fuente del sistema al máximo (H-15) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-despues.png" width="170"> |
+| Barra de composición con la fuente al máximo (H-05) | No aplica | <img src="../assets/10-chapter-6/ux-audit-fixes/H-05-composicion-fuente-max-despues.png" width="170"> |
+| Resultados (H-04) | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-despues-formatos.png" width="170"> | Pendiente de captura del APK corregido. |
+| Comparar (H-10) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> (referencia de diseño previo; falta reproducir el salto con tres escenarios). | Pendiente de captura con tres escenarios y montos grandes. |
+| Resultados y enlaces legales (H-14) | Pendiente de reproducir el aviso superpuesto. | Pendiente de captura del aviso y enlaces visibles. |
+| Reporte PDF (H-16) | Pendiente de captura del PDF demo anterior. | Pendiente de captura del APK demo y del APK conectado a la API. |
+
+**Comprobación aislada del PDF de demostración (H-16)**
+
+Se ejecutó de forma independiente la función Kotlin `demoPdf` con un identificador sintético. El archivo PDF resultante se abrió correctamente con un lector de PDF y se verificó la extracción de ambos avisos, incluido el texto con tildes en español. La siguiente imagen es un recorte del render de ese archivo de prueba local, no una captura del APK ni evidencia de la API real.
+
+<p align="center"><img src="../assets/10-chapter-6/ux-audit-fixes/H-16-demo-prueba-local.png" width="480" alt="Render del PDF generado en prueba local aislada de Kotlin"></p>
+
+Para el bloque 3 se modificaron las pruebas de interfaz de Resultados y Comparar y se añadió una prueba unitaria del PDF. El 5 de diciembre, la verificación local detectó un error de compilación en `CompareScenariosScreen.kt` (lectura de `maxWidth` fuera de su ámbito), corregido en el commit `803f655`. Después de esa corrección, `ktlintCheck`, `lintDebug`, `testDebugUnitTest` y la compilación de las pruebas de interfaz se ejecutaron sin errores. Quedan pendientes la ejecución de las pruebas de interfaz en un emulador, el Pull Request hacia `develop` y las capturas del APK. Ninguno de los cuatro hallazgos se declara cerrado sin completar esas verificaciones.
