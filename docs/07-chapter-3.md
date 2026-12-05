@@ -459,7 +459,7 @@
 ## **3.3. Product Backlog**
 
 <p style="text-align: justify; line-height: 1.6;">
-  El Product Backlog completo, con las 37 historias del proyecto, se mantiene en Jira. Esta tabla presenta únicamente las historias que el equipo se compromete a implementar y evidenciar hasta la entrega parcial, ordenadas según su valor para el negocio: primero el Landing Page, por ser obligatorio desde el primer sprint, luego las bases técnicas de la API y finalmente el flujo de simulación en la aplicación móvil y el flujo de leads en la aplicación web. Las historias del Administrador (US09 a US12) quedan registradas en Jira para el Sprint 4, posterior a esta entrega. La estimación utiliza la escala de Story Points 1, 2, 3, 5 y 8.
+  El Product Backlog completo, con las 37 historias del proyecto, se mantiene en Jira. Esta tabla presenta únicamente las historias que el equipo se compromete a implementar y evidenciar hasta la entrega parcial, ordenadas según su valor para el negocio: primero el Landing Page, por ser obligatorio desde el primer sprint, luego las bases técnicas de la API y finalmente el flujo de simulación en la aplicación móvil y el flujo de leads en la aplicación web. Las historias del Administrador (US09 a US12) se agregan al final de la tabla como parte del Sprint 4. La estimación utiliza la escala de Story Points 1, 2, 3, 5 y 8.
 </p>
 
 <table style="width: 100%; border-collapse: collapse; margin: 16px 0 22px 0; font-size: 9pt; page-break-inside: auto; table-layout: fixed;">
@@ -772,11 +772,47 @@
       <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Móvil y API</td>
       <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Sprint 3</td>
     </tr>
+    <tr style="page-break-inside: avoid; background-color: #F8FAFC;">
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">34</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;"><strong>US09</strong></td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: justify; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Actualizar tasas referenciales</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: justify; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Actualizar la TEA referencial con validación y documento de sustento.</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">5</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Web, API y Móvil</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Sprint 4</td>
+    </tr>
+    <tr style="page-break-inside: avoid;">
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">35</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;"><strong>US10</strong></td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: justify; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Configurar rangos Mivivienda</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: justify; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Modificar los rangos de precio y los montos del Bono del Buen Pagador.</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">5</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Web, API y Móvil</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Sprint 4</td>
+    </tr>
+    <tr style="page-break-inside: avoid; background-color: #F8FAFC;">
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">36</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;"><strong>US11</strong></td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: justify; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Previsualizar impacto de parámetros</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: justify; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Comparar la cuota vigente y la propuesta de una simulación estándar antes de publicar el cambio.</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">3</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Web y API</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Sprint 4</td>
+    </tr>
+    <tr style="page-break-inside: avoid;">
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">37</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;"><strong>US12</strong></td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: justify; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Historial de auditoría de parámetros</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: justify; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Consultar quién cambió cada parámetro, su valor anterior y nuevo, la fecha y el documento de respaldo.</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">5</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Web y API</td>
+      <td style="border: 1px solid #94A3B8; padding: 7px; text-align: center; vertical-align: top; line-height: 1.35; overflow-wrap: anywhere;">Sprint 4</td>
+    </tr>
   </tbody>
 </table>
 
 <p style="text-align: justify; line-height: 1.6;">
-  El Sprint 1 sumó 26 Story Points y el Sprint 2, 56. El Sprint 3 suma 25 Story Points y agrega el periodo de gracia, el guardado y la comparación de escenarios y la exportación del reporte en PDF; las dos primeras funciones respaldan las hipótesis H3 y H4 del Capítulo I. La administración de parámetros (US09 a US12) queda en el Backlog de Jira para el Sprint 4 y no forma parte de esta entrega.
+  El Sprint 1 sumó 26 Story Points y el Sprint 2, 56. El Sprint 3 suma 25 Story Points y agrega el periodo de gracia, el guardado y la comparación de escenarios y la exportación del reporte en PDF; las dos primeras funciones respaldan las hipótesis H3 y H4 del Capítulo I. El Sprint 4 suma 18 Story Points y agrega la administración de parámetros (US09 a US12): la API guarda y publica la TEA y los rangos del Bono del Buen Pagador con su historial de cambios, el portal web ofrece las pantallas del Administrador y la aplicación móvil lee los valores vigentes. Las correcciones de la auditoría UX recibida se registran en la sección 6.4.2.4.
 </p>
 
 <div style="page-break-after: always;"></div>
