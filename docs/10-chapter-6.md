@@ -1130,19 +1130,19 @@ A partir de los hallazgos recibidos, AuraCode estableció una matriz de seguimie
 | H-01 | Rotular la tasa como TEA referencial y retirar las promesas de costos que el cálculo no incluye. | Landing y app | Corregido en el Landing (`4de5170`) y en la app (`d2f7861`). La verificación de los cálculos de tasas sigue pendiente. |
 | H-02 | Unificar las descripciones de los componentes incluidos en la cuota. | Landing y app | Corregido (`4de5170`): el Landing describe la cuota como «capital e interés, sin seguros», igual que la app. |
 | H-03 | Comprobar el envío efectivo del formulario y documentar el resultado. | Landing | Implementado: el formulario envía el mensaje a `POST /api/contact-messages`. Falta adjuntar la captura del envío y de su registro. |
-| H-04 | Incorporar explicaciones financieras más claras y mejorar la jerarquía visual. | App | Implementado en el bloque 3, pendiente de integración en `develop` y de captura del APK. |
+| H-04 | Incorporar explicaciones financieras más claras y mejorar la jerarquía visual. | App | Integrado mediante los PR móviles #35 y #36; comprobación visual en emulador Android API 37 con capturas de Resultados e Indicadores avanzados. |
 | H-05 | Registrar pruebas de contraste, accesibilidad y lectores de pantalla. | Todos | Parcial: contraste verificado en la app con prueba automática (`651fd8d`). Faltan Lighthouse en el Landing y el portal, y la prueba con lector de pantalla. |
 | H-06 | Precisar el modo de datos usado durante las entrevistas con asesores. | Portal | Pendiente documental |
 | H-07 | Documentar solicitud y recuperación de acceso al portal. | Portal | Corregido (`288f8bb`): el inicio de sesión enlaza a «Solicita tu acceso» y explica la recuperación de la contraseña. |
 | H-08 | Identificar las funcionalidades conceptuales y diferenciarlas del alcance real. | Portal (diseño) | Pendiente |
 | H-09 | Comprobar y unificar la precisión monetaria entre pantallas. | App | Implementado (`dce05ef`). El total a pagar de las tarjetas de Escenarios sigue sin decimales. |
-| H-10 | Mejorar la distribución de importes extensos en la comparación. | App | Implementado en el bloque 3, pendiente de integración y de captura con tres escenarios. |
+| H-10 | Mejorar la distribución de importes extensos en la comparación. | App | Integrado mediante los PR móviles #35 y #36; comprobación visual de tres escenarios de S/ 800 000 con desplazamiento horizontal. |
 | H-11 | Unificar los nombres de las opciones de navegación. | App | Implementado (`d2f7861`) |
 | H-12 | Reemplazar «cotización» por «simulación» en el flujo de envío. | App | Implementado (`d2f7861`) |
 | H-13 | Mejorar contraste y legibilidad de las instrucciones de comparación. | App | Implementado (`d2f7861`) |
-| H-14 | Evitar que los avisos temporales oculten los enlaces legales. | App | Implementado en el bloque 3, pendiente de integración y de captura. |
+| H-14 | Evitar que los avisos temporales oculten los enlaces legales. | App | Integrado mediante los PR móviles #35 y #36; comprobación visual de aviso «Escenario guardado» y enlaces legales visibles. |
 | H-15 | Ajustar botones y etiquetas para fuentes ampliadas. | App | Parcial (`052ae9d`): corregidas las etiquetas de la barra inferior. Los botones largos siguen ocupando tres líneas con la fuente al máximo. |
-| H-16 | Diferenciar el PDF de demostración del informe generado por la API y verificar su contenido. | App | Implementado en el bloque 3, pendiente de integración y de captura del PDF desde el APK conectado a la API. |
+| H-16 | Diferenciar el PDF de demostración del informe generado por la API y verificar su contenido. | App | Integrado mediante los PR móviles #35 y #36. Se descargó y abrió el PDF demo desde Android; falta comprobar el reporte completo con la API real. |
 
 **Relación con las correcciones existentes**
 
@@ -1160,7 +1160,7 @@ La matriz se actualiza conforme se obtienen evidencias verificables de las subsa
 
 **Avance de las modificaciones**
 
-Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los hallazgos H-01, H-05, H-09, H-11, H-12, H-13 y H-15. Estos cambios se integraron en `develop` de `hiposim-app-mobile` mediante los Pull Requests #32, #33 y #34. El 4 de diciembre se incorporaron al código fuente las modificaciones del bloque 3 indicadas abajo, en la rama `fix/ux-audit-block3-screens`; su integración en `develop` y su validación en Android siguen pendientes.
+Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los hallazgos H-01, H-05, H-09, H-11, H-12, H-13 y H-15. Estos cambios se integraron en `develop` de `hiposim-app-mobile` mediante los Pull Requests #32, #33 y #34. El 4 de diciembre se incorporaron al código fuente las modificaciones del bloque 3 en `fix/ux-audit-block3-screens`. El 5 de diciembre fueron integradas en `develop` mediante el [PR móvil #35](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/pull/35) y luego en `main` mediante el [PR móvil #36](https://github.com/auracode-exp-design-1asi0732-2620-9104/hiposim-app-mobile/pull/36). Se realizaron comprobaciones visuales manuales en emulador Android API 37, modo demostración; la validación del PDF real contra la API sigue pendiente.
 
 **Correcciones en la aplicación móvil**
 
@@ -1173,10 +1173,10 @@ Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los halla
 | H-12 | «Enviar cotización a inmobiliarias» pasa a «Compartir mi simulación con una inmobiliaria». En Registro, «Tu cotización está lista» pasa a «Tu simulación está lista». | `d2f7861` (PR #32) | Implementada |
 | H-13 | El texto «Elige 2 o 3 escenarios para compararlos» pasa a tamaño de cuerpo y color de texto principal. | `d2f7861` (PR #32) | Implementada |
 | H-15 | La pestaña «Inmobiliarias» pasa a «Agencias». Las etiquetas de la barra inferior se limitan a una línea con puntos suspensivos y ya no se parten a mitad de palabra con la fuente al máximo («Inmobili / arias» pasa a «Agenc...»). | `052ae9d` (PR #33) | Implementada para las etiquetas. Los botones largos siguen ocupando tres líneas con la fuente al máximo. |
-| H-04 | Se priorizan la cuota mensual y el total a pagar en `ResultsScreen.kt`. VAN y TIR se agrupan en «Indicadores avanzados»; la explicación del VAN utiliza `bodyMedium` y color de texto principal. Se mantienen las cifras y los cálculos existentes. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta verificar la pantalla en el APK. |
-| H-10 | `CompareScenariosScreen.kt` establece un ancho mínimo de columna ajustado a la escala de fuente y permite el desplazamiento horizontal de toda la tabla. Las diferencias monetarias se muestran en una línea y se añade una instrucción de desplazamiento en ambos idiomas. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta validar tres escenarios de S/ 800,000. |
-| H-14 | `ResultsScreen.kt` ubica el `SnackbarHost` debajo de la barra superior, dentro del flujo de diseño y fuera de la superposición de `Scaffold`, para no cubrir el pie legal. | `15f1afc` y `803f655` (PR pendiente) | Cambio en código fuente; falta comprobar el guardado con sesión iniciada y los enlaces visibles. |
-| H-16 | `FakeReportService.kt` incorpora una advertencia bilingüe de demostración; se conserva la generación del PDF real mediante la API. Se agrega una prueba unitaria del texto y la codificación. | `15f1afc` y `803f655` (PR pendiente) | PDF demo comprobado mediante ejecución aislada del generador Kotlin; falta probar la descarga desde el APK demo y desde el APK conectado a la API. |
+| H-04 | Se priorizan la cuota mensual y el total a pagar en `ResultsScreen.kt`. VAN y TIR se agrupan en «Indicadores avanzados»; la explicación del VAN utiliza `bodyMedium` y color de texto principal. Se mantienen las cifras y los cálculos existentes. | `15f1afc` y `803f655` (PR #35 y #36) | Integrado y comprobado visualmente en emulador; capturas de resultados e indicadores avanzados. |
+| H-10 | `CompareScenariosScreen.kt` establece un ancho mínimo de columna ajustado a la escala de fuente y permite el desplazamiento horizontal de toda la tabla. Las diferencias monetarias se muestran en una línea y se añade una instrucción de desplazamiento en ambos idiomas. | `15f1afc` y `803f655` (PR #35 y #36) | Integrado; comprobado visualmente con tres escenarios de S/ 800 000 y desplazamiento horizontal. |
+| H-14 | `ResultsScreen.kt` ubica el `SnackbarHost` debajo de la barra superior, dentro del flujo de diseño y fuera de la superposición de `Scaffold`, para no cubrir el pie legal. | `15f1afc` y `803f655` (PR #35 y #36) | Integrado; comprobación visual de aviso de guardado y enlaces legales visibles. |
+| H-16 | `FakeReportService.kt` incorpora una advertencia bilingüe de demostración; se conserva la generación del PDF real mediante la API. Se agrega una prueba unitaria del texto y la codificación. | `15f1afc` y `803f655` (PR #35 y #36) | PDF demo comprobado mediante prueba aislada y desde la aplicación en emulador; falta probar el informe real conectado a la API. |
 
 **Correcciones en el Landing Page y en el portal web**
 
@@ -1188,7 +1188,7 @@ Al 3 de diciembre de 2026, AuraCode corrigió en la aplicación móvil los halla
 
 **Evidencia antes y después**
 
-Las capturas de los bloques previos provienen de un celular físico (versión anterior) y de un emulador (Pixel 9 Pro, API 37, versión de `develop` posterior a los tres Pull Requests en modo de demostración). Para el bloque 3, se reutilizan capturas anteriores únicamente como referencia identificada; las nuevas capturas del APK todavía están pendientes.
+Las capturas de los bloques previos provienen de un celular físico (versión anterior) y de un emulador (Pixel 9 Pro, API 37, versión de `develop` posterior a los tres Pull Requests en modo de demostración). Para el bloque 3 se conservan las referencias visuales previas y se incorporan capturas tomadas en emulador Android API 37, en modo demostración. Estas imágenes acreditan los comportamientos visibles observados, no pruebas de integración con la API real.
 
 | Pantalla (hallazgos) | Antes | Después |
 |---|---|---|
@@ -1198,10 +1198,16 @@ Las capturas de los bloques previos provienen de un celular físico (versión an
 | Comparar (H-01) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> |
 | Resultados con la fuente del sistema al máximo (H-15) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-antes.jpg" width="170"> | <img src="../assets/10-chapter-6/ux-audit-fixes/H-15-barra-fuente-max-despues.png" width="170"> |
 | Barra de composición con la fuente al máximo (H-05) | No aplica | <img src="../assets/10-chapter-6/ux-audit-fixes/H-05-composicion-fuente-max-despues.png" width="170"> |
-| Resultados (H-04) | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-despues-formatos.png" width="170"> | Pendiente de captura del APK corregido. |
-| Comparar (H-10) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> (referencia de diseño previo; falta reproducir el salto con tres escenarios). | Pendiente de captura con tres escenarios y montos grandes. |
-| Resultados y enlaces legales (H-14) | Pendiente de reproducir el aviso superpuesto. | Pendiente de captura del aviso y enlaces visibles. |
-| Reporte PDF (H-16) | Pendiente de captura del PDF demo anterior. | Pendiente de captura del APK demo y del APK conectado a la API. |
+| Resultados (H-04) | <img src="../assets/10-chapter-6/ux-audit-fixes/resultados-despues-formatos.png" width="170"> (versión previa) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-04-resultados-superior-despues.png" width="170"> <img src="../assets/10-chapter-6/ux-audit-fixes/H-04-indicadores-avanzados-despues.png" width="170"> |
+| Comparar (H-10) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-01-comparar-despues.png" width="170"> (referencia de diseño previo) | <img src="../assets/10-chapter-6/ux-audit-fixes/H-10-comparacion-inicio-despues.png" width="170"> <img src="../assets/10-chapter-6/ux-audit-fixes/H-10-comparacion-scroll-despues.png" width="170"> |
+| Resultados y enlaces legales (H-14) | No se dispone de una captura reproducible del aviso superpuesto anterior. | <img src="../assets/10-chapter-6/ux-audit-fixes/H-14-snackbar-enlaces-legales-despues.png" width="170"> |
+| Reporte PDF (H-16) | No se dispone de captura anterior desde el APK. | <img src="../assets/10-chapter-6/ux-audit-fixes/H-16-pdf-demo-desde-android.png" width="170"> (modo demo; falta reporte de API) |
+
+**Verificación visual manual del bloque 3**
+
+El 5 de diciembre de 2026 se recorrieron las pantallas de la aplicación en un emulador Android API 37, utilizando el modo demostración. En H-04 se observó que la cuota mensual y el total a pagar tienen prioridad visual y que VAN y TIR aparecen en «Indicadores avanzados», con explicación del VAN desde el lado del prestamista. En H-10 se seleccionaron tres escenarios de vivienda de S/ 800 000, variando cuota inicial y plazo; se comprobó que la tabla permite desplazamiento horizontal y que los importes de comparación conservan dos decimales. En H-14 el aviso «Escenario guardado» quedó visible mientras los enlaces «Términos y Condiciones» y «Política de Privacidad» permanecieron descubiertos. En H-16 se descargó y abrió desde Android un PDF de demostración con una advertencia explícita en español e inglés.
+
+Estas comprobaciones acreditan comportamiento visual y apertura del archivo demo en el entorno probado. No acreditan que se hayan ejecutado pruebas instrumentadas, ni verifican la descarga del reporte financiero generado por la API real. Las referencias a imágenes corresponden a archivos que deben existir en `assets/10-chapter-6/ux-audit-fixes/` antes de incorporar el informe.
 
 **Comprobación aislada del PDF de demostración (H-16)**
 
@@ -1209,4 +1215,4 @@ Se ejecutó de forma independiente la función Kotlin `demoPdf` con un identific
 
 <p align="center"><img src="../assets/10-chapter-6/ux-audit-fixes/H-16-demo-prueba-local.png" width="480" alt="Render del PDF generado en prueba local aislada de Kotlin"></p>
 
-Para el bloque 3 se modificaron las pruebas de interfaz de Resultados y Comparar y se añadió una prueba unitaria del PDF. El 5 de diciembre, la verificación local detectó un error de compilación en `CompareScenariosScreen.kt` (lectura de `maxWidth` fuera de su ámbito), corregido en el commit `803f655`. Después de esa corrección, `ktlintCheck`, `lintDebug`, `testDebugUnitTest` y la compilación de las pruebas de interfaz se ejecutaron sin errores. Quedan pendientes la ejecución de las pruebas de interfaz en un emulador, el Pull Request hacia `develop` y las capturas del APK. Ninguno de los cuatro hallazgos se declara cerrado sin completar esas verificaciones.
+Para el bloque 3 se modificaron las pruebas de interfaz de Resultados y Comparar y se añadió una prueba unitaria del PDF. El 5 de diciembre, la verificación local detectó un error de compilación en `CompareScenariosScreen.kt` (lectura de `maxWidth` fuera de su ámbito), corregido en el commit `803f655`. Después de esa corrección, `ktlintCheck`, `lintDebug`, `testDebugUnitTest` y la compilación de las pruebas de interfaz se ejecutaron sin errores. Los PR #35 y #36 ya están integrados. Las capturas manuales documentan los cambios visibles H-04, H-10 y H-14, así como la descarga del PDF demo H-16. Sigue pendiente acreditar la ejecución de pruebas instrumentadas de interfaz en emulador y comprobar la descarga del reporte completo desde una aplicación conectada a la API real. No se presentan estas capturas como una validación con usuarios ni como prueba de exactitud financiera.
