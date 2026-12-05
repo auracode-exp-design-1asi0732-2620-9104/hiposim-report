@@ -61,6 +61,10 @@
       <br>
         Participé en el diseño del modelo de leads y en los servicios para su registro, consulta, actualización de estado y seguimiento. Vinculé estos procesos con el consentimiento explícito del comprador y el acceso restringido a la inmobiliaria correspondiente; además, documenté las clases y los contratos de la API para que las pruebas de integración puedan comprobar estas reglas de manera trazable.
       <br><br>
+        <b><i>TF</i></b>
+      <br>
+        Contribuí al diseño experimental de HipoSim mediante la elaboración de Experiment Cards, la documentación de entrevistas de validación y el análisis de sus resultados frente a los criterios definidos. Registré los hallazgos de usabilidad, las limitaciones de la evidencia disponible y la repriorización de preguntas, evitando presentar opiniones favorables como validaciones cuantitativas de hipótesis.
+      <br><br>
       <hr>
       <br><br>
         <b>Janampa Gutierrez, Jhoan Darner</b>
@@ -149,6 +153,10 @@
         <b><i>TB1</i></b>
       <br>
         Al definir el intercambio de simulaciones entre compradores y asesores, consideré el beneficio de reducir contactos comerciales sin autorización y el tiempo destinado a interesados sin información suficiente. Prioricé la separación de datos por inmobiliaria, los estados de seguimiento y las validaciones del servicio, equilibrando eficiencia operativa, privacidad y confianza entre ambos segmentos.
+      <br><br>
+        <b><i>TF</i></b>
+      <br>
+        Al interpretar las entrevistas To-Be, consideré el impacto económico y social de comunicar resultados hipotecarios que los compradores podrían confundir con ofertas definitivas. Distinguí las valoraciones cualitativas de las mediciones experimentales pendientes y prioricé explicaciones financieras comprensibles, la transparencia de las limitaciones y la verificación de evidencias antes de recomendar nuevas decisiones de diseño.
       <br><br>
       <hr>
       <br><br>
