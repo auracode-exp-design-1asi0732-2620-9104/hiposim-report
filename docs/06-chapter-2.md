@@ -8,7 +8,7 @@ En esta etapa se analizan distintos tipos de competidores con el objetivo de com
 
 Para desarrollar una solución realmente útil, es fundamental comprender las alternativas que actualmente utiliza un comprador de primera vivienda en Perú para simular un crédito hipotecario. Este análisis permite identificar no solo cómo se informan hoy los usuarios, sino también las principales limitaciones de las herramientas existentes.
 
-A continuación, se presenta una comparación de los principales competidores considerando su propuesta de valor, mercado objetivo y características generales. Este análisis evidencia que, mientras las soluciones existentes están integradas dentro del canal comercial de una entidad específica —ya sea un banco privado o el propio Fondo Mivivienda— HipoSim se posiciona como una alternativa independiente, centrada en mostrar el costo efectivo real (TCEA) y los beneficios estatales aplicables en un solo lugar, sin sesgo comercial hacia ninguna entidad.
+A continuación, se presenta una comparación de los principales competidores considerando su propuesta de valor, mercado objetivo y características generales. Este análisis evidencia que, mientras las soluciones existentes están integradas dentro del canal comercial de una entidad específica (ya sea un banco privado o el propio Fondo Mivivienda) HipoSim se posiciona como una alternativa independiente, centrada en mostrar el costo efectivo real (TCEA) y los beneficios estatales aplicables en un solo lugar, sin sesgo comercial hacia ninguna entidad.
 
 <div style="page-break-after: always;"></div>
 
@@ -146,7 +146,7 @@ En conjunto, este análisis permite concluir que HipoSim no compite como un prod
 
 Una vez identificados los actores del mercado y las principales diferencias entre las alternativas existentes, resulta necesario definir cómo HipoSim puede fortalecer su posicionamiento competitivo frente a simuladores bancarios ya consolidados y al canal oficial del Fondo Mivivienda.
 
-Con este objetivo, se emplea la Matriz CAME, la cual permite transformar el análisis FODA en estrategias y acciones concretas. A través de esta herramienta se plantean tácticas orientadas a potenciar las fortalezas diferenciales de HipoSim —su independencia, la visualización comparativa del TCEA y de los beneficios estatales— así como a mitigar las debilidades propias de un producto nuevo sin relación comercial directa con las entidades financieras.
+Con este objetivo, se emplea la Matriz CAME, la cual permite transformar el análisis FODA en estrategias y acciones concretas. A través de esta herramienta se plantean tácticas orientadas a potenciar las fortalezas diferenciales de HipoSim (su independencia, la visualización comparativa del TCEA y de los beneficios estatales) así como a mitigar las debilidades propias de un producto nuevo sin relación comercial directa con las entidades financieras.
 
 Las estrategias definidas buscan:
 * Aprovechar el bajo conocimiento del TCEA real y de los beneficios estatales entre los compradores primerizos para posicionar a HipoSim como fuente de información clara.
@@ -161,8 +161,8 @@ Matriz CAME para el desarrollo de estrategias basadas en el análisis FODA.
 
 | **Análisis FODA cruzado** | **Oportunidades** | **Amenazas** |
 |---------------------------|------------------|--------------|
-| **Fortalezas (F)**<br>1. Independencia frente a cualquier entidad financiera.<br>2. Visualización comparativa del TCEA y de los beneficios estatales.<br>3. Comparador de escenarios e historial de simulaciones para usuarios registrados.<br>4. Acceso web y móvil, sin necesidad de crear cuenta para ver un primer resultado.<br>5. Reporte de simulación exportable y compartible en PDF. | **Estrategia (FO) — Estrategias Ofensivas**<br>1. Posicionar a HipoSim como el único comparador independiente que muestra el TCEA real y los beneficios estatales en un solo lugar.<br>2. Aprovechar el bajo conocimiento del TCEA para educar al usuario mediante visualizaciones claras y comparativas.<br>3. Difundir el comparador de escenarios y el reporte PDF como herramienta para discutir la decisión en familia o con un asesor.<br>4. Dirigir campañas hacia compradores primerizos que investigan informalmente antes de acercarse a un banco. | **Estrategia (FA) — Estrategias Defensivas**<br>1. Reforzar la transparencia e independencia frente a los simuladores bancarios como principal diferenciador de marca.<br>2. Mantener una actualización rigurosa y frecuente de tasas y parámetros (rol Administrador) para sostener la confianza del usuario.<br>3. Comunicar explícitamente las políticas de privacidad y limitar la solicitud de datos sensibles al mínimo necesario.<br>4. Monitorear los simuladores bancarios y posibles fintechs comparadoras para anticipar mejoras funcionales. |
-| **Debilidades (D)**<br>1. Producto nuevo sin reconocimiento de marca.<br>2. Sin relación comercial directa con bancos ni otorgamiento de créditos.<br>3. Dependencia de la actualización manual de tasas y parámetros.<br>4. Alcance inicial limitado al segmento comprador primerizo. | **Estrategia (DO) — Reorientación**<br>1. Priorizar el MVP con la visualización comparativa de TCEA y beneficios (H2) antes de invertir en el comparador y el historial.<br>2. Aprovechar la tendencia de digitalización financiera para ganar visibilidad pese a ser un producto nuevo.<br>3. Usar el acceso sin barrera de entrada al primer resultado para impulsar la adopción progresiva.<br>4. Explorar la actualización semiautomatizada de tasas y beneficios estatales para reducir la dependencia manual del Administrador. | **Estrategia (DA) — Supervivencia**<br>1. Mantener el alcance acotado al comprador primerizo mientras se valida el modelo, sin competir directamente con bancos o el canal oficial de Mivivienda.<br>2. Simplificar el ingreso de datos personales al mínimo indispensable para reducir la fricción y la desconfianza inicial.<br>3. Evaluar una futura alianza informativa (no comercial) con el Fondo Mivivienda para validar la exactitud de los beneficios mostrados.<br>4. Priorizar el mantenimiento actualizado de las tasas de los bancos de referencia (BCP, Interbank) antes de expandir a más entidades. |
+| **Fortalezas (F)**<br>1. Independencia frente a cualquier entidad financiera.<br>2. Visualización comparativa del TCEA y de los beneficios estatales.<br>3. Comparador de escenarios e historial de simulaciones para usuarios registrados.<br>4. Acceso web y móvil, sin necesidad de crear cuenta para ver un primer resultado.<br>5. Reporte de simulación exportable y compartible en PDF. | **Estrategia (FO): Estrategias Ofensivas**<br>1. Posicionar a HipoSim como el único comparador independiente que muestra el TCEA real y los beneficios estatales en un solo lugar.<br>2. Aprovechar el bajo conocimiento del TCEA para educar al usuario mediante visualizaciones claras y comparativas.<br>3. Difundir el comparador de escenarios y el reporte PDF como herramienta para discutir la decisión en familia o con un asesor.<br>4. Dirigir campañas hacia compradores primerizos que investigan informalmente antes de acercarse a un banco. | **Estrategia (FA): Estrategias Defensivas**<br>1. Reforzar la transparencia e independencia frente a los simuladores bancarios como principal diferenciador de marca.<br>2. Mantener una actualización rigurosa y frecuente de tasas y parámetros (rol Administrador) para sostener la confianza del usuario.<br>3. Comunicar explícitamente las políticas de privacidad y limitar la solicitud de datos sensibles al mínimo necesario.<br>4. Monitorear los simuladores bancarios y posibles fintechs comparadoras para anticipar mejoras funcionales. |
+| **Debilidades (D)**<br>1. Producto nuevo sin reconocimiento de marca.<br>2. Sin relación comercial directa con bancos ni otorgamiento de créditos.<br>3. Dependencia de la actualización manual de tasas y parámetros.<br>4. Alcance inicial limitado al segmento comprador primerizo. | **Estrategia (DO): Reorientación**<br>1. Priorizar el MVP con la visualización comparativa de TCEA y beneficios (H2) antes de invertir en el comparador y el historial.<br>2. Aprovechar la tendencia de digitalización financiera para ganar visibilidad pese a ser un producto nuevo.<br>3. Usar el acceso sin barrera de entrada al primer resultado para impulsar la adopción progresiva.<br>4. Explorar la actualización semiautomatizada de tasas y beneficios estatales para reducir la dependencia manual del Administrador. | **Estrategia (DA): Supervivencia**<br>1. Mantener el alcance acotado al comprador primerizo mientras se valida el modelo, sin competir directamente con bancos o el canal oficial de Mivivienda.<br>2. Simplificar el ingreso de datos personales al mínimo indispensable para reducir la fricción y la desconfianza inicial.<br>3. Evaluar una futura alianza informativa (no comercial) con el Fondo Mivivienda para validar la exactitud de los beneficios mostrados.<br>4. Priorizar el mantenimiento actualizado de las tasas de los bancos de referencia (BCP, Interbank) antes de expandir a más entidades. |
 
 <div style="page-break-after: always;"></div>
 
@@ -297,7 +297,7 @@ Preguntas Específicas
         </tr>
         <tr>
             <td>Resumen</td>
-            <td>Vitaly trabaja como analista de marketing hace 4 años y evalúa junto a su pareja, desde hace 6 meses, la compra de un departamento como primera vivienda. Se informa principalmente por celular, a través de redes sociales (TikTok, Instagram), la web de BCP —banco con el que ya tiene una relación previa— y recomendaciones de amigos y su padre. Su principal frustración es que cada banco muestra únicamente su propia información, lo que dificulta comparar, y que términos como el TCEA no le resultan claros: sabe que representa el costo real del crédito más allá de la tasa anunciada, pero no sabría calcularlo. Ha usado el simulador de Interbank (a través de su padre) y no confía en que sea objetivo, ya que percibe que cada banco muestra la información que más le conviene. Para comparar bancos, replicó manualmente los resultados de cada simulador en una hoja de cálculo. Conocía el Nuevo Crédito Mivivienda pero no sabía si calificaba, y se enteró del Bono del Buen Pagador hace poco por un amigo. Antes de acercarse a un banco, necesita saber el costo total del crédito y si califica para algún beneficio estatal. Estaría dispuesto a ingresar sus datos financieros en una herramienta independiente para simular, siempre que no le exija crear cuenta de inmediato ni derive en llamadas comerciales; además, le interesaría guardar y comparar 2-3 escenarios y exportar un reporte en PDF para decidir junto con su pareja.</td>
+            <td>Vitaly trabaja como analista de marketing hace 4 años y evalúa junto a su pareja, desde hace 6 meses, la compra de un departamento como primera vivienda. Se informa principalmente por celular, a través de redes sociales (TikTok, Instagram), la web de BCP (banco con el que ya tiene una relación previa) y recomendaciones de amigos y su padre. Su principal frustración es que cada banco muestra únicamente su propia información, lo que dificulta comparar, y que términos como el TCEA no le resultan claros: sabe que representa el costo real del crédito más allá de la tasa anunciada, pero no sabría calcularlo. Ha usado el simulador de Interbank (a través de su padre) y no confía en que sea objetivo, ya que percibe que cada banco muestra la información que más le conviene. Para comparar bancos, replicó manualmente los resultados de cada simulador en una hoja de cálculo. Conocía el Nuevo Crédito Mivivienda pero no sabía si calificaba, y se enteró del Bono del Buen Pagador hace poco por un amigo. Antes de acercarse a un banco, necesita saber el costo total del crédito y si califica para algún beneficio estatal. Estaría dispuesto a ingresar sus datos financieros en una herramienta independiente para simular, siempre que no le exija crear cuenta de inmediato ni derive en llamadas comerciales; además, le interesaría guardar y comparar 2-3 escenarios y exportar un reporte en PDF para decidir junto con su pareja.</td>
         </tr>
     </tbody>
 </table>
@@ -594,7 +594,7 @@ En esta sección se presenta el análisis detallado de la información recolecta
 
 El análisis de las entrevistas evidencia que la búsqueda de una primera vivienda es un proceso activo y sostenido en el tiempo: el 100% de los entrevistados se encuentra evaluando la compra desde hace 3 a 6 meses y cuenta con empleo formal estable de 4 a 6 años, lo que valida el criterio de acceso a crédito definido para este segmento. Asimismo, el 100% combina más de un canal para informarse (web bancaria, redes sociales o foros, y recomendaciones cercanas), y el 100% ha utilizado al menos un simulador hipotecario de un banco (Interbank, BCP o Scotiabank). En cuanto al dispositivo principal de consulta, se observa una división pareja: el 50% se informa principalmente desde el celular, mientras que el 50% restante utiliza laptop, lo que sugiere que HipoSim debe ofrecer una experiencia consistente en ambos formatos.
 
-A nivel subjetivo, el 100% de los entrevistados manifestó baja confianza en la objetividad de los simuladores bancarios, aunque por razones distintas: la mitad percibe un sesgo comercial hacia la entidad, mientras que la otra mitad percibe falta de transparencia en costos adicionales como seguros y gastos notariales. De igual forma, el 100% no logra comprender con claridad el TCEA —el 50% lo asocia correctamente con el costo real del crédito sin saber calcularlo, mientras que el 50% restante lo confunde directamente con la tasa de interés simple—, y el 100% desconocía con certeza si calificaba para algún beneficio estatal antes de la entrevista. Además, el 100% recurre actualmente a comparaciones manuales entre bancos (hojas de cálculo o revisión pestaña por pestaña) ante la ausencia de una herramienta que centralice esta información.
+A nivel subjetivo, el 100% de los entrevistados manifestó baja confianza en la objetividad de los simuladores bancarios, aunque por razones distintas: la mitad percibe un sesgo comercial hacia la entidad, mientras que la otra mitad percibe falta de transparencia en costos adicionales como seguros y gastos notariales. De igual forma, el 100% no logra comprender con claridad el TCEA (el 50% lo asocia correctamente con el costo real del crédito sin saber calcularlo, mientras que el 50% restante lo confunde directamente con la tasa de interés simple), y el 100% desconocía con certeza si calificaba para algún beneficio estatal antes de la entrevista. Además, el 100% recurre actualmente a comparaciones manuales entre bancos (hojas de cálculo o revisión pestaña por pestaña) ante la ausencia de una herramienta que centralice esta información.
 
 En conjunto, se observa que el Comprador de Primera Vivienda busca disponer de información confiable e independiente sobre el costo real de un crédito hipotecario y los beneficios estatales a los que podría acceder, antes de comprometerse con una entidad financiera específica.
 
@@ -780,7 +780,7 @@ Esta sección presenta el recorrido que actualmente realiza cada User Persona pa
 
 3. **Mortgage Simulator** (Simulador Hipotecario)
 
-   **Definición:** Herramienta que permite estimar las condiciones de un crédito hipotecario —cuota, plazo, costo total— a partir de los datos ingresados por el usuario, sin constituir una oferta vinculante de crédito.
+   **Definición:** Herramienta que permite estimar las condiciones de un crédito hipotecario (cuota, plazo, costo total) a partir de los datos ingresados por el usuario, sin constituir una oferta vinculante de crédito.
 
 4. **Nominal Rate – TEA** (Tasa Efectiva Anual)
 
@@ -848,7 +848,7 @@ Esta sección presenta el recorrido que actualmente realiza cada User Persona pa
 
 20. **Simulation Scenario** (Escenario de Simulación)
 
-    **Definición:** Conjunto particular de datos ingresados por el usuario —precio de vivienda, cuota inicial, plazo, tasa, beneficios aplicados— que genera un resultado de simulación específico dentro del sistema.
+    **Definición:** Conjunto particular de datos ingresados por el usuario (precio de vivienda, cuota inicial, plazo, tasa, beneficios aplicados) que genera un resultado de simulación específico dentro del sistema.
 
 21. **Scenario Comparator** (Comparador de Escenarios)
 
@@ -864,7 +864,7 @@ Esta sección presenta el recorrido que actualmente realiza cada User Persona pa
 
 24. **Financial Parameter** (Parámetro Financiero)
 
-    **Definición:** Valor configurable dentro del sistema —como una tasa de interés, un porcentaje de beneficio estatal o un rango de precios— que alimenta los cálculos del simulador y debe mantenerse actualizado conforme a las fuentes oficiales.
+    **Definición:** Valor configurable dentro del sistema (como una tasa de interés, un porcentaje de beneficio estatal o un rango de precios) que alimenta los cálculos del simulador y debe mantenerse actualizado conforme a las fuentes oficiales.
 
 25. **Reference Rate** (Tasa Referencial)
 
@@ -872,7 +872,7 @@ Esta sección presenta el recorrido que actualmente realiza cada User Persona pa
 
 26. **Official Source** (Fuente Oficial)
 
-    **Definición:** Documento o canal de información reconocido y verificable —como la SBS, los bancos o el Fondo Mivivienda— a partir del cual se obtienen y validan los parámetros financieros y los beneficios estatales utilizados en el simulador.
+    **Definición:** Documento o canal de información reconocido y verificable (como la SBS, los bancos o el Fondo Mivivienda) a partir del cual se obtienen y validan los parámetros financieros y los beneficios estatales utilizados en el simulador.
 
 27. **Parameter Update** (Actualización de Parámetros)
 
@@ -892,9 +892,9 @@ Esta sección presenta el recorrido que actualmente realiza cada User Persona pa
 
 31. **Access Role** (Rol de Acceso)
 
-    **Definición:** Nivel de permisos asignado a un usuario del panel de administración —consulta, editor o aprobador— que determina qué acciones puede realizar sobre los parámetros del sistema.
+    **Definición:** Nivel de permisos asignado a un usuario del panel de administración (consulta, editor o aprobador) que determina qué acciones puede realizar sobre los parámetros del sistema.
 
 32. **Usage Metric** (Métrica de Uso)
 
-    **Definición:** Dato cuantitativo relacionado con el uso del simulador —como el número de simulaciones realizadas, la tasa de finalización o de exportación— utilizado para monitorear el desempeño del producto.
+    **Definición:** Dato cuantitativo relacionado con el uso del simulador (como el número de simulaciones realizadas, la tasa de finalización o de exportación) utilizado para monitorear el desempeño del producto.
 

@@ -132,7 +132,7 @@ Adoptamos BDD como mecanismo de comunicación entre requisitos, implementación 
 
 Los escenarios siguientes expresan las reglas principales de HipoSim con la estructura **Dado–Cuando–Entonces**. El texto es compatible con el dialecto español de Gherkin y mantiene los identificadores funcionales utilizados en el informe.
 
-**Simulación hipotecaria sin registro — US01, US15 y TS06**
+**Simulación hipotecaria sin registro: US01, US15 y TS06**
 
 ```gherkin
 # language: es
@@ -161,7 +161,7 @@ Característica: Simulación hipotecaria básica
 ```
 <div style="page-break-after: always;"></div>
 
-**Bono del Buen Pagador — US05 y US15**
+**Bono del Buen Pagador: US05 y US15**
 
 ```gherkin
 # language: es
@@ -185,7 +185,7 @@ Característica: Evaluación del Bono del Buen Pagador
     Y conserva el monto financiado sin subsidio
 ```
 
-**Consentimiento para compartir la simulación — US21 y TS08**
+**Consentimiento para compartir la simulación: US21 y TS08**
 
 ```gherkin
 # language: es
@@ -213,7 +213,7 @@ Característica: Intercambio autorizado de simulaciones
 ```
 <div style="page-break-after: always;"></div>
 
-**Acceso y seguimiento de leads — US22, US23, US24, US25 y TS08**
+**Acceso y seguimiento de leads: US22, US23, US24, US25 y TS08**
 
 ```gherkin
 # language: es
@@ -436,7 +436,7 @@ En esta sección se documentan las entrevistas de validación realizadas con los
 
 Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 2026, utilizando la aplicación móvil de HipoSim en un entorno local. Para facilitar la interacción y respetar la comodidad de los participantes, no se efectuaron grabaciones audiovisuales. Los resultados experimentales se desarrollan en el Capítulo VIII.
 
-##### Entrevista #1 — César Honorio
+##### Entrevista #1: César Honorio
 
 | Campo | Descripción |
 |---|---|
@@ -447,7 +447,7 @@ Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 
 | Duración | 7:10 min |
 | Resumen | Evaluó una simulación de S/ 280 000 y destacó la sencillez del formulario y la comparación de cuotas. Presentó dudas sobre la TCEA y los requisitos del Bono del Buen Pagador. Se identificó la necesidad de incorporar explicaciones financieras más claras. |
 
-##### Entrevista #2 — Gustavo Honorio
+##### Entrevista #2: Gustavo Honorio
 
 | Campo | Descripción |
 |---|---|
@@ -458,7 +458,7 @@ Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 
 | Duración | 5:39 min |
 | Resumen | Consideró la aplicación sencilla y cómoda. Comparó alternativas hipotecarias, identificó una cuota mensual de S/ 943,15 y reconoció empates entre valores mínimos. Valoró la claridad de los resultados y el resaltado mediante colores. |
 
-##### Entrevista #3 — Alec Azcarruz
+##### Entrevista #3: Alec Azcarruz
 
 | Campo | Descripción |
 |---|---|
@@ -469,7 +469,7 @@ Se realizaron cuatro entrevistas presenciales los días 29 y 30 de noviembre de 
 | Duración | 6:41 min |
 | Resumen | Realizó tres simulaciones y consideró claro el proceso de interacción. Comparó las cuotas de distintas viviendas, pero presentó dificultades para comprender la amortización, los intereses y la TCEA. Sugirió incluir explicaciones financieras y características de los inmuebles. |
 
-##### Entrevista #4 — Dannfer Marrufo
+##### Entrevista #4: Dannfer Marrufo
 
 | Campo | Descripción |
 |---|---|
@@ -662,17 +662,17 @@ La siguiente tabla presenta los problemas identificados durante la revisión de 
 
 | #Orden | Problema | Severidad (1–4) | Heurística evaluada | Estado |
 |---|---|---|---|---|
-| #1 | Redondeo de los importes monetarios en la comparación de escenarios. | 3 — Mayor | Consistencia y estándares | Corregido |
-| #2 | Resaltado de un único escenario cuando existen valores mínimos empatados. | 3 — Mayor | Consistencia y estándares | Corregido |
-| #3 | Distribución de importes extensos en varias líneas al comparar tres escenarios. | 2 — Menor | Diseño estético y minimalista | Pendiente |
-| #4 | Diferencia de precisión monetaria entre la lista de escenarios y la pantalla de comparación. | 2 — Menor | Consistencia y estándares | Pendiente |
+| #1 | Redondeo de los importes monetarios en la comparación de escenarios. | 3 (Mayor) | Consistencia y estándares | Corregido |
+| #2 | Resaltado de un único escenario cuando existen valores mínimos empatados. | 3 (Mayor) | Consistencia y estándares | Corregido |
+| #3 | Distribución de importes extensos en varias líneas al comparar tres escenarios. | 2 (Menor) | Diseño estético y minimalista | Pendiente |
+| #4 | Diferencia de precisión monetaria entre la lista de escenarios y la pantalla de comparación. | 2 (Menor) | Consistencia y estándares | Pendiente |
 
 **Justificación de las severidades**
 
-- **Problema #1 — Severidad 3:** el redondeo podía ocultar diferencias pequeñas entre escenarios, afectando la interpretación de importes financieros.
-- **Problema #2 — Severidad 3:** el resaltado de una sola alternativa podía inducir al comprador a identificar incorrectamente el escenario con menor valor.
-- **Problema #3 — Severidad 2:** la distribución de importes en varias líneas dificulta la lectura, pero no se ha acreditado que impida completar la comparación.
-- **Problema #4 — Severidad 2:** la diferencia de formato entre pantallas afecta la consistencia y puede generar dudas; su impacto efectivo deberá contrastarse durante las pruebas con usuarios.
+- **Problema #1, severidad 3:** el redondeo podía ocultar diferencias pequeñas entre escenarios, afectando la interpretación de importes financieros.
+- **Problema #2, severidad 3:** el resaltado de una sola alternativa podía inducir al comprador a identificar incorrectamente el escenario con menor valor.
+- **Problema #3, severidad 2:** la distribución de importes en varias líneas dificulta la lectura, pero no se ha acreditado que impida completar la comparación.
+- **Problema #4, severidad 2:** la diferencia de formato entre pantallas afecta la consistencia y puede generar dudas; su impacto efectivo deberá contrastarse durante las pruebas con usuarios.
 
 Los niveles reflejan la valoración inicial del equipo y no constituyen resultados cuantitativos de las entrevistas.
 

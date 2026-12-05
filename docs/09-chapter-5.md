@@ -216,7 +216,7 @@ Distribuimos las historias funcionales y técnicas entre los integrantes de acue
 | US20 | Cambiar el idioma del sitio | 3 | Recursos de español e inglés, selector de idioma y conservación de la preferencia del usuario. |
 | TS01 | Configurar entorno de frontend | 3 | Proyecto Vue con Vite y PrimeVue, estructura de carpetas y configuración inicial de navegación. |
 | SP03 | Definir la tecnología de la app móvil nativa | 2 | Evaluación de alternativas y decisión de utilizar Kotlin y Jetpack Compose para Android. |
-| DS | Diseños de interfaz relacionados | — | Mock-ups de registro y resultados móviles, bandeja de leads y ficha del interesado. |
+| DS | Diseños de interfaz relacionados | Ninguno | Mock-ups de registro y resultados móviles, bandeja de leads y ficha del interesado. |
 
 <div style="page-break-after: always;"></div>
 
@@ -396,7 +396,7 @@ Integramos la navegación mediante `HipoSimNavHost`, incorporando la ruta `Sched
 
 </div>
 
-**Amortization Schedule — Mobile Application (US02)**
+**Amortization Schedule: Mobile Application (US02)**
 
 <div align="center">
   <img src="../assets/09-chapter-5/native-mobile/03-cronograma.png" width="35%" alt="Pantalla del cronograma de amortización hipotecaria en Android">
@@ -681,7 +681,7 @@ Las pruebas del backend se ejecutaron mediante `dotnet test`, obteniendo **188 p
   <p><em>Figura. Endpoints REST implementados para la gestión de leads en HipoSim.</em></p>
 </div>
 
-**Automated Tests — Leads Management (TS08)**
+**Automated Tests: Leads Management (TS08)**
 
 <div align="center">
   <img src="../assets/09-chapter-5/backend-evidence/leads-tests.png" alt="Pruebas automatizadas del backend de HipoSim" width="800">

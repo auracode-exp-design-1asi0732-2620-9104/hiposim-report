@@ -766,7 +766,7 @@ En las tareas de comparación se prepararán escenarios que permitan comprobar s
 
 Para E04 no se solicitará directamente descargar un PDF durante la fase de observación espontánea. La frecuencia de exportación se analizará mediante los eventos definidos en 8.2, mientras que la entrevista permitirá conocer los motivos de uso o desuso.
 
-**Cuestionario de comprensión financiera — E02**
+**Cuestionario de comprensión financiera: E02**
 
 Después de consultar los resultados y el cronograma de un caso común, cada comprador responderá las siguientes preguntas sin recibir explicaciones adicionales:
 
@@ -864,7 +864,7 @@ Esta sección documenta **cuatro entrevistas presenciales a compradores de prime
 
 Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, interpretación de resultados y comparación hipotecaria. Al haberse utilizado escenarios de exploración diferentes, los comentarios no constituyen puntuaciones de una prueba controlada común. La distinción entre hallazgos cualitativos y criterios experimentales se desarrolla en 8.4.1.
 
-##### Registro COM-01 — César Honorio
+##### Registro COM-01: César Honorio
 
 **Perfil y contexto.** César tiene 23 años, reside en San Juan de Lurigancho y manifestó interés en comprar un departamento en los próximos años. No había utilizado previamente un simulador hipotecario. Consideró prioritarios la cuota mensual, el costo total, la cuota inicial y los beneficios estatales.
 
@@ -874,7 +874,7 @@ Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, 
 
 
 
-##### Registro COM-02 — Gustavo Honorio
+##### Registro COM-02: Gustavo Honorio
 
 **Perfil y contexto.** Gustavo Honorio tiene 24 años y evalúa adquirir su primera vivienda. Declaró no tener experiencia anterior con simuladores de préstamos ni conocimientos previos sobre hipotecas. Consideró importantes la cuota mensual y los costos asociados al financiamiento.
 
@@ -885,7 +885,7 @@ Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, 
 
 
 
-##### Registro COM-03 — Alec Azcarruz
+##### Registro COM-03: Alec Azcarruz
 
 **Perfil y contexto.** Alec Azcarruz tiene 25 años, reside en San Juan de Miraflores y manifestó interés en tener una vivienda propia. Señaló experiencia previa en simuladores y consideró importantes la tasa y el plazo para estimar el costo del crédito.
 
@@ -896,7 +896,7 @@ Las cuatro entrevistas aportan información cualitativa sobre facilidad de uso, 
 
 
 
-##### Registro COM-04 — Dannfer Marrufo
+##### Registro COM-04: Dannfer Marrufo
 
 **Perfil y contexto.** Dannfer Marrufo tiene 21 años, está interesado en independizarse y señaló conocimientos sobre préstamos por experiencias familiares y cálculos propios. Consideró relevantes cuota mensual, interés, plazo y costo total.
 
@@ -967,12 +967,12 @@ El análisis de entrevistas no proporciona una secuencia verificable de `simulat
 
 | Experimento | Evidencia efectivamente observada | Conclusión que permite la evidencia | Alcance respecto del criterio original |
 |---|---|---|---|
-| **E01 — Simulación** | 4/4 valoraciones favorables de uso o claridad | Experiencia percibida favorable entre los entrevistados | No equivale a 4/5 finalizaciones sin asistencia |
-| **E02 — Comprensión** | 2/4 registros con dudas financieras explícitas | Existe una necesidad concreta de explicaciones accesibles | No equivale a una calificación de seis preguntas por persona |
-| **E03 — Comparación** | 4/4 fichas con comparación; 2/4 con empates expresos | La comparación es utilizada y el resaltado de mínimos requiere claridad | No equivale a 4/5 respuestas correctas bajo un caso común |
-| **E04 — PDF** | Sin secuencia instrumentada de exportación espontánea en las fichas | Las entrevistas no permiten estimar frecuencia de exportación | Indicador exploratorio no cuantificado |
-| **E05 — Leads** | Valoraciones cualitativas de dos profesionales | Utilidad percibida de la gestión y oportunidades de mejora | Sin registro uniforme de tareas en ≤3 minutos |
-| **E06 — Guardado y retorno** | Sin seguimiento longitudinal de usuarios en las fichas | Las entrevistas no permiten evaluar retención | Umbrales de 25 % y 20 % no contrastados |
+| **E01: Simulación** | 4/4 valoraciones favorables de uso o claridad | Experiencia percibida favorable entre los entrevistados | No equivale a 4/5 finalizaciones sin asistencia |
+| **E02: Comprensión** | 2/4 registros con dudas financieras explícitas | Existe una necesidad concreta de explicaciones accesibles | No equivale a una calificación de seis preguntas por persona |
+| **E03: Comparación** | 4/4 fichas con comparación; 2/4 con empates expresos | La comparación es utilizada y el resaltado de mínimos requiere claridad | No equivale a 4/5 respuestas correctas bajo un caso común |
+| **E04: PDF** | Sin secuencia instrumentada de exportación espontánea en las fichas | Las entrevistas no permiten estimar frecuencia de exportación | Indicador exploratorio no cuantificado |
+| **E05: Leads** | Valoraciones cualitativas de dos profesionales | Utilidad percibida de la gestión y oportunidades de mejora | Sin registro uniforme de tareas en ≤3 minutos |
+| **E06: Guardado y retorno** | Sin seguimiento longitudinal de usuarios en las fichas | Las entrevistas no permiten evaluar retención | Umbrales de 25 % y 20 % no contrastados |
 
 La interpretación distingue las **frecuencias descriptivas de hallazgos** de los **criterios de aceptación experimentales**. No se acepta ni rechaza una hipótesis cuantitativa únicamente por una opinión favorable o por una mención narrativa.
 
